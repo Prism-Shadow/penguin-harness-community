@@ -120,7 +120,11 @@ Optional fields:
   - `disk` — Allocated disk space limit in GB (e.g., `20`; omit for unlimited).
   - `gpus` — Allocated GPU count (`0` for no GPU / CPU-only, positive integer for GPU count; omit for unlimited).
 
-4. If the tasks include large raw datasets or sandbox environment files, place the raw data in a dedicated external GitHub repository for that Benchmark and provide a `README.md` entrypoint. The external data repository can be created either by the contributor or by contacting the Community Committee. Full sets and subsets of the same Benchmark are maintained together in a single external data repository named after the full Benchmark, with unrestricted internal layout. The repository URL can be recorded in the optional `data_url` field in `benchmark_config.toml`. Which specific data a given `<benchmark-id>` uses is specified in `packages/<benchmark-id>/<task-id>/statement/README.md` via pinned-commit references and execution instructions, so that an Agent can fetch the required data and run the Benchmark by following the metadata and instructions in `packages/<benchmark-id>/`.
+4. If the tasks include large raw datasets or sandbox environment files, place the raw data in a dedicated external GitHub repository for that Benchmark and provide a `README.md` entrypoint. The external data repository can be created either by the contributor or by contacting the Community Committee. Full sets and subsets of the same Benchmark are maintained together in a single external data repository named after the full Benchmark, with unrestricted internal layout.
+
+   - In `statement/README.md`, use the same full 40-character lowercase commit ID in links to external task data or environments and in the checkout instructions. Apply the same rule to external grading files in `rubric/README.md`. If setup downloads a separate dataset, specify its upstream revision.
+   - Files in the package can use relative paths. In `benchmark_config.toml`, the repository link in `data_url` and the sources in `references` do not need a commit.
+   - When using the [shared PenguinHarness Harbor adapter](https://github.com/Prism-Shadow/penguin-harness-benchmark/tree/main/agents), link to it and the [shared run instructions](https://github.com/Prism-Shadow/penguin-harness-benchmark/blob/main/README.md#running-a-task-for-agents) on `main`. Record the adapter commit at the start of the experiment and use it for all trials.
 
 ## Training Data & GDPevo Evaluation Protocol
 
