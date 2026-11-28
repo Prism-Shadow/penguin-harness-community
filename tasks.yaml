@@ -712,8 +712,8 @@ Use the fixed [Train package](https://github.com/Yu-Yang-Li/penguin-harness-benc
     issue_number: 77
     author: "Yu-Yang-Li"
     pr_number: 27
-    published_at: "2026-11-13T09:53:32Z"
-    status: "in_progress"
+    published_at: "2026-11-28T18:38:12Z"
+    status: "completed"
     domain: "Benchmark"
     exp: 50
     target_repository: "https://github.com/Prism-Shadow/penguin-harness-benchmark"
