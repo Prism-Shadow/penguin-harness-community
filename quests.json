@@ -1165,9 +1165,9 @@
       "id": "RSI-Q050",
       "issue_number": 108,
       "author": "Saigyouji-Yuyuko1000",
-      "pr_number": null,
-      "published_at": "2026-11-18T09:19:30Z",
-      "status": "in_progress",
+      "pr_number": 36,
+      "published_at": "2026-11-28T17:30:51Z",
+      "status": "completed",
       "domain": "Benchmark",
       "exp": 100,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness-benchmark",
@@ -1184,7 +1184,7 @@
       ],
       "assignee": "yenanjing",
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/108",
-      "linked_pr": null
+      "linked_pr": "https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/36"
     },
     {
       "id": "RSI-Q051",
@@ -1814,14 +1814,14 @@
   ],
   "leaderboard": [
     {
+      "handle": "yenanjing",
+      "monthlyExp": 220,
+      "reachedAt": "2026-11-28T17:30:51Z"
+    },
+    {
       "handle": "hiyouga",
       "monthlyExp": 150,
       "reachedAt": "2026-11-21T14:30:21Z"
-    },
-    {
-      "handle": "yenanjing",
-      "monthlyExp": 120,
-      "reachedAt": "2026-11-24T03:50:51Z"
     },
     {
       "handle": "Saigyouji-Yuyuko1000",
