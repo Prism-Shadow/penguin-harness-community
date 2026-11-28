@@ -20,8 +20,8 @@ tasks:
     issue_number: 30
     author: "hiyouga"
     pr_number: 25
-    published_at: "2026-11-10T10:00:00Z"
-    status: "in_progress"
+    published_at: "2026-11-28T16:44:28Z"
+    status: "completed"
     domain: "Benchmark"
     exp: 50
     target_repository: "https://github.com/Prism-Shadow/penguin-harness-benchmark"
@@ -1032,7 +1032,7 @@ Build and integrate an Agent Memory benchmark suite in penguin-harness-benchmark
     issue_number: 91
     author: "hiyouga"
     published_at: "2026-11-16T09:57:31Z"
-    status: "open"
+    status: "in_progress"
     domain: "PenguinHarness"
     exp: 150
     target_repository: "https://github.com/Prism-Shadow/penguin-harness-plugins"
@@ -1062,7 +1062,7 @@ Stage 2 — Stratified Graph View Layer (Nowledge Mem Super Graph Pattern):
       - "https://mem.nowledge.co"
       - "https://github.com/tommy0103/talks/tree/main/2026-11-15-coscon26-magic"
       - "https://arxiv.org/abs/2610.30755"
-    assignee: null
+    assignee: "ussumer"
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/91"
     linked_pr: null
 
