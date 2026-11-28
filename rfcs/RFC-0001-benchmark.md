@@ -124,7 +124,7 @@ Optional fields:
 
    Which external data, task environments, and grading files a given `<benchmark-id>` uses is specified in `statement/README.md` or `rubric/README.md` via pinned-commit links and execution instructions. If a task requires separately downloaded datasets, state their upstream version.
 
-   Link the [shared Harbor execution guide](https://github.com/Prism-Shadow/penguin-harness-benchmark/blob/main/README.md#running-a-task-for-agents) and the [PenguinHarness adapter](https://github.com/Prism-Shadow/penguin-harness-benchmark/tree/main/agents) directly to the `main` branch of the Benchmark repository, and record the adapter's actual commit at the start of an experiment to reuse throughout that experiment.
+   Link the [shared Harbor execution guide](https://github.com/Prism-Shadow/penguin-harness-benchmark/blob/main/README.md#running-a-task-for-agents) and the [PenguinHarness adapter](https://github.com/Prism-Shadow/penguin-harness-benchmark/tree/main/agents) directly to the `main` branch of the Benchmark repository. Record the adapter's actual commit at the start of an experiment.
 
 ## Training Data & GDPevo Evaluation Protocol
 

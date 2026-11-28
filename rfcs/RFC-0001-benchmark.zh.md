@@ -124,7 +124,7 @@ gpus = 0                                # 选填。GPU 数量限制（单位：�
 
    具体某个 `<benchmark-id>` 使用哪些外部数据、任务环境与评分文件，在 `statement/README.md` 或 `rubric/README.md` 中通过固定 Commit 链接与运行说明来指定。若涉及另行下载的数据集，请注明其上游版本。
 
-   [共享 Harbor 运行说明](https://github.com/Prism-Shadow/penguin-harness-benchmark/blob/main/README.md#running-a-task-for-agents)和 [PenguinHarness 适配器](https://github.com/Prism-Shadow/penguin-harness-benchmark/tree/main/agents)直接链接到 Benchmark 仓库的 `main` 分支，实验开始时记录适配器的实际 commit 并在本次实验内复用。
+   [共享 Harbor 运行说明](https://github.com/Prism-Shadow/penguin-harness-benchmark/blob/main/README.md#running-a-task-for-agents)和 [PenguinHarness 适配器](https://github.com/Prism-Shadow/penguin-harness-benchmark/tree/main/agents)直接链接到 Benchmark 仓库的 `main` 分支。实验开始时需要记录适配器的实际 commit。
 
 ## 训练数据与 GDPevo 评估方法
 
