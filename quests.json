@@ -454,8 +454,8 @@
       "issue_number": 56,
       "author": "hiyouga",
       "pr_number": 33,
-      "published_at": "2026-11-11T14:30:00Z",
-      "status": "in_progress",
+      "published_at": "2026-11-28T16:10:38Z",
+      "status": "completed",
       "domain": "Benchmark",
       "exp": 50,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness-benchmark",
@@ -1842,6 +1842,11 @@
       "handle": "Hoyant-Su",
       "monthlyExp": 50,
       "reachedAt": "2026-11-04T08:17:44Z"
+    },
+    {
+      "handle": "fanggejiaba",
+      "monthlyExp": 50,
+      "reachedAt": "2026-11-28T16:10:38Z"
     }
   ],
   "open_source_contributors": [
