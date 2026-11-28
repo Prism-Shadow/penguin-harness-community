@@ -241,6 +241,7 @@ tasks:
   - id: "RSI-Q007"
     issue_number: 36
     author: "hiyouga"
+    pr_number: 81
     published_at: "2026-11-10T10:30:00Z"
     status: "in_progress"
     domain: "PenguinHarness"
@@ -254,7 +255,7 @@ tasks:
     references: []
     assignee: "Huaer02"
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/36"
-    linked_pr: null
+    linked_pr: "https://github.com/Prism-Shadow/penguin-harness-plugins/pull/81"
 
   - id: "RSI-Q008"
     issue_number: 37
