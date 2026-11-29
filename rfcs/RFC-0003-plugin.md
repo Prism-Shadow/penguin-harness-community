@@ -13,12 +13,6 @@ A Plugin is a set of PenguinHarness modules packaged as a standard **npm package
 
 Through this pluggable architecture, PenguinHarness can host any number of RSI algorithms side by side. Typically, each RSI algorithm is implemented as a standalone Plugin hosted in its own public repository, published as an npm package (or release tarball), and listed in the open-source [PenguinHarness Plugins Index](https://github.com/Prism-Shadow/penguin-harness-plugins) for discovery.
 
-## Invariants
-
-- **Algorithm–Data Decoupling**: An RSI algorithm Plugin contains only the generic **method** itself (such as prompt or skill evolution, reflection loops, experience distillation, or trajectory optimization) and **must not hardcode or bind to any specific Benchmark dataset**. Any RSI Plugin conforming to this RFC can be applied directly to any Benchmark conforming to [RFC-0001 Benchmark](RFC-0001-benchmark.md).
-- **Static Declaration via `ifaces.json`**: Nothing executes a plugin package to discover what it carries. `package.json` holds npm fields only (the legacy `package.json#penguin` block is retired and ignored); all contributions are declared as static literals in `src/index.ts` and compiled into `ifaces.json` by `penguin-gen-ifaces`, which both PenguinHarness and the plugin index CI read statically.
-- **Index–Source Separation**: [PenguinHarness Plugins](https://github.com/Prism-Shadow/penguin-harness-plugins) is a curated **index** of immutable versioned manifests (`manifest.toml` + `package-lock.json` pinned by SHA-512 `integrity`), not a source monorepo. Plugin source code lives in its own public repository and installs from npm or a declared release tarball channel.
-
 ## Package Layout
 
 Each Plugin lives in its own package directory (either a standalone repository or a workspace package in a public repository):
@@ -205,6 +199,12 @@ Listing in [PenguinHarness Plugins](https://github.com/Prism-Shadow/penguin-harn
 3. In a clone of `Prism-Shadow/penguin-harness-plugins`, generate the index entry with `pnpm new-entry <name>@<version>`. This writes `packages/[<@scope>/]<bucket>/<name>/<version>/manifest.toml` and `package-lock.json` pinned by SHA-512 `integrity`.
 4. Fill in `categories` (including `"rsi"`) and `owners` (your GitHub handle) in `manifest.toml`. If also distributing via GitHub Releases or mirrors, add `[[channels]]` pointing to tarballs with the exact same `integrity`.
 5. Run `pnpm validate && pnpm check-npm` locally and open a Pull Request with **one entry per PR** (you can also drive this workflow inside PenguinHarness using the `penguin-plugin` Skill).
+
+## Invariants
+
+- **Algorithm–Data Decoupling**: An RSI algorithm Plugin contains only the generic **method** itself (such as prompt or skill evolution, reflection loops, experience distillation, or trajectory optimization) and **must not hardcode or bind to any specific Benchmark dataset**. Any RSI Plugin conforming to this RFC can be applied directly to any Benchmark conforming to [RFC-0001 Benchmark](RFC-0001-benchmark.md).
+- **Static Declaration via `ifaces.json`**: Nothing executes a plugin package to discover what it carries. `package.json` holds npm fields only (the legacy `package.json#penguin` block is retired and ignored); all contributions are declared as static literals in `src/index.ts` and compiled into `ifaces.json` by `penguin-gen-ifaces`, which both PenguinHarness and the plugin index CI read statically.
+- **Index–Source Separation**: [PenguinHarness Plugins](https://github.com/Prism-Shadow/penguin-harness-plugins) is a curated **index** of immutable versioned manifests (`manifest.toml` + `package-lock.json` pinned by SHA-512 `integrity`), not a source monorepo. Plugin source code lives in its own public repository and installs from npm or a declared release tarball channel.
 
 ## Changes
 

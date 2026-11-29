@@ -13,12 +13,6 @@ Plugin 是由一组 PenguinHarness 模块组成的标准 **npm 包**（详见官
 
 借助这一可插拔架构，PenguinHarness 可以同时适配任意数量的 RSI 算法。通常我们会将一个 RSI 算法实现为独立插件，源码托管在独立的公开仓库中，发布为 npm 包（或 Release 压缩包），并提交至开源的 [PenguinHarness Plugins 索引仓库](https://github.com/Prism-Shadow/penguin-harness-plugins) 供社区发现与安装。
 
-## 不变量
-
-- **算法与数据解耦**：RSI 算法插件只包含通用的**方法（Method）**本身（如提示词与技能演化、反思循环、经验归纳或轨迹优化等），**不得与具体的 Benchmark 数据集或特定任务硬编码绑定**。遵循本规范的任意 RSI 插件都应能直接应用于任意符合 [RFC-0001 Benchmark](RFC-0001-benchmark.zh.md) 的数据集。
-- **基于 `ifaces.json` 的静态声明**：任何环节都不靠执行插件包来发现其能力。`package.json` 只承载 npm 自身字段（旧版 `package.json#penguin` 块已废弃且不再读取）；所有贡献都以静态字面量写在 `src/index.ts` 中，并在构建时经 `penguin-gen-ifaces` 生成 `ifaces.json`，服务端与插件索引 CI 均静态读取该文件。
-- **索引与源码分离**：[PenguinHarness Plugins](https://github.com/Prism-Shadow/penguin-harness-plugins) 是社区**插件索引仓**（按版本存放不可变的 `manifest.toml` 与 `package-lock.json`，并以 SHA-512 `integrity` 锁定字节内容），而非插件源码单仓。插件源码存放于各自的公开仓库，实际安装从 npm 或条目指明的 Release 压缩包渠道拉取。
-
 ## 包目录结构
 
 每个插件存放在独立的包目录中（独立公开仓库或公开仓库中的子包）：
@@ -205,6 +199,12 @@ export default { modules: [ExampleRsiToolkitPlugin] } satisfies Plugin;
 3. 在 `Prism-Shadow/penguin-harness-plugins` 克隆仓库中执行 `pnpm new-entry <name>@<version>`，自动生成 `packages/[<@scope>/]<bucket>/<name>/<version>/manifest.toml` 与 `package-lock.json`（内置 SHA-512 `integrity` 校验值）。
 4. 在 `manifest.toml` 中补全 `categories`（含 `"rsi"`）与 `owners`（你的 GitHub 用户名）；如同时提供 GitHub Release 或镜像压缩包，可追加 `[[channels]]` 并确保压缩包哈希与 `integrity` 一致。
 5. 本地运行 `pnpm validate && pnpm check-npm` 校验通过后，提交 Pull Request（**一条 PR 仅包含一个条目**；也可在 PenguinHarness 会话中直接使用 `penguin-plugin` 技能引导完成）。
+
+## 不变量
+
+- **算法与数据解耦**：RSI 算法插件只包含通用的**方法（Method）**本身（如提示词与技能演化、反思循环、经验归纳或轨迹优化等），**不得与具体的 Benchmark 数据集或特定任务硬编码绑定**。遵循本规范的任意 RSI 插件都应能直接应用于任意符合 [RFC-0001 Benchmark](RFC-0001-benchmark.zh.md) 的数据集。
+- **基于 `ifaces.json` 的静态声明**：任何环节都不靠执行插件包来发现其能力。`package.json` 只承载 npm 自身字段（旧版 `package.json#penguin` 块已废弃且不再读取）；所有贡献都以静态字面量写在 `src/index.ts` 中，并在构建时经 `penguin-gen-ifaces` 生成 `ifaces.json`，服务端与插件索引 CI 均静态读取该文件。
+- **索引与源码分离**：[PenguinHarness Plugins](https://github.com/Prism-Shadow/penguin-harness-plugins) 是社区**插件索引仓**（按版本存放不可变的 `manifest.toml` 与 `package-lock.json`，并以 SHA-512 `integrity` 锁定字节内容），而非插件源码单仓。插件源码存放于各自的公开仓库，实际安装从 npm 或条目指明的 Release 压缩包渠道拉取。
 
 ## 变更记录
 

@@ -219,6 +219,17 @@ export function checkRfcs(files, base = null, config = CONFIG) {
 
     checkInvariants(name, text, invariantsHeading, errors);
 
+    if (present.has(invariantsHeading) && present.has(changesHeading)) {
+      const order = [...present.keys()];
+      const invIdx = order.indexOf(invariantsHeading);
+      const chgIdx = order.indexOf(changesHeading);
+      if (invIdx !== chgIdx - 1) {
+        errors.push(
+          `${name}: ## ${invariantsHeading} must sit immediately before ## ${changesHeading}`,
+        );
+      }
+    }
+
     if (zh && files.has(pair)) {
       const enText = files.get(pair);
       const enChanges = versionsOf(enText, config.headings.en.changes) ?? [];

@@ -19,18 +19,19 @@ Every RFC must keep an English file (`RFC-NNNN-slug.md`) and a Chinese pair
 
 One-paragraph summary of what this RFC specifies and why it exists.
 
-## Invariants
-
-<!--
-Optional. When present, list permanent properties that must always hold (one bullet per
-invariant, e.g. `- **Name**: Statement of what must remain true.`).
--->
-
-- **Invariant Name**: Statement of the property that must always hold across implementations and revisions.
-
 ## Specification
 
 Detailed format, schema, workflow, and examples.
+
+## Invariants
+
+<!--
+Optional. When present, place it immediately before `## Changes` (`## 变更记录` in `.zh.md`)
+and list permanent properties that must always hold (one bullet per invariant, e.g.
+`- **Name**: Statement of what must remain true.`).
+-->
+
+- **Invariant Name**: Statement of the property that must always hold across implementations and revisions.
 
 ## Changes
 

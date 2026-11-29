@@ -86,14 +86,14 @@ test("Changes / 变更记录 are required and must match across languages", () =
   assert.ok(missingErrors.some((e) => e.includes("missing section ## 变更记录")));
 });
 
-test("optional Invariants / 不变量 are validated when present and paired", () => {
+test("optional Invariants / 不变量 are validated when present, paired, and immediately before Changes", () => {
   const enWithInv = enValid.replace(
-    "## Specification",
-    "## Invariants\n\n- **Decoupling**: Must not hardcode datasets.\n\n## Specification",
+    "## Changes",
+    "## Invariants\n\n- **Decoupling**: Must not hardcode datasets.\n\n## Changes",
   );
   const zhWithInv = zhValid.replace(
-    "## 规范",
-    "## 不变量\n\n- **解耦**：不得硬编码数据集。\n\n## 规范",
+    "## 变更记录",
+    "## 不变量\n\n- **解耦**：不得硬编码数据集。\n\n## 变更记录",
   );
   assert.deepEqual(
     checkRfcs(
@@ -104,6 +104,25 @@ test("optional Invariants / 不变量 are validated when present and paired", ()
     ),
     [],
   );
+
+  // Placed before other sections instead of immediately before Changes -> rejected
+  const wrongOrderEn = enValid.replace(
+    "## Specification",
+    "## Invariants\n\n- **Decoupling**: Must not hardcode datasets.\n\n## Specification",
+  );
+  const wrongOrderZh = zhValid.replace(
+    "## 规范",
+    "## 不变量\n\n- **解耦**：不得硬编码数据集。\n\n## 规范",
+  );
+  const orderErrors = checkRfcs(
+    new Map([
+      ["RFC-0001-example.md", wrongOrderEn],
+      ["RFC-0001-example.zh.md", wrongOrderZh],
+    ]),
+  );
+  assert.equal(orderErrors.length, 2);
+  assert.match(orderErrors[0], /immediately before ## Changes/);
+  assert.match(orderErrors[1], /immediately before ## 变更记录/);
 
   // Missing in Chinese pair is flagged
   const unpaired = checkRfcs(
@@ -116,8 +135,8 @@ test("optional Invariants / 不变量 are validated when present and paired", ()
   assert.match(unpaired[0], /不变量/);
 
   // Empty invariants section is flagged
-  const emptyInv = enValid.replace("## Specification", "## Invariants\n\n## Specification");
-  const emptyZh = zhValid.replace("## 规范", "## 不变量\n\n## 规范");
+  const emptyInv = enValid.replace("## Changes", "## Invariants\n\n## Changes");
+  const emptyZh = zhValid.replace("## 变更记录", "## 不变量\n\n## 变更记录");
   const emptyErrors = checkRfcs(
     new Map([
       ["RFC-0001-example.md", emptyInv],
