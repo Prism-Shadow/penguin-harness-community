@@ -210,4 +210,4 @@ $$\text{pass@}k = \frac{100}{M} \sum_{i=1}^{M} \mathbb{I}_i$$
 
 ### v1.0.0
 
-- 初始 Evaluation 规范，定义 `meta.yaml`、`summary.json`、`results.jsonl` 与实验目录结构。
+- 初始 Evaluation 规范，定义 `meta_info.yaml`、`summary.yaml`、`attempt-<n>.yaml` 与实验目录结构。

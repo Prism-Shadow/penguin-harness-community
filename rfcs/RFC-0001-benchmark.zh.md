@@ -134,7 +134,7 @@ gpus = 0                                # 选填。GPU 数量限制（单位：�
 
 ### v1.3.0
 
-- 在 `config.yaml` 中新增可选的 `data_url` 字段，用于指向外部托管的基准数据。
+- 在 `benchmark_config.toml` 中新增可选的 `data_url` 字段，用于指向外部托管的基准数据。
 
 ### v1.2.0
 
@@ -146,4 +146,4 @@ gpus = 0                                # 选填。GPU 数量限制（单位：�
 
 ### v1.0.0
 
-- 初始 Benchmark 规范，定义 Agent-driven 目录结构、`config.yaml` 与评分标准格式。
+- 初始 Benchmark 规范，定义 Agent-driven 目录结构、`benchmark_config.toml`、`task_config.toml` 与评分标准格式。

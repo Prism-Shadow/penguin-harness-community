@@ -210,4 +210,4 @@ When evaluating self-evolution algorithms, we recommend using [GDPevo](https://a
 
 ### v1.0.0
 
-- Initial Evaluation specification defining `meta.yaml`, `summary.json`, `results.jsonl`, and experiment directory layout.
+- Initial Evaluation specification defining `meta_info.yaml`, `summary.yaml`, `attempt-<n>.yaml`, and experiment directory layout.

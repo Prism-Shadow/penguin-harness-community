@@ -158,7 +158,7 @@ export default { modules: [ExampleRsiToolkitPlugin] } satisfies Plugin;
 | `title` / `titleZh` | 英文 / 中文显示名称（缺省时显示插件名）。 |
 | `descriptionZh` | 插件详情页展示的中文完整描述（英文描述取自 `package.json#description`）。 |
 | `shortDescription` / `shortDescriptionZh` | 插件卡片上展示的英文 / 中文单行简介。 |
-| `category` | 插件分类：RSI 算法插件固定填写 `"rsi"`。内置分类包括 `rsi`、`office-productivity`、`software-development`、`ai-app-development`、`utilities`、`entertainment` 与 `sandbox`；缺失或未知分类归入「其他」。 |
+| `category` | 插件分类：RSI 算法插件固定填写 `"rsi"`。内置分类包括 `rsi`、`office-productivity`、`software-development`、`ai-app-development`、`learning-life`、`utilities`、`entertainment` 与 `sandbox`；缺失或未知分类归入「其他」。 |
 | `icon` | 包内纯 SVG 图标的相对路径（默认查找根目录 `icon.svg`，上限 64 KiB，禁止脚本、事件处理器、链接与外部引用）。 |
 | `preinstall` | 社区插件设为 `false`，仅手动从插件库安装，不预装到 `default_agent`。 |
 | `defaultInstall` | `true` 表示新建 Agent 时默认勾选安装（管理员从外部安装的第三方插件会忽略此字段）。 |

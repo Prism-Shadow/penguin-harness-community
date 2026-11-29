@@ -158,7 +158,7 @@ All card fields use camelCase and are optional (RSI algorithm plugins should fil
 | `title` / `titleZh` | English / Chinese display name (defaults to the plugin name). |
 | `descriptionZh` | Chinese full description shown in plugin details (English comes from `package.json#description`). |
 | `shortDescription` / `shortDescriptionZh` | One-line English / Chinese summary shown on the plugin card. |
-| `category` | Plugin category: set `"rsi"` for RSI algorithm plugins. Built-in categories include `rsi`, `office-productivity`, `software-development`, `ai-app-development`, `utilities`, `entertainment`, and `sandbox`; omitted or unknown values land in "Other". |
+| `category` | Plugin category: set `"rsi"` for RSI algorithm plugins. Built-in categories include `rsi`, `office-productivity`, `software-development`, `ai-app-development`, `learning-life`, `utilities`, `entertainment`, and `sandbox`; omitted or unknown values land in "Other". |
 | `icon` | Relative path to a plain SVG file inside the package (defaults to `icon.svg`, max 64 KiB, no scripts, event handlers, links, or external references). |
 | `preinstall` | Set `false` for community plugins so they are installed manually rather than preinstalled on `default_agent`. |
 | `defaultInstall` | `true` pre-selects the plugin when creating new agents (ignored for admin-installed third-party plugins). |

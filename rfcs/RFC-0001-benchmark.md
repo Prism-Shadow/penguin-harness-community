@@ -134,7 +134,7 @@ Under the [GDPevo](https://arxiv.org/pdf/2608.03764) self-evolution evaluation p
 
 ### v1.3.0
 
-- Added an optional `data_url` field in `config.yaml` for referencing externally hosted benchmark data.
+- Added an optional `data_url` field in `benchmark_config.toml` for referencing externally hosted benchmark data.
 
 ### v1.2.0
 
@@ -146,4 +146,4 @@ Under the [GDPevo](https://arxiv.org/pdf/2608.03764) self-evolution evaluation p
 
 ### v1.0.0
 
-- Initial Benchmark specification defining the Agent-driven directory structure, `config.yaml`, and scoring rubric format.
+- Initial Benchmark specification defining the Agent-driven directory structure, `benchmark_config.toml`, `task_config.toml`, and scoring rubric format.
