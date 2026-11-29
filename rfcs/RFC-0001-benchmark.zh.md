@@ -136,6 +136,10 @@ gpus = 0                                # 选填。GPU 数量限制（单位：�
 
 ## 变更记录
 
+### v1.3.1
+
+- 明确外部任务文件使用固定 Commit 链接的范围，要求注明另行下载数据集的上游版本，并约定共享 Harbor 运行说明与 PenguinHarness 适配器链接至 `main` 且在实验开始时记录适配器的实际 commit。
+
 ### v1.3.0
 
 - 在 `benchmark_config.toml` 中新增可选的 `data_url` 字段，用于指向外部托管的基准数据。

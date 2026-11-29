@@ -136,6 +136,10 @@ Under the [GDPevo](https://arxiv.org/pdf/2608.03764) self-evolution evaluation p
 
 ## Changes
 
+### v1.3.1
+
+- Clarified when to use pinned commit links for external task files, required upstream versions for separately downloaded datasets, and specified linking shared Harbor instructions and the PenguinHarness adapter to `main` while recording the adapter commit at the start of each experiment.
+
 ### v1.3.0
 
 - Added an optional `data_url` field in `benchmark_config.toml` for referencing externally hosted benchmark data.
