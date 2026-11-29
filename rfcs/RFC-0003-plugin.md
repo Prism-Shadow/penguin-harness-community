@@ -208,6 +208,10 @@ Listing in [PenguinHarness Plugins](https://github.com/Prism-Shadow/penguin-harn
 
 ## Changes
 
+### v2.0.1
+
+- Fixed broken `https://penguin.ooo/zh/docs/...` links in the Chinese specification to use `https://penguin.ooo/docs/...` (the docs SPA switches locale client-side and has no `/zh/docs/` route).
+
 ### v2.0.0
 
 - Aligned the Plugin specification with the new PenguinHarness plugin architecture ([penguin.ooo/docs/plugins](https://penguin.ooo/docs/plugins) and [skills#plugin-file-format](https://penguin.ooo/docs/skills#plugin-file-format)):

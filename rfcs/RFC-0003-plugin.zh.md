@@ -5,13 +5,13 @@
 
 [English](RFC-0003-plugin.md)
 
-Plugin 是由一组 PenguinHarness 模块组成的标准 **npm 包**（详见官方文档[插件](https://penguin.ooo/zh/docs/plugins)与[插件文件格式](https://penguin.ooo/zh/docs/skills#%E6%8F%92%E4%BB%B6%E6%96%87%E4%BB%B6%E6%A0%BC%E5%BC%8F)）。所有插件共享同一套包格式，本质区别只在于安装后「**用在了哪里**」：
+Plugin 是由一组 PenguinHarness 模块组成的标准 **npm 包**（详见官方文档[插件](https://penguin.ooo/docs/plugins)与[插件文件格式](https://penguin.ooo/docs/skills#%E6%8F%92%E4%BB%B6%E6%96%87%E4%BB%B6%E6%A0%BC%E5%BC%8F)）。所有插件共享同一套包格式，本质区别只在于安装后「**用在了哪里**」：
 
 - **作用于 Agent 侧（进入 Agent State）**：向 `PluginLibraryModule` 声明卡片、Skills、钩子包、MCP Server 或 Workbenches 等静态贡献，安装后写入目标 Agent 的 Agent State；只作用于 Agent 侧的包不需要运行时代码入口。
 - **作用于宿主侧（进入 Server / Web / CLI 模块树）**：通过默认导出 `{ modules, replaces }`（内置包还可附带 `./web`、`./cli` 入口）向宿主模块树挂载运行时模块与槽位贡献（例如 Agent Sandbox 后端或系统应用）。
 - 同一个插件包可以同时作用于这两侧，二者并非互斥的插件「类别」。
 
-在分发与归属上（详见[插件从哪里来](https://penguin.ooo/zh/docs/plugins#%E6%8F%92%E4%BB%B6%E4%BB%8E%E5%93%AA%E9%87%8C%E6%9D%A5)），只有平台级共享模块（主仓 `library/`）和值得推送给每一位用户、随 PenguinHarness 同步发布的内置插件（主仓 `plugins/` 及显式锁定的内置包）才归属主仓；绝大多数 RSI 算法插件处于**社区 / 第三方插件**位置——源码托管在各自独立的公开仓库，按自身节奏发布为 npm 包（或 GitHub Release 压缩包），再提交条目至 [PenguinHarness Plugins 索引仓库](https://github.com/Prism-Shadow/penguin-harness-plugins) 供社区按需发现与安装（私有或实验性插件也可直接通过 `penguin plugin link` 或 npm 包名安装，无需进入索引）。
+在分发与归属上（详见[插件从哪里来](https://penguin.ooo/docs/plugins#%E6%8F%92%E4%BB%B6%E4%BB%8E%E5%93%AA%E9%87%8C%E6%9D%A5)），只有平台级共享模块（主仓 `library/`）和值得推送给每一位用户、随 PenguinHarness 同步发布的内置插件（主仓 `plugins/` 及显式锁定的内置包）才归属主仓；绝大多数 RSI 算法插件处于**社区 / 第三方插件**位置——源码托管在各自独立的公开仓库，按自身节奏发布为 npm 包（或 GitHub Release 压缩包），再提交条目至 [PenguinHarness Plugins 索引仓库](https://github.com/Prism-Shadow/penguin-harness-plugins) 供社区按需发现与安装（私有或实验性插件也可直接通过 `penguin plugin link` 或 npm 包名安装，无需进入索引）。
 
 ## 包目录结构
 
@@ -172,7 +172,7 @@ export default { modules: [ExampleRsiToolkitPlugin] } satisfies Plugin;
 - **Hooks（`hooks/*.mjs`）**：仅使用 Node.js 内置模块的纯 ESM 脚本（从 stdin 读入 JSON、向 stdout 输出 JSON）。在 `stop`、`pre_tool_use` 或 `user_prompt` 中声明命令，脚本路径不得越出 `path`，超时单位为秒。`user_prompt` 支持 `trigger: "prompt"`（默认，每次用户发送消息时运行）或 `"host"`（仅在宿主按名启动流程如 `composerMode` 或目标模式时运行）。
 - **MCP Servers（`PluginLibraryModule.mcpServers`）**：`config` 与 `system_config.yaml` 的 `tools.mcpServers` 格式一致。切勿硬编码密钥——请用 `${KEY}` 引用 Agent 密钥库，并通过 `setup: [{ key, label, labelZh?, help? }]` 声明需要用户配置的键；随包分发的 stdio 命令以 `${PLUGIN_ROOT}` 定位包目录。
 - **Workbenches（`workbenches/<workbench-id>/`）**：工作台目录自带的 `package.json` 声明 `penguin.modules` 与日期版本 `penguin.version`（`YYYY.MM.DD.N`）；不得打包 `state.json`、点文件或 `node_modules`。工作台页面同时支持纯 HTML/JS（`/workbench-ui.css`）与 TSX（`@prismshadow/penguin-ui`）。
-- **服务端模块（可选）**：若插件同时扩展服务端，只能通过 `@prismshadow/penguin-server/plugin` 访问宿主接口（`AppData`、`AgentTasks`、`Access`、`AgentSkills`、`ProjectModels`、`ProjectMachines`、`WorkspaceFiles`），经 `WebModule.pages` 贡献系统应用页面（使用 `penguin:location` 与 `penguin:navigate` 消息协议），并在 `README.md` 中说明最低平台版本要求。完整契约见[插件 — 服务端模块能拿到什么](https://penguin.ooo/zh/docs/plugins#%E6%9C%8D%E5%8A%A1%E7%AB%AF%E6%A8%A1%E5%9D%97%E8%83%BD%E6%8B%BF%E5%88%B0%E4%BB%80%E4%B9%88)。
+- **服务端模块（可选）**：若插件同时扩展服务端，只能通过 `@prismshadow/penguin-server/plugin` 访问宿主接口（`AppData`、`AgentTasks`、`Access`、`AgentSkills`、`ProjectModels`、`ProjectMachines`、`WorkspaceFiles`），经 `WebModule.pages` 贡献系统应用页面（使用 `penguin:location` 与 `penguin:navigate` 消息协议），并在 `README.md` 中说明最低平台版本要求。完整契约见[插件 — 服务端模块能拿到什么](https://penguin.ooo/docs/plugins#%E6%9C%8D%E5%8A%A1%E7%AB%AF%E6%A8%A1%E5%9D%97%E8%83%BD%E6%8B%BF%E5%88%B0%E4%BB%80%E4%B9%88)。
 
 ## 命名与版本规范
 
@@ -208,9 +208,13 @@ export default { modules: [ExampleRsiToolkitPlugin] } satisfies Plugin;
 
 ## 变更记录
 
+### v2.0.1
+
+- 修复中文规范中指向 `https://penguin.ooo/zh/docs/...` 的 404 断链，统一改为 `https://penguin.ooo/docs/...`（官方文档站由客户端自动切换中英文，不存在 `/zh/docs/` 路径）。
+
 ### v2.0.0
 
-- 对齐新版 PenguinHarness 插件架构（[penguin.ooo/zh/docs/plugins](https://penguin.ooo/zh/docs/plugins) 与 [skills#插件文件格式](https://penguin.ooo/zh/docs/skills#%E6%8F%92%E4%BB%B6%E6%96%87%E4%BB%B6%E6%A0%BC%E5%BC%8F)）：
+- 对齐新版 PenguinHarness 插件架构（[penguin.ooo/docs/plugins](https://penguin.ooo/docs/plugins) 与 [skills#插件文件格式](https://penguin.ooo/docs/skills#%E6%8F%92%E4%BB%B6%E6%96%87%E4%BB%B6%E6%A0%BC%E5%BC%8F)）：
   - 废弃旧版 `package.json#penguin` 元数据块，改为纯 npm 字段 `package.json` 搭配 `src/index.ts` 中的静态 `@Component` 声明，并由 `penguin-gen-ifaces` 生成 `ifaces.json`。
   - 补充说明 `PluginLibraryModule` 全部五个贡献槽（`cards`、`skills`、`hooks`、`mcpServers`、`workbenches`）、camelCase 卡片字段（`quickStart`、`references`、`titleZh` 等）、Skill/钩子 `YYYY.MM.DD.N` 日期版本以及可选服务端模块接口。
   - 更新分发与提交流程，明确 `Prism-Shadow/penguin-harness-plugins` 为插件索引仓库（`pnpm new-entry`、`manifest.toml`、SHA-512 `integrity`、`[[channels]]`），并将示例链接更新为 `penguin-harness-rsi-platform` 中的 `opro-rsi-toolkit`。
