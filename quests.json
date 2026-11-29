@@ -690,7 +690,7 @@
       "id": "RSI-Q031",
       "issue_number": 74,
       "author": "lzh368",
-      "pr_number": 1690,
+      "pr_number": 89,
       "published_at": "2026-11-13T06:10:22Z",
       "status": "in_progress",
       "domain": "RSI Algorithm",
@@ -708,7 +708,7 @@
       ],
       "assignee": "Nhckdvrl",
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/74",
-      "linked_pr": "https://github.com/Prism-Shadow/penguin-harness/pull/1690"
+      "linked_pr": "https://github.com/Prism-Shadow/penguin-harness-plugins/pull/89"
     },
     {
       "id": "RSI-Q032",
