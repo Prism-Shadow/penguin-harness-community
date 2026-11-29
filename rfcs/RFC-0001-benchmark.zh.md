@@ -2,8 +2,6 @@
 
 - Feature Name: `benchmark`
 - Start Date: 2026-10-29
-- RFC PR: [#14](https://github.com/Prism-Shadow/penguin-harness-community/pull/14)
-- Updated by: [#15](https://github.com/Prism-Shadow/penguin-harness-community/pull/15), [#21](https://github.com/Prism-Shadow/penguin-harness-community/pull/21)
 
 [English](RFC-0001-benchmark.md)
 
@@ -131,3 +129,21 @@ gpus = 0                                # 选填。GPU 数量限制（单位：�
 在 [GDPevo](https://arxiv.org/pdf/2608.03764) 的自进化评估协议中，数据按不同业务场景划分为多个独立的**子基准 / 任务组（Sub-benchmark / Task Group）**（例如 `GDPevo-essential` 包含 `court-clerk-operations`、`coverage-review`、`engineering-portfolio-analytics`、`financial-control`、`portfolio-management`、`service-ticket-resolution` 六个子基准）：
 1. **按子基准独立训练与评估**：Agent 在每个子基准的训练集（`*-train`）上独立进行自进化训练，随后冻结状态并在该子基准对应的测试集（`*-test`）上评估。在提交 Evaluation 时，**每个独立训练与评估的子基准必须拆分为单独的 `<experiment-id>` 文件夹**（参见 [penguin-harness-benchmark#18](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/18) 及 [RFC-0002 Evaluation](RFC-0002-evaluation.zh.md)）。
 2. **在 Leaderboard 层聚合取平均**：所有子基准测试集结果的算术平均值与标准差通过 [RFC-0005 Leaderboard](RFC-0005-leaderboard.zh.md) 中的表达式统一聚合计算。
+
+## 变更记录
+
+### v1.3.0
+
+- 在 `config.yaml` 中新增可选的 `data_url` 字段，用于指向外部托管的基准数据。
+
+### v1.2.0
+
+- 规范了将大型基准原始数据存放于独立外部仓库的做法。
+
+### v1.1.0
+
+- 新增 `references` 字段，并明确多数据集 / 子基准（如 GDPevo 任务组）的拆分规则。
+
+### v1.0.0
+
+- 初始 Benchmark 规范，定义 Agent-driven 目录结构、`config.yaml` 与评分标准格式。

@@ -2,8 +2,6 @@
 
 - Feature Name: `quests`
 - Start Date: 2026-11-10
-- RFC PR: [#29](https://github.com/Prism-Shadow/penguin-harness-community/pull/29)
-- Updated by: N/A
 
 [English](RFC-0006-quests.md)
 
@@ -155,3 +153,17 @@ Reply in the comments below with one of the following slash commands (automatica
      ```
    - 定时 Agent 或委员会成员将 Issue 正文中的 `### Status` 更新为 `completed`、`### Assignee` 更新为 `@<github-handle>`、`### Pull Request` 更新为 `<pr-url>`，并将该 Issue 以 `completed` 原因关闭。
    - 任务经验值（EXP）立即结算计入该贡献者的当月贡献榜与总贡献榜（月度激励核算规则详见 [RFC-0007 成员与激励](RFC-0007-people.zh.md)）。
+
+## 变更记录
+
+### v1.2.0
+
+- 允许将 PenguinHarness 论文相关贡献作为任务目标。
+
+### v1.1.0
+
+- 在任务 Issue 模板与正文中增加斜杠命令参考表，将 `RSI-Q004` 提升至 100 EXP，并补充开源贡献者致谢墙与 Awesome RSI 常驻任务。
+
+### v1.0.0
+
+- 初始任务板规范，定义基于 Issue 模板的任务板、认领流程与 `rsi_community_steward` 同步约定。

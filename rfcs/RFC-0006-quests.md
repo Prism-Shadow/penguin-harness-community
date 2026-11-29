@@ -2,8 +2,6 @@
 
 - Feature Name: `quests`
 - Start Date: 2026-11-10
-- RFC PR: [#29](https://github.com/Prism-Shadow/penguin-harness-community/pull/29)
-- Updated by: N/A
 
 [中文版](RFC-0006-quests.zh.md)
 
@@ -155,3 +153,17 @@ Every task issue must satisfy the stage-specific requirements for `### Status`, 
      ```
    - `rsi_community_steward` (or a committee member) updates the Issue body's `### Status` to `completed`, `### Assignee` to `@<github-handle>`, and `### Pull Request` to `<pr-url>`, and closes the Issue as `completed`.
    - The task's EXP is immediately settled onto the Monthly and All-Time Leaderboards (see [RFC-0007 People & Rewards](RFC-0007-people.md)).
+
+## Changes
+
+### v1.2.0
+
+- Allowed PenguinHarness paper contributions as a valid task target.
+
+### v1.1.0
+
+- Added the slash-command reference table to task issue templates and bodies, raised `RSI-Q004` to 100 EXP, and added the Open-Source Contributors Name Wall and Awesome RSI standing quest.
+
+### v1.0.0
+
+- Initial Quests specification defining the Issue-template-driven task board, claiming workflow, and `rsi_community_steward` sync contract.

@@ -1,10 +1,14 @@
 ---
 import Base from "./Base.astro";
 import DocSearch from "../components/DocSearch.astro";
-import { docDescription, docSummary, renderedHtml, type DocFile } from "../shared/docs";
+import RfcMetaBar from "../components/RfcMeta.astro";
+import { prs as rfcPrRecords } from "virtual:community-rfc-prs";
+import { docDescription, docFile, docSummary, renderedHtml, type DocFile } from "../shared/docs";
 import { STRINGS, localePath, type Locale } from "../shared/i18n";
+import { rfcMetaForDoc } from "../shared/rfcs";
 import {
   REPO_URL,
+  RFC_INDEX,
   docHref,
   docMarkdownPath,
   pagesOfArea,
@@ -36,6 +40,15 @@ const href = (item: DocLink) => docHref(locale, item);
 const entryTitle = (item: DocLink) =>
   item.number ? item.title[locale].replace(/^RFC-\d+\s+/, "") : item.title[locale];
 const markdown = localePath(locale, docMarkdownPath(doc));
+const isRfcDoc = doc.area === "rfc" && doc !== RFC_INDEX;
+const rfcMeta = isRfcDoc
+  ? rfcMetaForDoc(
+      doc,
+      page.rawContent(),
+      locale === "zh" ? docFile("en", doc).rawContent() : undefined,
+      rfcPrRecords,
+    )
+  : undefined;
 
 const label = "text-[13px] font-semibold text-gray-900 dark:text-gray-100";
 const entry = "-ml-px block border-l py-1 pl-3 transition-colors";
@@ -147,6 +160,7 @@ const number = "mono shrink-0 text-xs text-gray-400 dark:text-gray-500";
           <p class="mono mt-2 text-xs text-gray-400 dark:text-gray-500">
             {doc.source[locale]}
           </p>
+          {rfcMeta && <RfcMetaBar locale={locale} meta={rfcMeta} />}
         </header>
 
         <div class="md-body mt-6 text-[15px] text-gray-800 dark:text-gray-200">

@@ -2,8 +2,6 @@
 
 - Feature Name: `meeting`
 - Start Date: 2026-10-30
-- RFC PR: [#21](https://github.com/Prism-Shadow/penguin-harness-community/pull/21)
-- Updated by: N/A
 
 [中文版](RFC-0004-meeting.zh.md)
 
@@ -38,3 +36,13 @@ Open floor for all attendees to ask questions, share findings, and collaborate (
 ## Post-Meeting Notes
 
 After each meeting, maintainers archive concise **Meeting Notes** and video recordings on the **[Bi-weekly Meetings](../roadmap/meetings.md)** page and share them in the community channels.
+
+## Changes
+
+### v1.0.1
+
+- Refined community site cross-links and bi-weekly meeting documentation references.
+
+### v1.0.0
+
+- Initial Bi-weekly Meeting workflow specification.

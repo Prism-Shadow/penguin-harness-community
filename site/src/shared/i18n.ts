@@ -40,6 +40,14 @@ export const STRINGS = {
       copied: "Copied",
       copyFailed: "Copy failed",
       markdown: "Open as Markdown",
+      rfcMeta: {
+        version: "Current version",
+        updated: "Updated",
+        prs: "Related PRs",
+        noPrs: "None yet",
+        kindRfc: "RFC",
+        kindImplementation: "Implementation",
+      },
     },
     search: {
       label: "Search",
@@ -89,6 +97,14 @@ export const STRINGS = {
       copied: "已复制",
       copyFailed: "复制失败",
       markdown: "以 Markdown 打开",
+      rfcMeta: {
+        version: "当前版本",
+        updated: "更新时间",
+        prs: "相关 PR",
+        noPrs: "暂无",
+        kindRfc: "RFC",
+        kindImplementation: "实现",
+      },
     },
     search: {
       label: "搜索",

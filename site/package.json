@@ -8,7 +8,7 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "test": "node --experimental-strip-types --test src/shared/quest-registry.test.ts src/shared/quest-markdown.test.ts",
+    "test": "node --experimental-strip-types --test src/shared/quest-registry.test.ts src/shared/quest-markdown.test.ts src/shared/rfcs.test.ts",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview"

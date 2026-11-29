@@ -2,8 +2,6 @@
 
 - Feature Name: `benchmark`
 - Start Date: 2026-10-29
-- RFC PR: [#14](https://github.com/Prism-Shadow/penguin-harness-community/pull/14)
-- Updated by: [#15](https://github.com/Prism-Shadow/penguin-harness-community/pull/15), [#21](https://github.com/Prism-Shadow/penguin-harness-community/pull/21)
 
 [中文版](RFC-0001-benchmark.zh.md)
 
@@ -131,3 +129,21 @@ Training datasets can also be organized in the standard Benchmark format—store
 Under the [GDPevo](https://arxiv.org/pdf/2608.03764) self-evolution evaluation protocol, tasks are organized into independent **Sub-benchmarks / Task Groups** across business domains (for example, `GDPevo-essential` comprises six sub-benchmarks: `court-clerk-operations`, `coverage-review`, `engineering-portfolio-analytics`, `financial-control`, `portfolio-management`, and `service-ticket-resolution`):
 1. **Independent Per-Sub-Benchmark Training & Evaluation**: The Agent undergoes self-evolution training on each sub-benchmark's training split (`*-train`) independently, freezes its evolved state, and evaluates on the paired test split (`*-test`). When submitting Evaluations, **each independently trained and evaluated sub-benchmark must be recorded as its own separate `<experiment-id>` folder** (see [penguin-harness-benchmark#18](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/18) and [RFC-0002 Evaluation](RFC-0002-evaluation.md)).
 2. **Macro-Averaging at the Leaderboard Layer**: Averaging scores and computing standard deviations across sub-benchmarks is performed declaratively via expressions in [RFC-0005 Leaderboard](RFC-0005-leaderboard.md).
+
+## Changes
+
+### v1.3.0
+
+- Added an optional `data_url` field in `config.yaml` for referencing externally hosted benchmark data.
+
+### v1.2.0
+
+- Documented storing large benchmark raw datasets in dedicated external repositories.
+
+### v1.1.0
+
+- Added the `references` field and clarified multi-dataset / sub-benchmark splitting rules (such as GDPevo task groups).
+
+### v1.0.0
+
+- Initial Benchmark specification defining the Agent-driven directory structure, `config.yaml`, and scoring rubric format.
