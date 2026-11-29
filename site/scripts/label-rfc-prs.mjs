@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Label every pull request that edits a community RFC document (`rfcs/RFC-*.md`) with
- * `request-for-comments` and its per-RFC labels (`RFC-NNNN`), then refresh the offline PR status
- * snapshot (`site/src/shared/rfc-pr-status.json` + local cache).
+ * Add the existing `request-for-comments` label to every pull request that edits a community RFC
+ * document (`rfcs/RFC-*.md`) and lacks it, then refresh the offline PR status snapshot
+ * (`site/src/shared/rfc-pr-status.json` + local cache). Never creates new labels.
  *
  * Usage:
  *   node site/scripts/label-rfc-prs.mjs [--dry-run]
@@ -10,12 +10,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-import {
-  RFC_LABEL,
-  RFC_LABEL_COLOR,
-  RFC_NUMBER_LABEL_COLOR,
-  rfcLabelsFor,
-} from "./rfcs/labels.mjs";
+import { rfcLabelsFor } from "./rfcs/labels.mjs";
 import {
   CACHE_FILE,
   refreshRfcPrStatusCache,
@@ -27,31 +22,6 @@ import {
 
 const dryRun = process.argv.includes("--dry-run");
 const repoSlug = `${REPO_OWNER}/${REPO_NAME}`;
-
-function ensureLabel(name, existing) {
-  if (existing.has(name)) return;
-  existing.add(name);
-  const isDoc = name === RFC_LABEL;
-  if (dryRun) {
-    console.log(`[dry-run] create label '${name}' on ${repoSlug}`);
-    return;
-  }
-  execFileSync(
-    "gh",
-    [
-      "label",
-      "create",
-      name,
-      "--repo",
-      repoSlug,
-      "--color",
-      isDoc ? RFC_LABEL_COLOR : RFC_NUMBER_LABEL_COLOR,
-      "--description",
-      isDoc ? "Pull request that edits an RFC document" : `Related to ${name}`,
-    ],
-    { stdio: "ignore" },
-  );
-}
 
 function findRfcPrsToLabel() {
   let cursor = null;
@@ -84,18 +54,10 @@ function findRfcPrsToLabel() {
   return toLabel.sort((a, b) => a.number - b.number);
 }
 
-const existing = new Set(
-  JSON.parse(
-    execFileSync("gh", ["label", "list", "--repo", repoSlug, "--limit", "500", "--json", "name"], {
-      encoding: "utf8",
-    }),
-  ).map((label) => label.name),
-);
 const toLabel = findRfcPrsToLabel();
 console.log(`[label-rfc-prs] ${repoSlug}: ${toLabel.length} pull requests to label`);
 
 for (const { number, missing } of toLabel) {
-  for (const label of missing) ensureLabel(label, existing);
   if (dryRun) {
     console.log(`[dry-run] add ${missing.join(", ")} to #${number}`);
     continue;

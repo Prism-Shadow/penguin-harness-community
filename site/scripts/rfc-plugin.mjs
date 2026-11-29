@@ -1,6 +1,6 @@
 /**
  * Vite plugin exposing `virtual:community-rfc-prs`: GitHub PR status records for all
- * `request-for-comments` / `RFC-NNNN` PRs, cached locally for 24 hours with offline fallback to
+ * `request-for-comments` PRs, cached locally for 24 hours with offline fallback to
  * the committed snapshot (`src/shared/rfc-pr-status.json`).
  */
 import { loadRfcPrStatuses } from "./rfcs/pr-status.mjs";

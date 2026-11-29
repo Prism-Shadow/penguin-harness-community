@@ -25,9 +25,8 @@ function statusColor(status: RfcStatus): string {
 }
 
 function prTooltip(pr: RfcRelatedPr): string {
-  const kind = pr.kind === "rfc" ? t.kindRfc : t.kindImplementation;
   const date = pr.date ? ` (${pr.date})` : "";
-  return `${kind}: ${pr.title}${date}`;
+  return `${pr.title}${date}`;
 }
 
 const label = "text-gray-500 dark:text-gray-400";

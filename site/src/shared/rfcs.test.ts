@@ -70,12 +70,11 @@ test("relatedRfcPrs and rfcMetaForDoc compute version, update date, and related 
       createdAt: "2026-10-29T00:00:00Z",
       mergedAt: "2026-10-30T10:00:00Z",
       closedAt: "2026-10-30T10:00:00Z",
-      labels: ["RFC-0003"],
       rfcs: [{ id: "RFC-0003-plugin", number: "RFC-0003", title: "RFC-0003 Plugin" }],
     },
     {
       number: 50,
-      title: "feat: implement RFC-0003 helper",
+      title: "docs: clarify RFC-0003 plugin format",
       url: "https://github.com/Prism-Shadow/penguin-harness-community/pull/50",
       status: "merged",
       baseRefName: "main",
@@ -83,8 +82,7 @@ test("relatedRfcPrs and rfcMetaForDoc compute version, update date, and related 
       createdAt: "2026-11-10T00:00:00Z",
       mergedAt: "2026-11-12T00:00:00Z",
       closedAt: "2026-11-12T00:00:00Z",
-      labels: ["RFC-0003"],
-      rfcs: [],
+      rfcs: [{ id: "RFC-0003-plugin", number: "RFC-0003", title: "RFC-0003 Plugin" }],
     },
     {
       number: 80,
@@ -96,7 +94,6 @@ test("relatedRfcPrs and rfcMetaForDoc compute version, update date, and related 
       createdAt: "2026-11-28T00:00:00Z",
       mergedAt: null,
       closedAt: "2026-11-29T00:00:00Z",
-      labels: ["RFC-0003"],
       rfcs: [{ id: "RFC-0003-plugin", number: "RFC-0003", title: "RFC-0003 Plugin" }],
     },
   ];
@@ -106,11 +103,11 @@ test("relatedRfcPrs and rfcMetaForDoc compute version, update date, and related 
 
   const prs = relatedRfcPrs("RFC-0003-plugin", "RFC-0003", records);
   assert.deepEqual(
-    prs.map((p) => ({ number: p.number, kind: p.kind, date: p.date })),
+    prs.map((p) => ({ number: p.number, date: p.date })),
     [
-      { number: 14, kind: "rfc", date: "2026-10-30" },
-      { number: 50, kind: "implementation", date: "2026-11-12" },
-      { number: 80, kind: "rfc", date: "2026-11-28" },
+      { number: 14, date: "2026-10-30" },
+      { number: 50, date: "2026-11-12" },
+      { number: 80, date: "2026-11-28" },
     ],
   );
 
@@ -130,19 +127,12 @@ test("committed PR snapshot links historical PRs for RFC-0001..RFC-0007", () => 
   );
 });
 
-test("rfcLabelsFor assigns request-for-comments and RFC-NNNN labels", () => {
+test("rfcLabelsFor assigns only the single existing request-for-comments label", () => {
   assert.deepEqual(
     rfcLabelsFor({ paths: ["rfcs/RFC-0003-plugin.md", "rfcs/RFC-0003-plugin.zh.md"] }),
-    ["RFC-0003", "request-for-comments"],
+    ["request-for-comments"],
   );
-  assert.deepEqual(
-    rfcLabelsFor({
-      paths: ["site/src/shared/rfcs.ts"],
-      title: "feat: implement RFC-0003 plugin index helper and RFC-9999",
-      existingNumbers: new Set(["RFC-0003"]),
-    }),
-    ["RFC-0003"],
-  );
+  assert.deepEqual(rfcLabelsFor({ paths: ["site/src/shared/rfcs.ts"] }), []);
 });
 
 test("buildRfcIndexRows combines landed RFCs with open/draft PRs and formats Markdown", () => {
@@ -164,7 +154,6 @@ test("buildRfcIndexRows combines landed RFCs with open/draft PRs and formats Mar
       createdAt: "2026-10-29T00:00:00Z",
       mergedAt: "2026-10-30T00:00:00Z",
       closedAt: "2026-10-30T00:00:00Z",
-      labels: ["RFC-0003"],
       rfcs: [{ id: "RFC-0003-plugin", number: "RFC-0003", title: "RFC-0003 Plugin" }],
     },
     {
@@ -177,7 +166,6 @@ test("buildRfcIndexRows combines landed RFCs with open/draft PRs and formats Mar
       createdAt: "2026-11-29T00:00:00Z",
       mergedAt: null,
       closedAt: null,
-      labels: ["RFC-0008"],
       rfcs: [
         {
           id: "RFC-0008-draft",

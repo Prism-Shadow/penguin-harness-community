@@ -2,7 +2,7 @@
  * Computed RFC header metadata and Smartlog PR Stack Graph tree for the Shared RSI Community site:
  * - Current version: highest SemVer `### vX.Y.Z` under `## Changes` (EN) or `## 变更记录` (ZH)
  * - Update time: last date (`YYYY-MM-DD`) a related PR was opened or merged into `main`
- * - Related PRs: all PRs editing the RFC document or carrying its `RFC-NNNN` label
+ * - Related PRs: all `request-for-comments` PRs editing the RFC document
  */
 import type { DocLink } from "./site";
 
@@ -26,7 +26,6 @@ export interface RfcPrRecord {
   createdAt?: string | null;
   mergedAt?: string | null;
   closedAt?: string | null;
-  labels?: string[];
   rfcs: RfcPrDocRef[];
 }
 
@@ -35,7 +34,6 @@ export interface RfcRelatedPr {
   title: string;
   url: string;
   status: RfcStatus;
-  kind: "rfc" | "implementation";
   date?: string;
 }
 
@@ -144,7 +142,7 @@ function relatedPrDate(pr: RfcPrRecord): string | undefined {
   return at ? at.slice(0, 10) : undefined;
 }
 
-/** Pull requests related to an RFC: those editing its document or carrying its `RFC-NNNN` label. */
+/** Pull requests (`request-for-comments`) that edit an RFC document. */
 export function relatedRfcPrs(
   rfcId: string,
   rfcNumber: string,
@@ -152,9 +150,8 @@ export function relatedRfcPrs(
 ): RfcRelatedPr[] {
   return records
     .flatMap((pr): RfcRelatedPr[] => {
-      const edits = (pr.rfcs ?? []).some((ref) => ref.id === rfcId);
-      const labeled = (pr.labels ?? []).includes(rfcNumber);
-      if (!edits && !labeled) return [];
+      const edits = (pr.rfcs ?? []).some((ref) => ref.id === rfcId || ref.number === rfcNumber);
+      if (!edits) return [];
       const date = relatedPrDate(pr);
       return [
         {
@@ -162,7 +159,6 @@ export function relatedRfcPrs(
           title: pr.title,
           url: pr.url,
           status: pr.status,
-          kind: edits ? "rfc" : "implementation",
           ...(date ? { date } : {}),
         },
       ];

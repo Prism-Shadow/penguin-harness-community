@@ -11,11 +11,6 @@
       "createdAt": "2026-10-29T20:14:14Z",
       "mergedAt": "2026-10-29T20:15:04Z",
       "closedAt": "2026-10-29T20:15:04Z",
-      "labels": [
-        "RFC-0001",
-        "RFC-0002",
-        "RFC-0003"
-      ],
       "rfcs": [
         {
           "id": "RFC-0001-benchmark",
@@ -47,11 +42,6 @@
       "createdAt": "2026-10-30T08:31:05Z",
       "mergedAt": "2026-10-30T08:31:39Z",
       "closedAt": "2026-10-30T08:31:39Z",
-      "labels": [
-        "RFC-0001",
-        "RFC-0002",
-        "RFC-0003"
-      ],
       "rfcs": [
         {
           "id": "RFC-0001-benchmark",
@@ -83,9 +73,6 @@
       "createdAt": "2026-10-30T08:39:35Z",
       "mergedAt": "2026-10-30T08:40:10Z",
       "closedAt": "2026-10-30T08:40:10Z",
-      "labels": [
-        "RFC-0003"
-      ],
       "rfcs": [
         {
           "id": "RFC-0003-plugin",
@@ -105,9 +92,6 @@
       "createdAt": "2026-10-30T10:01:14Z",
       "mergedAt": "2026-11-02T07:23:01Z",
       "closedAt": "2026-11-02T07:23:01Z",
-      "labels": [
-        "RFC-0002"
-      ],
       "rfcs": [
         {
           "id": "RFC-0002-evaluation",
@@ -127,12 +111,6 @@
       "createdAt": "2026-10-30T17:29:12Z",
       "mergedAt": "2026-11-02T15:17:05Z",
       "closedAt": "2026-11-02T15:17:05Z",
-      "labels": [
-        "RFC-0001",
-        "RFC-0002",
-        "RFC-0003",
-        "RFC-0004"
-      ],
       "rfcs": [
         {
           "id": "RFC-0001-benchmark",
@@ -170,11 +148,6 @@
       "createdAt": "2026-11-02T15:38:13Z",
       "mergedAt": "2026-11-02T16:49:49Z",
       "closedAt": "2026-11-02T16:49:49Z",
-      "labels": [
-        "RFC-0001",
-        "RFC-0002",
-        "RFC-0005"
-      ],
       "rfcs": [
         {
           "id": "RFC-0001-benchmark",
@@ -206,9 +179,6 @@
       "createdAt": "2026-11-03T06:46:13Z",
       "mergedAt": "2026-11-03T07:02:06Z",
       "closedAt": "2026-11-03T07:02:06Z",
-      "labels": [
-        "RFC-0005"
-      ],
       "rfcs": [
         {
           "id": "RFC-0005-leaderboard",
@@ -228,9 +198,6 @@
       "createdAt": "2026-11-03T08:20:23Z",
       "mergedAt": "2026-11-03T08:23:09Z",
       "closedAt": "2026-11-03T08:23:09Z",
-      "labels": [
-        "RFC-0005"
-      ],
       "rfcs": [
         {
           "id": "RFC-0005-leaderboard",
@@ -250,10 +217,6 @@
       "createdAt": "2026-11-09T21:07:18Z",
       "mergedAt": "2026-11-11T04:42:21Z",
       "closedAt": "2026-11-11T04:42:21Z",
-      "labels": [
-        "RFC-0006",
-        "RFC-0007"
-      ],
       "rfcs": [
         {
           "id": "RFC-0006-quests",
@@ -279,10 +242,6 @@
       "createdAt": "2026-11-11T04:55:55Z",
       "mergedAt": "2026-11-11T05:19:50Z",
       "closedAt": "2026-11-11T05:19:51Z",
-      "labels": [
-        "RFC-0006",
-        "RFC-0007"
-      ],
       "rfcs": [
         {
           "id": "RFC-0006-quests",
@@ -308,9 +267,6 @@
       "createdAt": "2026-11-11T15:27:48Z",
       "mergedAt": "2026-11-11T15:45:26Z",
       "closedAt": "2026-11-11T15:45:26Z",
-      "labels": [
-        "RFC-0007"
-      ],
       "rfcs": [
         {
           "id": "RFC-0007-people",
@@ -330,9 +286,6 @@
       "createdAt": "2026-11-11T19:51:23Z",
       "mergedAt": "2026-11-12T07:07:42Z",
       "closedAt": "2026-11-12T07:07:43Z",
-      "labels": [
-        "RFC-0006"
-      ],
       "rfcs": [
         {
           "id": "RFC-0006-quests",
@@ -352,9 +305,6 @@
       "createdAt": "2026-11-12T09:25:41Z",
       "mergedAt": "2026-11-12T12:30:42Z",
       "closedAt": "2026-11-12T12:30:43Z",
-      "labels": [
-        "RFC-0006"
-      ],
       "rfcs": [
         {
           "id": "RFC-0006-quests",
@@ -374,10 +324,6 @@
       "createdAt": "2026-11-12T15:16:19Z",
       "mergedAt": "2026-11-12T16:09:23Z",
       "closedAt": "2026-11-12T16:09:23Z",
-      "labels": [
-        "RFC-0004",
-        "RFC-0007"
-      ],
       "rfcs": [
         {
           "id": "RFC-0004-meeting",
@@ -403,9 +349,6 @@
       "createdAt": "2026-11-19T05:56:48Z",
       "mergedAt": "2026-11-19T13:01:45Z",
       "closedAt": "2026-11-19T13:01:46Z",
-      "labels": [
-        "RFC-0001"
-      ],
       "rfcs": [
         {
           "id": "RFC-0001-benchmark",
@@ -425,9 +368,6 @@
       "createdAt": "2026-11-19T08:44:26Z",
       "mergedAt": "2026-11-19T09:05:29Z",
       "closedAt": "2026-11-19T09:05:29Z",
-      "labels": [
-        "RFC-0006"
-      ],
       "rfcs": [
         {
           "id": "RFC-0006-quests",
@@ -447,9 +387,6 @@
       "createdAt": "2026-11-20T10:41:43Z",
       "mergedAt": "2026-11-20T15:48:08Z",
       "closedAt": "2026-11-20T15:48:08Z",
-      "labels": [
-        "RFC-0001"
-      ],
       "rfcs": [
         {
           "id": "RFC-0001-benchmark",
@@ -469,9 +406,6 @@
       "createdAt": "2026-11-28T18:45:03Z",
       "mergedAt": null,
       "closedAt": null,
-      "labels": [
-        "RFC-0001"
-      ],
       "rfcs": [
         {
           "id": "RFC-0001-benchmark",

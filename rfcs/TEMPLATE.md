@@ -9,8 +9,8 @@
 An RFC's header carries only immutable facts (`Feature Name` and `Start Date`).
 Do NOT add hand-kept PR lines (`RFC PR`, `Updated by`, `PRFC PR`, `Implementation PR`):
 the site computes the current version from `## Changes`, the update time from the last
-related PR opened or merged into `main`, and the related PR list from GitHub labels
-(`request-for-comments` and `RFC-NNNN`).
+related PR opened or merged into `main`, and the related PR list from `request-for-comments`
+pull requests that edit this document.
 
 Every RFC must keep an English file (`RFC-NNNN-slug.md`) and a Chinese pair
 (`RFC-NNNN-slug.zh.md`) recording the same SemVer `### vX.Y.Z` versions under
