@@ -548,7 +548,7 @@ tasks:
   - id: "RSI-Q028"
     issue_number: 71
     author: "lzh368"
-    pr_number: 1551
+    pr_number: 88
     published_at: "2026-11-13T03:28:59Z"
     status: "in_progress"
     domain: "RSI Algorithm"
@@ -566,7 +566,7 @@ tasks:
       - "https://github.com/TokenRhythm/InfraRSI/blob/main/agent_skill/README_ZH.md"
     assignee: "Nhckdvrl"
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/71"
-    linked_pr: "https://github.com/Prism-Shadow/penguin-harness/pull/1551"
+    linked_pr: "https://github.com/Prism-Shadow/penguin-harness-plugins/pull/88"
 
   - id: "RSI-Q029"
     issue_number: 72
