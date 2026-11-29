@@ -19,7 +19,7 @@ import {
   rfcLabelsFor,
 } from "./rfcs/labels.mjs";
 
-const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 function arg(name) {
   const i = process.argv.indexOf(name);
