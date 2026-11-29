@@ -1,7 +1,7 @@
 import { prs as rfcPrRecords } from "virtual:community-rfc-prs";
 import { docDescription, docFile, repoHref, type DocFile } from "./docs";
 import { STRINGS, localePath, type Locale } from "./i18n";
-import { buildRfcIndexRows, rfcIndexMarkdown } from "./rfcs";
+import { buildRfcIndexRows, buildRfcTree, rfcTreeMarkdown } from "./rfcs";
 import { ALL_RFCS, RFC_INDEX, docHref, docPath, type DocLink } from "./site";
 
 export function docMarkdown(locale: Locale, doc: DocLink, page: DocFile): Response {
@@ -16,7 +16,8 @@ export function docMarkdown(locale: Locale, doc: DocLink, page: DocFile): Respon
       (item) => (locale === "zh" ? docFile("en", item as DocLink).rawContent() : undefined),
       rfcPrRecords,
     );
-    const indexMd = rfcIndexMarkdown(rows, STRINGS[locale].docs.rfcIndex.heading, site);
+    const tree = buildRfcTree(rows, locale);
+    const indexMd = rfcTreeMarkdown(tree, STRINGS[locale].docs.rfcIndex.heading, site);
     const headingIdx = body.search(/^##\s/m);
     body =
       headingIdx >= 0

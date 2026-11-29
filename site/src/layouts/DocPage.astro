@@ -6,7 +6,7 @@ import RfcMetaBar from "../components/RfcMeta.astro";
 import { prs as rfcPrRecords } from "virtual:community-rfc-prs";
 import { docDescription, docFile, docSummary, renderedHtml, type DocFile } from "../shared/docs";
 import { STRINGS, localePath, type Locale } from "../shared/i18n";
-import { buildRfcIndexRows, rfcMetaForDoc } from "../shared/rfcs";
+import { buildRfcIndexRows, buildRfcTree, rfcMetaForDoc } from "../shared/rfcs";
 import {
   ALL_RFCS,
   REPO_URL,
@@ -52,14 +52,17 @@ const rfcMeta = isRfcDoc
       rfcPrRecords,
     )
   : undefined;
-const rfcIndexRows = isRfcIndex
-  ? buildRfcIndexRows(
-      ALL_RFCS.filter((item) => item !== RFC_INDEX),
+const rfcTree = isRfcIndex
+  ? buildRfcTree(
+      buildRfcIndexRows(
+        ALL_RFCS.filter((item) => item !== RFC_INDEX),
+        locale,
+        (item) => docHref(locale, item as DocLink),
+        (item) => docFile(locale, item as DocLink).rawContent(),
+        (item) => (locale === "zh" ? docFile("en", item as DocLink).rawContent() : undefined),
+        rfcPrRecords,
+      ),
       locale,
-      (item) => docHref(locale, item as DocLink),
-      (item) => docFile(locale, item as DocLink).rawContent(),
-      (item) => (locale === "zh" ? docFile("en", item as DocLink).rawContent() : undefined),
-      rfcPrRecords,
     )
   : undefined;
 const splitIdx = isRfcIndex ? html.search(/<h2[\s>]/i) : -1;
@@ -183,14 +186,14 @@ const number = "mono shrink-0 text-xs text-gray-400 dark:text-gray-500";
         </header>
 
         {
-          isRfcIndex && rfcIndexRows ? (
+          isRfcIndex && rfcTree ? (
             <>
               {indexIntroHtml.trim() && (
                 <div class="md-body mt-6 text-[15px] text-gray-800 dark:text-gray-200">
                   <Fragment set:html={indexIntroHtml} />
                 </div>
               )}
-              <RfcIndexTable locale={locale} rows={rfcIndexRows} />
+              <RfcIndexTable locale={locale} tree={rfcTree} />
               {indexTailHtml.trim() && (
                 <div class="md-body mt-8 text-[15px] text-gray-800 dark:text-gray-200">
                   <Fragment set:html={indexTailHtml} />

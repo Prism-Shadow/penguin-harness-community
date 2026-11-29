@@ -1,5 +1,5 @@
 /**
- * Computed RFC header metadata for the Shared RSI Community site:
+ * Computed RFC header metadata and Smartlog PR Stack Graph tree for the Shared RSI Community site:
  * - Current version: highest SemVer `### vX.Y.Z` under `## Changes` (EN) or `## 变更记录` (ZH)
  * - Update time: last date (`YYYY-MM-DD`) a related PR was opened or merged into `main`
  * - Related PRs: all PRs editing the RFC document or carrying its `RFC-NNNN` label
@@ -45,6 +45,14 @@ export interface RfcMeta {
   prs: RfcRelatedPr[];
 }
 
+export interface RfcEditionPr {
+  number: number;
+  title: string;
+  url: string;
+  status: RfcStatus;
+  version?: string;
+}
+
 export interface RfcIndexRow {
   id: string;
   number: string;
@@ -52,9 +60,20 @@ export interface RfcIndexRow {
   href: string;
   external: boolean;
   status: RfcStatus;
+  prNumber?: number;
+  prHref?: string;
   version?: string;
   updatedAt?: string;
   prs: RfcRelatedPr[];
+  openEditions: RfcEditionPr[];
+}
+
+export interface RfcTreeNode {
+  key: string;
+  label?: string;
+  entry?: RfcIndexRow;
+  editionPr?: RfcEditionPr;
+  children?: RfcTreeNode[];
 }
 
 const SEMVER_REGEX =
@@ -204,6 +223,28 @@ export function buildRfcIndexRows(
     const identity = rfcIdentityOfDoc(doc);
     if (!identity) continue;
     const meta = rfcMetaForDoc(doc, rawOf(doc), fallbackRawOf(doc), records);
+    const docPrs = records.filter(
+      (pr) =>
+        (!pr.baseRefName || pr.baseRefName === "main") &&
+        (pr.rfcs ?? []).some((ref) => ref.id === identity.id),
+    );
+    const mergedDocPrs = docPrs
+      .filter((pr) => pr.status === "merged")
+      .sort((a, b) => a.number - b.number);
+    const mainPr = mergedDocPrs[0];
+    const openEditions: RfcEditionPr[] = docPrs
+      .filter((pr) => pr.status === "open" || pr.status === "draft")
+      .sort((a, b) => a.number - b.number)
+      .map((pr) => {
+        const ref = pr.rfcs.find((r) => r.id === identity.id);
+        return {
+          number: pr.number,
+          title: pr.title,
+          url: pr.url,
+          status: pr.status,
+          ...(ref?.version ? { version: ref.version } : {}),
+        };
+      });
     const shortTitle = doc.title[locale].replace(/^RFC-\d+\s*/, "").trim() || doc.title[locale];
     rowsById.set(identity.id, {
       id: identity.id,
@@ -212,9 +253,11 @@ export function buildRfcIndexRows(
       href: hrefOf(doc),
       external: false,
       status: "merged",
+      ...(mainPr ? { prNumber: mainPr.number, prHref: mainPr.url } : {}),
       ...(meta.version ? { version: meta.version } : {}),
       ...(meta.updatedAt ? { updatedAt: meta.updatedAt } : {}),
       prs: meta.prs,
+      openEditions,
     });
   }
 
@@ -238,9 +281,12 @@ export function buildRfcIndexRows(
         href: pr.url,
         external: true,
         status: pr.status,
+        prNumber: pr.number,
+        prHref: pr.url,
         ...(ref.version ? { version: ref.version } : {}),
         ...(updatedAt ? { updatedAt } : {}),
         prs,
+        openEditions: [],
       });
     }
   }
@@ -250,19 +296,132 @@ export function buildRfcIndexRows(
   );
 }
 
-/** Markdown representation of the auto-generated RFC index for `/rfcs/index.md`. */
-export function rfcIndexMarkdown(
-  rows: readonly RfcIndexRow[],
+interface RfcTreeSpec {
+  key: string;
+  label?: { en: string; zh: string };
+  rfcId?: string;
+  children?: RfcTreeSpec[];
+}
+
+const RFC_TREE_SPEC: readonly RfcTreeSpec[] = [
+  {
+    key: "rsi-standards",
+    label: { en: "RSI Standards", zh: "RSI 标准" },
+    children: [
+      {
+        key: "RFC-0001-benchmark",
+        rfcId: "RFC-0001-benchmark",
+        children: [
+          { key: "RFC-0002-evaluation", rfcId: "RFC-0002-evaluation" },
+          { key: "RFC-0005-leaderboard", rfcId: "RFC-0005-leaderboard" },
+        ],
+      },
+      { key: "RFC-0003-plugin", rfcId: "RFC-0003-plugin" },
+    ],
+  },
+  {
+    key: "community",
+    label: { en: "Community", zh: "社区治理" },
+    children: [
+      { key: "RFC-0004-meeting", rfcId: "RFC-0004-meeting" },
+      { key: "RFC-0006-quests", rfcId: "RFC-0006-quests" },
+      { key: "RFC-0007-people", rfcId: "RFC-0007-people" },
+    ],
+  },
+];
+
+/** Build the hierarchical Smartlog PR Stack Graph tree for `/rfcs/` and `/zh/rfcs/`. */
+export function buildRfcTree(rows: readonly RfcIndexRow[], locale: "en" | "zh"): RfcTreeNode[] {
+  const byId = new Map(rows.map((row) => [row.id, row]));
+  const placed = new Set<string>();
+
+  const buildNode = (spec: RfcTreeSpec): RfcTreeNode | null => {
+    const entry = spec.rfcId ? byId.get(spec.rfcId) : undefined;
+    if (spec.rfcId && !entry) return null;
+    if (entry) placed.add(entry.id);
+    const editionChildren: RfcTreeNode[] = (entry?.openEditions ?? []).map((editionPr) => ({
+      key: `${entry!.id}:pr-${editionPr.number}`,
+      editionPr,
+    }));
+    const specChildren = (spec.children ?? [])
+      .map(buildNode)
+      .filter((child): child is RfcTreeNode => child !== null);
+    const children = [...editionChildren, ...specChildren];
+    if (!entry && children.length === 0) return null;
+    return {
+      key: spec.key,
+      ...(spec.label ? { label: spec.label[locale] } : {}),
+      ...(entry ? { entry } : {}),
+      ...(children.length > 0 ? { children } : {}),
+    };
+  };
+
+  const tree = RFC_TREE_SPEC.map(buildNode).filter((node): node is RfcTreeNode => node !== null);
+  const unplaced = rows.filter((row) => !placed.has(row.id));
+  if (unplaced.length > 0) {
+    const extraNodes: RfcTreeNode[] = unplaced.map((entry) => {
+      const editionChildren: RfcTreeNode[] = entry.openEditions.map((editionPr) => ({
+        key: `${entry.id}:pr-${editionPr.number}`,
+        editionPr,
+      }));
+      return {
+        key: entry.id,
+        entry,
+        ...(editionChildren.length > 0 ? { children: editionChildren } : {}),
+      };
+    });
+    const target = tree.find((node) => node.key === "rsi-standards");
+    if (target) {
+      target.children = [...(target.children ?? []), ...extraNodes];
+    } else {
+      tree.push({
+        key: "rsi-standards",
+        label: locale === "zh" ? "RSI 标准" : "RSI Standards",
+        children: extraNodes,
+      });
+    }
+  }
+  return tree;
+}
+
+export function countRfcTreeEntries(node: RfcTreeNode): number {
+  let count = 0;
+  for (const child of node.children ?? []) {
+    if (child.entry) count += 1;
+    count += countRfcTreeEntries(child);
+  }
+  return count;
+}
+
+function formatTreeLines(nodes: readonly RfcTreeNode[], siteOrigin?: string, depth = 0): string[] {
+  const indent = "  ".repeat(depth);
+  const lines: string[] = [];
+  for (const node of nodes) {
+    if (node.editionPr) {
+      const pr = node.editionPr;
+      const safeTitle = pr.title.replace(/([[\]])/g, "\\$1");
+      lines.push(`${indent}- [#${pr.number} ${safeTitle}](${pr.url})`);
+    } else if (!node.entry) {
+      lines.push(`${indent}- **${node.label}**`);
+    } else {
+      const entry = node.entry;
+      const url = entry.external || !siteOrigin ? entry.href : new URL(entry.href, siteOrigin).href;
+      const prBadge =
+        entry.prNumber && entry.prHref ? ` ([#${entry.prNumber}](${entry.prHref}))` : "";
+      lines.push(`${indent}- [${entry.number}](${url}) ${entry.title}${prBadge}`);
+    }
+    if (node.children?.length) {
+      lines.push(...formatTreeLines(node.children, siteOrigin, depth + 1));
+    }
+  }
+  return lines;
+}
+
+/** Markdown representation of the auto-generated RFC tree for `/rfcs/index.md`. */
+export function rfcTreeMarkdown(
+  nodes: readonly RfcTreeNode[],
   heading: string,
   siteOrigin?: string,
 ): string {
-  const lines = [`## ${heading}`, ""];
-  for (const row of rows) {
-    const url = row.external || !siteOrigin ? row.href : new URL(row.href, siteOrigin).href;
-    const parts = [`[${row.number}](${url}) ${row.title}`];
-    if (row.version) parts.push(`\`${row.version}\``);
-    if (row.updatedAt) parts.push(`(${row.updatedAt})`);
-    lines.push(`- ${parts.join(" ")}`);
-  }
-  return lines.join("\n");
+  return [`## ${heading}`, "", ...formatTreeLines(nodes, siteOrigin)].join("\n");
 }

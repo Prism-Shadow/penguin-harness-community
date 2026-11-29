@@ -49,13 +49,16 @@ export const STRINGS = {
         kindImplementation: "Implementation",
       },
       rfcIndex: {
-        heading: "All RFCs",
-        colRfc: "RFC",
-        colVersion: "Version",
-        colUpdated: "Updated",
-        colPrs: "Related PRs",
+        heading: "The RFCs",
+        expandAll: "Expand all",
+        collapseAll: "Collapse all",
         statusOpen: "Open PR",
         statusDraft: "Draft PR",
+        notes: [
+          "<strong>Pull Request</strong>: Each entry shows the <code>request-for-comments</code> PR carrying it (with GitHub's Merged, Open, or Draft status icon and <code>#PR</code>); merged RFCs in <code>rfcs/</code> link to their in-site page.",
+          "<strong>Single source of truth</strong>: The tree above is generated at build time from <code>rfcs/</code> and labeled GitHub PR statuses.",
+          "<strong>Labels, not hand-kept metadata</strong>: Each RFC page lists PRs labeled <code>request-for-comments</code> (editing the doc) or <code>RFC-NNNN</code> (implementing it), and dates the document by the last PR opened or merged into <code>main</code>.",
+        ],
       },
     },
     search: {
@@ -116,12 +119,15 @@ export const STRINGS = {
       },
       rfcIndex: {
         heading: "全部 RFC",
-        colRfc: "RFC",
-        colVersion: "版本",
-        colUpdated: "更新时间",
-        colPrs: "相关 PR",
+        expandAll: "全部展开",
+        collapseAll: "全部折叠",
         statusOpen: "进行中 PR",
         statusDraft: "草稿 PR",
+        notes: [
+          "<strong>Pull Request</strong>：每篇 RFC 后附承载它的 <code>request-for-comments</code> PR（图标对应 GitHub PR 的 Merged、Open、Draft 状态，后接 <code>#PR</code>）；已合入 <code>rfcs/</code> 的文档点击标题进入站内正文。",
+          "<strong>唯一索引</strong>：上方树图由 <code>rfcs/</code> 目录与带标签的 GitHub PR 状态在构建期自动生成。",
+          "<strong>标签而非手写元数据</strong>：RFC 页面列出带 <code>request-for-comments</code>（修改该文档）或 <code>RFC-NNNN</code>（实现该 RFC）标签的 PR，更新时间取其中最近一次开启或合并到 <code>main</code> 的日期。",
+        ],
       },
     },
     search: {

@@ -6,13 +6,14 @@ import { fileURLToPath } from "node:url";
 import { rfcLabelsFor } from "../../scripts/rfcs/labels.mjs";
 import {
   buildRfcIndexRows,
+  buildRfcTree,
   compareSemver,
   isValidRfcSemver,
   relatedRfcPrs,
   rfcDocVersion,
   rfcIdentityOfDoc,
-  rfcIndexMarkdown,
   rfcMetaForDoc,
+  rfcTreeMarkdown,
   type RfcPrRecord,
 } from "./rfcs.ts";
 
@@ -206,8 +207,20 @@ test("buildRfcIndexRows combines landed RFCs with open/draft PRs and formats Mar
     ],
   );
 
-  const md = rfcIndexMarkdown(rows, "All RFCs", "https://club.penguin.ooo");
-  assert.match(md, /## All RFCs/);
-  assert.match(md, /\[RFC-0003\]\(https:\/\/club\.penguin\.ooo\/rfcs\/rfc-0003-plugin\/\) Plugin `v2\.0\.0`/);
-  assert.match(md, /\[RFC-0008\]\(https:\/\/github\.com\/Prism-Shadow\/penguin-harness-community\/pull\/200\) New Proposal `v1\.0\.0`/);
+  const tree = buildRfcTree(rows, "en");
+  assert.equal(tree.length, 1);
+  assert.equal(tree[0]!.label, "RSI Standards");
+  assert.equal(tree[0]!.children?.length, 2);
+
+  const md = rfcTreeMarkdown(tree, "The RFCs", "https://club.penguin.ooo");
+  assert.match(md, /## The RFCs/);
+  assert.match(md, /- \*\*RSI Standards\*\*/);
+  assert.match(
+    md,
+    /\[RFC-0003\]\(https:\/\/club\.penguin\.ooo\/rfcs\/rfc-0003-plugin\/\) Plugin \(\[#14\]\(https:\/\/github\.com\/Prism-Shadow\/penguin-harness-community\/pull\/14\)\)/,
+  );
+  assert.match(
+    md,
+    /\[RFC-0008\]\(https:\/\/github\.com\/Prism-Shadow\/penguin-harness-community\/pull\/200\) New Proposal \(\[#200\]\(https:\/\/github\.com\/Prism-Shadow\/penguin-harness-community\/pull\/200\)\)/,
+  );
 });
