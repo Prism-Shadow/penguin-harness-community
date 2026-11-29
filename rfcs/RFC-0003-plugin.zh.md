@@ -5,24 +5,13 @@
 
 [English](RFC-0003-plugin.md)
 
-Plugin 是由一组 PenguinHarness 模块组成的标准 **npm 包**（详见官方文档[插件](https://penguin.ooo/zh/docs/plugins)与[插件文件格式](https://penguin.ooo/zh/docs/skills#%E6%8F%92%E4%BB%B6%E6%96%87%E4%BB%B6%E6%A0%BC%E5%BC%8F)）。同一份包格式覆盖所有类型的插件，区别仅在于安装后包的内容落在哪里：
+Plugin 是由一组 PenguinHarness 模块组成的标准 **npm 包**（详见官方文档[插件](https://penguin.ooo/zh/docs/plugins)与[插件文件格式](https://penguin.ooo/zh/docs/skills#%E6%8F%92%E4%BB%B6%E6%96%87%E4%BB%B6%E6%A0%BC%E5%BC%8F)）。所有插件共享同一套包格式，本质区别只在于安装后「**用在了哪里**」：
 
-- **内容库插件（Library plugin）**：向 `PluginLibraryModule` 贡献卡片、Skills、钩子包、MCP Server 或 Workbenches，安装后进入 Agent 的 Agent State。只携带这些内容的包不需要运行时代码入口。
-- **服务端插件（Server plugin）**：通过默认导出 `{ modules, replaces }` 声明服务端模块，安装后进入 PenguinHarness 服务端的模块树（例如 Agent Sandbox 后端或系统应用）。
-- **混合插件**：同一个包可以同时携带内容库贡献与服务端模块。
+- **作用于 Agent 侧（进入 Agent State）**：向 `PluginLibraryModule` 声明卡片、Skills、钩子包、MCP Server 或 Workbenches 等静态贡献，安装后写入目标 Agent 的 Agent State；只作用于 Agent 侧的包不需要运行时代码入口。
+- **作用于宿主侧（进入 Server / Web / CLI 模块树）**：通过默认导出 `{ modules, replaces }`（内置包还可附带 `./web`、`./cli` 入口）向宿主模块树挂载运行时模块与槽位贡献（例如 Agent Sandbox 后端或系统应用）。
+- 同一个插件包可以同时作用于这两侧，二者并非互斥的插件「类别」。
 
-借助这一可插拔架构，PenguinHarness 可以同时适配任意数量的 RSI 算法与功能扩展。按「**是否值得推送给每一位用户、是否值得随 PenguinHarness 同步发布与长期维护**」这一核心界限，贡献可以落在四个层级之一（参见官方文档[插件从哪里来](https://penguin.ooo/zh/docs/plugins#%E6%8F%92%E4%BB%B6%E4%BB%8E%E5%93%AA%E9%87%8C%E6%9D%A5)）：
-
-## 插件归属与贡献界限
-
-| 层级 | 所在位置 | 适用界限 |
-| --- | --- | --- |
-| **核心模块库（Library modules）** | 主仓 `library/*` | 构成 PenguinHarness 运行时底座的基础共享模块（如 `agent`、`session`、`auth`、`workbench`、`trace` 等）。仅当某项能力属于所有部署都依赖的平台级通用机制时，才应贡献到 `library/`。 |
-| **内置插件（Built-in plugins）** | 主仓 `plugins/*`（或由主仓锁定发布的外部内置插件，如 `rsi-workbench`、`default-rsi-toolkit`） | 遵循标准插件包格式，但随 PenguinHarness 一同打包、发布与预置（如 `browser-automation`、`goal`、`plan`、`sandbox-*`）。**判定界限**：只有足够通用、稳定、值得推送给每一位 PenguinHarness 用户并随主仓节奏同步维护的插件，才适合合入主仓 `plugins/`。 |
-| **社区 / 第三方插件** | 独立公开仓库 + [PenguinHarness Plugins 索引仓库](https://github.com/Prism-Shadow/penguin-harness-plugins) | 绝大多数 RSI 算法插件、细分领域工具包与外部产品封装的默认路径。源码托管在各自公开仓库中，按自身节奏发布 npm 包或 GitHub Release 压缩包，再向索引仓库提交版本条目；服务端会在**插件**页将其与内置插件合并展示，供用户按需安装。 |
-| **私有 / 未收录插件** | 本机目录或直接 npm 包 | 实验性或团队内部插件无需进入索引：本地用 `penguin plugin link <path>` 原位链接，或按 npm 包名直接安装即可。 |
-
-下文规定各层级插件通用的包格式规范，以及社区插件向索引仓库提交的流程。
+在分发与归属上（详见[插件从哪里来](https://penguin.ooo/zh/docs/plugins#%E6%8F%92%E4%BB%B6%E4%BB%8E%E5%93%AA%E9%87%8C%E6%9D%A5)），只有平台级共享模块（主仓 `library/`）和值得推送给每一位用户、随 PenguinHarness 同步发布的内置插件（主仓 `plugins/` 及显式锁定的内置包）才归属主仓；绝大多数 RSI 算法插件处于**社区 / 第三方插件**位置——源码托管在各自独立的公开仓库，按自身节奏发布为 npm 包（或 GitHub Release 压缩包），再提交条目至 [PenguinHarness Plugins 索引仓库](https://github.com/Prism-Shadow/penguin-harness-plugins) 供社区按需发现与安装（私有或实验性插件也可直接通过 `penguin plugin link` 或 npm 包名安装，无需进入索引）。
 
 ## 包目录结构
 

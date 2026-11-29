@@ -5,24 +5,13 @@
 
 [中文版](RFC-0003-plugin.zh.md)
 
-A Plugin is a set of PenguinHarness modules packaged as a standard **npm package** (see the official [Plugins guide](https://penguin.ooo/docs/plugins) and [Plugin file format](https://penguin.ooo/docs/skills#plugin-file-format)). One package format covers every kind of plugin — what differs is where its contents land when installed:
+A Plugin is a set of PenguinHarness modules packaged as a standard **npm package** (see the official [Plugins guide](https://penguin.ooo/docs/plugins) and [Plugin file format](https://penguin.ooo/docs/skills#plugin-file-format)). One package format covers every plugin; the essential distinction is **where its contributions take effect** once installed:
 
-- **Library plugin**: contributes a card, Skills, a hook package, MCP servers, or workbenches to `PluginLibraryModule`, landing in an Agent's Agent State. A content-only package needs no runtime code entry point.
-- **Server plugin**: exports server modules (`{ modules, replaces }`) that land in the PenguinHarness server's module tree (for example, an Agent Sandbox backend or a system app).
-- **Hybrid plugin**: a single package can carry both library contributions and server modules.
+- **Agent side (Agent State)**: static contributions declared for `PluginLibraryModule` — a card, Skills, a hook package, MCP servers, and workbenches — are installed into an Agent's Agent State. A package contributing only to the Agent side needs no runtime code entry point.
+- **Host side (Server / Web / CLI module tree)**: runtime modules listed in the default export `{ modules, replaces }` (and, for built-in packages, optional `./web` or `./cli` halves) mount into PenguinHarness's own module tree (for example, an Agent Sandbox backend or a system app).
+- A single package can contribute to both sides at once — these are not mutually exclusive plugin "types".
 
-Through this pluggable architecture, PenguinHarness can host any number of RSI algorithms and extensions side by side. Depending on **whether a capability is worth shipping to every user and releasing in lockstep with PenguinHarness itself**, a contribution belongs in one of four places (see [Plugins — Where plugins come from](https://penguin.ooo/docs/plugins#where-plugins-come-from)):
-
-## Where a Plugin Lives & Contribution Boundaries
-
-| Tier | Location | When it belongs here |
-| --- | --- | --- |
-| **Core library modules** | Main repo `library/*` | Fundamental harness runtime modules shared by the platform itself (such as `agent`, `session`, `auth`, `workbench`, `trace`). Only platform-level mechanisms that every PenguinHarness deployment depends on belong here. |
-| **Built-in plugins** | Main repo `plugins/*` (or external `@penguinharness/*` packages pinned in the main repo, e.g. `rsi-workbench`, `default-rsi-toolkit`) | Capabilities packaged and released alongside PenguinHarness (such as `browser-automation`, `goal`, `plan`, `sandbox-*`). Contribute here only when the plugin is broadly useful, stable, worth pushing to every PenguinHarness user, and appropriate to maintain on PenguinHarness's release cadence. |
-| **Community / third-party plugins** | Independent public repository + [PenguinHarness Plugins Index](https://github.com/Prism-Shadow/penguin-harness-plugins) | The default path for RSI algorithm plugins, domain toolkits, and external product wrappers. Source code lives in its own repository, publishes on its own cadence (npm or GitHub Release tarball), and registers a versioned entry in the index so users can discover and install it on demand. |
-| **Private / unlisted plugins** | Local directory or direct npm package | Experimental or internal plugins that need no public listing: link locally via `penguin plugin link <path>` or install directly by npm package name. |
-
-The rest of this RFC specifies the shared package format used by plugins across these tiers, along with the submission workflow for community plugins.
+In terms of where plugins live (see [Where plugins come from](https://penguin.ooo/docs/plugins#where-plugins-come-from)), only platform-level modules (`library/*`) and broadly shared built-in plugins (`plugins/*`, or explicitly pinned built-ins) ship with the main PenguinHarness repository — reserved for capabilities worth pushing to every user on PenguinHarness's release cadence. RSI algorithm plugins sit in the **community / third-party plugin** tier: each lives in its own public repository, publishes on its own cadence (npm or GitHub Release tarball), and registers in the [PenguinHarness Plugins Index](https://github.com/Prism-Shadow/penguin-harness-plugins) for on-demand discovery and installation (private or experimental plugins can also be loaded directly via `penguin plugin link` or npm name without indexing).
 
 ## Package Layout
 
