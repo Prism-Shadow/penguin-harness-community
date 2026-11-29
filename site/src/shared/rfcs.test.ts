@@ -5,11 +5,13 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { rfcLabelsFor } from "../../scripts/rfcs/labels.mjs";
 import {
+  buildRfcIndexRows,
   compareSemver,
   isValidRfcSemver,
   relatedRfcPrs,
   rfcDocVersion,
   rfcIdentityOfDoc,
+  rfcIndexMarkdown,
   rfcMetaForDoc,
   type RfcPrRecord,
 } from "./rfcs.ts";
@@ -140,4 +142,72 @@ test("rfcLabelsFor assigns request-for-comments and RFC-NNNN labels", () => {
     }),
     ["RFC-0003"],
   );
+});
+
+test("buildRfcIndexRows combines landed RFCs with open/draft PRs and formats Markdown", () => {
+  const docs = [
+    {
+      slug: "rfc-0003-plugin",
+      title: { en: "RFC-0003 Plugin", zh: "RFC-0003 Plugin" },
+      source: { en: "rfcs/RFC-0003-plugin.md", zh: "rfcs/RFC-0003-plugin.zh.md" },
+    },
+  ];
+  const records: RfcPrRecord[] = [
+    {
+      number: 14,
+      title: "initial",
+      url: "https://github.com/Prism-Shadow/penguin-harness-community/pull/14",
+      status: "merged",
+      baseRefName: "main",
+      headRefOid: "a1",
+      createdAt: "2026-10-29T00:00:00Z",
+      mergedAt: "2026-10-30T00:00:00Z",
+      closedAt: "2026-10-30T00:00:00Z",
+      labels: ["RFC-0003"],
+      rfcs: [{ id: "RFC-0003-plugin", number: "RFC-0003", title: "RFC-0003 Plugin" }],
+    },
+    {
+      number: 200,
+      title: "draft RFC-0008",
+      url: "https://github.com/Prism-Shadow/penguin-harness-community/pull/200",
+      status: "open",
+      baseRefName: "main",
+      headRefOid: "a2",
+      createdAt: "2026-11-29T00:00:00Z",
+      mergedAt: null,
+      closedAt: null,
+      labels: ["RFC-0008"],
+      rfcs: [
+        {
+          id: "RFC-0008-draft",
+          number: "RFC-0008",
+          title: "RFC-0008 New Proposal",
+          titleZh: "RFC-0008 新提案",
+          version: "v1.0.0",
+        },
+      ],
+    },
+  ];
+
+  const rows = buildRfcIndexRows(
+    docs,
+    "en",
+    (d) => `/rfcs/${d.slug}/`,
+    () => "## Changes\n\n### v2.0.0\n- Update.",
+    () => undefined,
+    records,
+  );
+  assert.equal(rows.length, 2);
+  assert.deepEqual(
+    rows.map((r) => ({ number: r.number, title: r.title, version: r.version, external: r.external })),
+    [
+      { number: "RFC-0003", title: "Plugin", version: "v2.0.0", external: false },
+      { number: "RFC-0008", title: "New Proposal", version: "v1.0.0", external: true },
+    ],
+  );
+
+  const md = rfcIndexMarkdown(rows, "All RFCs", "https://club.penguin.ooo");
+  assert.match(md, /## All RFCs/);
+  assert.match(md, /\[RFC-0003\]\(https:\/\/club\.penguin\.ooo\/rfcs\/rfc-0003-plugin\/\) Plugin `v2\.0\.0`/);
+  assert.match(md, /\[RFC-0008\]\(https:\/\/github\.com\/Prism-Shadow\/penguin-harness-community\/pull\/200\) New Proposal `v1\.0\.0`/);
 });

@@ -48,6 +48,15 @@ export const STRINGS = {
         kindRfc: "RFC",
         kindImplementation: "Implementation",
       },
+      rfcIndex: {
+        heading: "All RFCs",
+        colRfc: "RFC",
+        colVersion: "Version",
+        colUpdated: "Updated",
+        colPrs: "Related PRs",
+        statusOpen: "Open PR",
+        statusDraft: "Draft PR",
+      },
     },
     search: {
       label: "Search",
@@ -104,6 +113,15 @@ export const STRINGS = {
         noPrs: "暂无",
         kindRfc: "RFC",
         kindImplementation: "实现",
+      },
+      rfcIndex: {
+        heading: "全部 RFC",
+        colRfc: "RFC",
+        colVersion: "版本",
+        colUpdated: "更新时间",
+        colPrs: "相关 PR",
+        statusOpen: "进行中 PR",
+        statusDraft: "草稿 PR",
       },
     },
     search: {

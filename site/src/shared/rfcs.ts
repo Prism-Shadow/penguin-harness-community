@@ -45,6 +45,18 @@ export interface RfcMeta {
   prs: RfcRelatedPr[];
 }
 
+export interface RfcIndexRow {
+  id: string;
+  number: string;
+  title: string;
+  href: string;
+  external: boolean;
+  status: RfcStatus;
+  version?: string;
+  updatedAt?: string;
+  prs: RfcRelatedPr[];
+}
+
 const SEMVER_REGEX =
   /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
 
@@ -172,4 +184,85 @@ export function rfcMetaForDoc(
     ...(updatedAt ? { updatedAt } : {}),
     prs,
   };
+}
+
+/**
+ * Build the auto-generated RFC index rows from landed `rfcs/RFC-*.md` docs plus any active
+ * (`open` or `draft`) PRs introducing new RFCs not yet landed on `main`.
+ */
+export function buildRfcIndexRows(
+  docs: readonly Pick<DocLink, "slug" | "title" | "source">[],
+  locale: "en" | "zh",
+  hrefOf: (doc: Pick<DocLink, "slug" | "title" | "source">) => string,
+  rawOf: (doc: Pick<DocLink, "slug" | "title" | "source">) => string,
+  fallbackRawOf: (doc: Pick<DocLink, "slug" | "title" | "source">) => string | undefined,
+  records: readonly RfcPrRecord[],
+): RfcIndexRow[] {
+  const rowsById = new Map<string, RfcIndexRow>();
+
+  for (const doc of docs) {
+    const identity = rfcIdentityOfDoc(doc);
+    if (!identity) continue;
+    const meta = rfcMetaForDoc(doc, rawOf(doc), fallbackRawOf(doc), records);
+    const shortTitle = doc.title[locale].replace(/^RFC-\d+\s*/, "").trim() || doc.title[locale];
+    rowsById.set(identity.id, {
+      id: identity.id,
+      number: identity.number,
+      title: shortTitle,
+      href: hrefOf(doc),
+      external: false,
+      status: "merged",
+      ...(meta.version ? { version: meta.version } : {}),
+      ...(meta.updatedAt ? { updatedAt: meta.updatedAt } : {}),
+      prs: meta.prs,
+    });
+  }
+
+  for (const pr of records) {
+    if (pr.status !== "open" && pr.status !== "draft") continue;
+    if (pr.baseRefName && pr.baseRefName !== "main") continue;
+    for (const ref of pr.rfcs ?? []) {
+      if (rowsById.has(ref.id)) continue;
+      const prs = relatedRfcPrs(ref.id, ref.number, records);
+      const updatedAt = prs
+        .filter((item) => item.status !== "closed" && item.date)
+        .map((item) => item.date!)
+        .sort()
+        .at(-1);
+      const fullTitle = locale === "zh" ? (ref.titleZh ?? ref.title) : ref.title;
+      const shortTitle = fullTitle.replace(/^RFC-\d+\s*/, "").trim() || fullTitle;
+      rowsById.set(ref.id, {
+        id: ref.id,
+        number: ref.number,
+        title: shortTitle,
+        href: pr.url,
+        external: true,
+        status: pr.status,
+        ...(ref.version ? { version: ref.version } : {}),
+        ...(updatedAt ? { updatedAt } : {}),
+        prs,
+      });
+    }
+  }
+
+  return [...rowsById.values()].sort(
+    (a, b) => a.number.localeCompare(b.number) || a.id.localeCompare(b.id),
+  );
+}
+
+/** Markdown representation of the auto-generated RFC index for `/rfcs/index.md`. */
+export function rfcIndexMarkdown(
+  rows: readonly RfcIndexRow[],
+  heading: string,
+  siteOrigin?: string,
+): string {
+  const lines = [`## ${heading}`, ""];
+  for (const row of rows) {
+    const url = row.external || !siteOrigin ? row.href : new URL(row.href, siteOrigin).href;
+    const parts = [`[${row.number}](${url}) ${row.title}`];
+    if (row.version) parts.push(`\`${row.version}\``);
+    if (row.updatedAt) parts.push(`(${row.updatedAt})`);
+    lines.push(`- ${parts.join(" ")}`);
+  }
+  return lines.join("\n");
 }
