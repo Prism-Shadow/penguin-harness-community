@@ -134,7 +134,15 @@ gpus = 0                                # 选填。GPU 数量限制（单位：�
 1. **按子基准独立训练与评估**：Agent 在每个子基准的训练集（`*-train`）上独立进行自进化训练，随后冻结状态并在该子基准对应的测试集（`*-test`）上评估。在提交 Evaluation 时，**每个独立训练与评估的子基准必须拆分为单独的 `<experiment-id>` 文件夹**（参见 [penguin-harness-benchmark#18](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/18) 及 [RFC-0002 Evaluation](RFC-0002-evaluation.zh.md)）。
 2. **在 Leaderboard 层聚合取平均**：所有子基准测试集结果的算术平均值与标准差通过 [RFC-0005 Leaderboard](RFC-0005-leaderboard.zh.md) 中的表达式统一聚合计算。
 
+## 不变量
+
+- **题目固定，Agent 与模型可变**：Benchmark 冻结题目内容、任务环境与评分标准，引用上游基准或外部数据仓库时必须注明固定 Commit 或版本。Benchmark 本身不绑定特定的被测 Agent、适配器或模型，这些配置在评测时可变并在 Evaluation 中记录（见 [RFC-0002 Evaluation](RFC-0002-evaluation.zh.md)）。
+
 ## 变更记录
+
+### v1.3.2
+
+- 新增「不变量」章节，明确 Benchmark 题目与上游引用固定不变，而使用该 Benchmark 的 Agent 与模型可变并在评测时记录。
 
 ### v1.3.1
 

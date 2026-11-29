@@ -134,7 +134,15 @@ Under the [GDPevo](https://arxiv.org/pdf/2608.03764) self-evolution evaluation p
 1. **Independent Per-Sub-Benchmark Training & Evaluation**: The Agent undergoes self-evolution training on each sub-benchmark's training split (`*-train`) independently, freezes its evolved state, and evaluates on the paired test split (`*-test`). When submitting Evaluations, **each independently trained and evaluated sub-benchmark must be recorded as its own separate `<experiment-id>` folder** (see [penguin-harness-benchmark#18](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/18) and [RFC-0002 Evaluation](RFC-0002-evaluation.md)).
 2. **Macro-Averaging at the Leaderboard Layer**: Averaging scores and computing standard deviations across sub-benchmarks is performed declaratively via expressions in [RFC-0005 Leaderboard](RFC-0005-leaderboard.md).
 
+## Invariants
+
+- **Fixed Tasks, Variable Agents & Models**: A Benchmark freezes its tasks, environments, and grading rules—upstream benchmark and external data references must pin a commit hash or release version. It does not lock the evaluated Agent, adapter, or model; those may vary and are recorded when running an Evaluation (see [RFC-0002 Evaluation](RFC-0002-evaluation.md)).
+
 ## Changes
+
+### v1.3.2
+
+- Added the `Invariants` section stating that Benchmark tasks stay fixed (with pinned upstream commits/versions) while Agents and models may vary and are recorded in Evaluations.
 
 ### v1.3.1
 

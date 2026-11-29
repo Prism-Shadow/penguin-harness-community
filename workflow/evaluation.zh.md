@@ -15,7 +15,7 @@
 
 ## Evaluation PR 合入标准
 
-- **配置可复现**。在 PR 说明中补充 Benchmark 版本、测试范围、运行预算、关键配置和复现命令。
+- **配置可复现**。记录并保持全过程固定不变的四项评测输入——Benchmark 版本/commit（`benchmark_commit`）、Harness 版本、适配器版本/commit（`adapter_version`）与模型版本，并在 PR 说明中补充测试范围、运行预算、关键配置和复现命令。
 - **评测口径一致**。涉及对比时，使用相同的测试题目和评分规则，说明各组配置的差异及其对结论的影响。涉及训练或调参时，说明数据划分，确保测试题目独立于训练和调参。
 - **运行记录完整**。每次试验都在 `attempt-<n>.yaml` 中记录事先声明的测试范围内的全部题目。Agent 失败或超时按评分规则计入并说明。若环境故障导致结果缺失，说明原因并补齐结果后再汇总。
 - **汇总结果可复核**。用 `attempt-<n>.yaml` 核对 `summary.yaml` 的分数、耗时、Token 和费用。耗时以毫秒计，费用以美元计并按 MMSP 模型目录价核算。说明汇总覆盖的阶段与运行范围。单次试验填写 `score_std: null`，`pass@k` 选填。
@@ -66,5 +66,5 @@ Closes #<issue-number>
 ### 自查清单
 - [x] 目录结构与 YAML 字段符合 RFC-0002 Evaluation 规范
 - [x] `train-<n>` / `val-<n>` 后均跟数字，包含 `test/` 测试阶段（后不跟数字），且 `meta_info.yaml` 中 `status` 已设为 `"draft"`
-- [x] `model_name` 已包含具体版本号（如 `deepseek-flash-1017`），费用成本已按 MMSP 模型目录价核算
+- [x] `benchmark_commit`、Harness 版本、`adapter_version`（若使用适配器）与含具体版本号的 `model_name`（如 `deepseek-flash-1017`）均已记录且在全部试验中保持不变，费用成本已按 MMSP 模型目录价核算
 ```

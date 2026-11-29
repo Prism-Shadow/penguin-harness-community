@@ -48,12 +48,14 @@ status: "draft"                         # 必填。状态：提交时为 draft�
 submit_time: "2026-10-29T12:00:00Z"     # 必填。提交时间，精确到秒（ISO 8601 UTC 时间）
 harness_name: "PenguinHarness"          # 必填。所使用的 Harness 名称
 harness_version: "0.2.16"               # 必填。Harness 版本号，采用标准的 x.y.z 格式
+adapter_version: "<commit-or-version>"  # 选填。评测适配器版本或完整 commit hash（如 penguin-harness-benchmark 中 agents/ 的 commit）
 harness_setting:                        # 选填。Harness 附加配置项（任意键值对象）
   max_turns: 100
 model_name: "deepseek-flash-1017"       # 必填。模型名称（如 deepseek-flash 等模型需附带具体版本号）
 model_provider: "deepseek"              # 必填。模型提供商
 thinking_level: "high"                  # 必填。推理等级：low | medium | high | xhigh | max
 algorithm: "<plugin-id>"                # 选填。所使用的 RSI 算法插件 ID（必须是合法的 plugin_id）
+benchmark_commit: "<commit-hash>"       # 选填。锁定本实验所用 Benchmark 题包快照的 penguin-harness-benchmark 完整 commit hash
 training_data:                          # 选填。联合训练的训练集 benchmark-id 列表
   - "penguinharness-benchmark-gdpevo-essential-court-clerk-operations-train"
 validation_data:                        # 选填。联合验证的验证集 benchmark-id 列表
@@ -85,6 +87,8 @@ author:                                 # 必填。作者与提交者信息
 
 选填字段：
 
+- `adapter_version` — 所使用的评测适配器版本或完整 commit hash（例如通过 Harbor 评测时 `penguin-harness-benchmark` 仓库 `agents/` 的实际 commit）；整组实验期间必须保持不变。
+- `benchmark_commit` — 锁定本组实验所用 Benchmark 题包定义的 `penguin-harness-benchmark` 仓库完整 commit hash。
 - `harness_setting` — Harness 的自定义运行参数或配置对象（任意键值结构）。
 - `algorithm` — 实验所使用的 RSI 算法插件标识符（字符串），必须是合法的 `plugin_id`。
 - `training_data` — 训练集列表（字符串数组），每个元素必须是合法的 `benchmark-id`。
@@ -198,7 +202,15 @@ $$\text{pass@}k = \frac{100}{M} \sum_{i=1}^{M} \mathbb{I}_i$$
 1. **按子基准拆分为独立 Experiment**：因为不同子基准之间的训练与评估相互隔离（不能合并在一起训练），每种方法在每个子基准上的实验**必须拆分为独立的 `<experiment-id>` 文件夹**（参见 [penguin-harness-benchmark#18](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/18)）。例如对于第 $g$ 个子基准（$g = 1, \dots, 6$），在其独立 `<experiment-id>` 中记录 `train-1`、`train-2` 等训练阶段以及最终在对应 `*-test` 上的 `test` 评估阶段。
 2. **通过 Leaderboard 表达式跨子基准聚合**：单个 `<experiment-id>` 的 `summary.yaml` 仅计算该子基准自身的统计量；六个子基准测试集结果的算术平均与合成样本标准差统一在 [RFC-0005 Leaderboard](RFC-0005-leaderboard.zh.md) 中通过表达式引用计算。
 
+## 不变量
+
+- **单组实验与每个分数的评测输入不可变**：在同一个 `<experiment-id>` 中，每个记录分数以及全部阶段与 `attempt-<n>.yaml` 重复试验所使用的四项输入均不可变更且须记录清楚——**Benchmark 题目**（`benchmark_commit` 及题包内固定的上游版本）、**Agent / Harness 版本**（`harness_name`、`harness_version` 及所用 `algorithm`）、**适配器版本**（`adapter_version`）和**模型**（含具体版本号后缀的 `model_name`、`model_provider`、`thinking_level`）。其中任一项发生变更，均须另建新的 `<experiment-id>`。
+
 ## 变更记录
+
+### v1.3.0
+
+- 在 `meta_info.yaml` 中新增可选的 `adapter_version` 与 `benchmark_commit` 字段，并新增「不变量」章节，明确每个分数的 Benchmark 题目、Agent/Harness 版本、适配器版本与模型均不可变更。
 
 ### v1.2.0
 

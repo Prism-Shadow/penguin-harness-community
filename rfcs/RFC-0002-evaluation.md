@@ -48,12 +48,14 @@ status: "draft"                         # Required. Status: draft when submitted
 submit_time: "2026-10-29T12:00:00Z"     # Required. Submission timestamp in ISO 8601 UTC format
 harness_name: "PenguinHarness"          # Required. Name of the Harness used
 harness_version: "0.2.16"               # Required. Harness version in standard x.y.z format
+adapter_version: "<commit-or-version>"  # Optional. Evaluation adapter commit hash or version (e.g., penguin-harness-benchmark agents/ commit)
 harness_setting:                        # Optional. Custom Harness configuration object
   max_turns: 100
 model_name: "deepseek-flash-1017"       # Required. Model name (include explicit version suffix for models like deepseek-flash)
 model_provider: "deepseek"              # Required. Model provider
 thinking_level: "high"                  # Required. Reasoning level: low | medium | high | xhigh | max
 algorithm: "<plugin-id>"                # Optional. RSI algorithm plugin ID (must be a valid plugin_id)
+benchmark_commit: "<commit-hash>"       # Optional. Full commit hash of penguin-harness-benchmark pinning the Benchmark packages used
 training_data:                          # Optional. List of jointly trained benchmark-ids
   - "penguinharness-benchmark-gdpevo-essential-court-clerk-operations-train"
 validation_data:                        # Optional. List of jointly validated benchmark-ids
@@ -85,6 +87,8 @@ Required fields:
 
 Optional fields:
 
+- `adapter_version` — Version or full commit hash of the evaluation adapter used (e.g., the commit of `agents/` in `penguin-harness-benchmark` when running via Harbor); must stay fixed throughout the experiment.
+- `benchmark_commit` — Full commit hash of `penguin-harness-benchmark` pinning the exact Benchmark package definitions used in this experiment.
 - `harness_setting` — Arbitrary key-value object recording custom Harness settings.
 - `algorithm` — RSI algorithm plugin identifier (string); must be a valid `plugin_id`.
 - `training_data` — List of training Benchmark IDs (array of strings); each item must be a valid `benchmark-id`.
@@ -198,7 +202,15 @@ When evaluating self-evolution algorithms, we recommend using [GDPevo](https://a
 1. **Split Each Sub-Benchmark into an Independent Experiment**: Because training and evaluation across sub-benchmarks are strictly isolated (they must not be combined into one joint training run), each method on each sub-benchmark **must be recorded as its own separate `<experiment-id>` folder** (see [penguin-harness-benchmark#18](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/18)). Each `<experiment-id>` records its own `train-1`, `train-2`, ... phases and its paired `test` phase.
 2. **Aggregate Across Sub-Benchmarks via Leaderboard Expressions**: Each `<experiment-id>`'s `summary.yaml` summarizes only that single sub-benchmark; averaging scores and propagating sample standard deviations across the six sub-benchmarks is performed via expressions in [RFC-0005 Leaderboard](RFC-0005-leaderboard.md).
 
+## Invariants
+
+- **Fixed Inputs per Score**: For every recorded score (and across all phases and `attempt-<n>.yaml` trials within an `<experiment-id>`), four inputs must remain fixed and recorded: the **Benchmark tasks** (`benchmark_commit` and pinned upstream task versions), the **Agent / Harness version** (`harness_name`, `harness_version`, and `algorithm` if used), the **adapter version** (`adapter_version`), and the **model** (`model_name` with explicit version suffix, `model_provider`, and `thinking_level`). Changing any of these requires a new `<experiment-id>`.
+
 ## Changes
+
+### v1.3.0
+
+- Added optional `adapter_version` and `benchmark_commit` fields to `meta_info.yaml` and added the `Invariants` section requiring fixed Benchmark tasks, Agent/Harness version, adapter version, and model per recorded score.
 
 ### v1.2.0
 

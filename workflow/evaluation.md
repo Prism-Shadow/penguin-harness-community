@@ -15,7 +15,7 @@
 
 ## Evaluation PR Merge Criteria
 
-- **Reproducible setup.** In the PR description, include the benchmark version, test scope, run budget, key settings, and reproduction commands.
+- **Reproducible setup.** Record the Benchmark commit/version (`benchmark_commit`), Harness version, adapter version/commit (`adapter_version`), model version, test scope, run budget, key settings, and reproduction commands, and keep those four inputs fixed across all trials.
 - **Comparable conditions.** When comparing runs, use the same test tasks and grading rules. Explain any differences in the setups and how they affect the conclusions. If training or tuning is involved, document the data splits and hold the test tasks out of training and tuning.
 - **Complete run records.** Record every task in the declared test scope for each attempt in `attempt-<n>.yaml`. Include agent failures and timeouts, score them according to the rubric, and explain how they were handled. If infrastructure errors leave missing results, document the cause and complete the records before aggregating.
 - **Verifiable summaries.** Check the scores, duration, token usage, and cost in `summary.yaml` against `attempt-<n>.yaml`. Report duration in milliseconds and cost in USD using MMSP model list prices. State which phases and runs the summary covers. For a single attempt, set `score_std: null`. The `pass@k` field is optional.
@@ -66,5 +66,5 @@ Closes #<issue-number>
 ### Checklist
 - [x] Directory layout and YAML fields conform to RFC-0002 Evaluation
 - [x] `train-<n>` / `val-<n>` phases have numeric suffixes, `test/` has no numeric suffix, and `status: "draft"` is set in `meta_info.yaml`
-- [x] `model_name` includes the explicit version suffix (e.g., `deepseek-flash-1017`) and cost is calculated using MMSP model list prices
+- [x] Benchmark tasks (`benchmark_commit`), Harness version, adapter version (`adapter_version`, when used), and `model_name` (with explicit version suffix, e.g., `deepseek-flash-1017`) are recorded and fixed across all attempts; cost is calculated using MMSP model list prices
 ```
