@@ -11,7 +11,18 @@ A Plugin is a set of PenguinHarness modules packaged as a standard **npm package
 - **Server plugin**: exports server modules (`{ modules, replaces }`) that land in the PenguinHarness server's module tree (for example, an Agent Sandbox backend or a system app).
 - **Hybrid plugin**: a single package can carry both library contributions and server modules.
 
-Through this pluggable architecture, PenguinHarness can host any number of RSI algorithms side by side. Typically, each RSI algorithm is implemented as a standalone Plugin hosted in its own public repository, published as an npm package (or release tarball), and listed in the open-source [PenguinHarness Plugins Index](https://github.com/Prism-Shadow/penguin-harness-plugins) for discovery.
+Through this pluggable architecture, PenguinHarness can host any number of RSI algorithms and extensions side by side. Depending on **whether a capability is worth shipping to every user and releasing in lockstep with PenguinHarness itself**, a contribution belongs in one of four places (see [Plugins — Where plugins come from](https://penguin.ooo/docs/plugins#where-plugins-come-from)):
+
+## Where a Plugin Lives & Contribution Boundaries
+
+| Tier | Location | When it belongs here |
+| --- | --- | --- |
+| **Core library modules** | Main repo `library/*` | Fundamental harness runtime modules shared by the platform itself (such as `agent`, `session`, `auth`, `workbench`, `trace`). Only platform-level mechanisms that every PenguinHarness deployment depends on belong here. |
+| **Built-in plugins** | Main repo `plugins/*` (or external `@penguinharness/*` packages pinned in the main repo, e.g. `rsi-workbench`, `default-rsi-toolkit`) | Capabilities packaged and released alongside PenguinHarness (such as `browser-automation`, `goal`, `plan`, `sandbox-*`). Contribute here only when the plugin is broadly useful, stable, worth pushing to every PenguinHarness user, and appropriate to maintain on PenguinHarness's release cadence. |
+| **Community / third-party plugins** | Independent public repository + [PenguinHarness Plugins Index](https://github.com/Prism-Shadow/penguin-harness-plugins) | The default path for RSI algorithm plugins, domain toolkits, and external product wrappers. Source code lives in its own repository, publishes on its own cadence (npm or GitHub Release tarball), and registers a versioned entry in the index so users can discover and install it on demand. |
+| **Private / unlisted plugins** | Local directory or direct npm package | Experimental or internal plugins that need no public listing: link locally via `penguin plugin link <path>` or install directly by npm package name. |
+
+The rest of this RFC specifies the shared package format used by plugins across these tiers, along with the submission workflow for community plugins.
 
 ## Package Layout
 
@@ -204,7 +215,7 @@ Listing in [PenguinHarness Plugins](https://github.com/Prism-Shadow/penguin-harn
 
 - **Algorithm–Data Decoupling**: An RSI algorithm Plugin contains only the generic **method** itself (such as prompt or skill evolution, reflection loops, experience distillation, or trajectory optimization) and **must not hardcode or bind to any specific Benchmark dataset**. Any RSI Plugin conforming to this RFC can be applied directly to any Benchmark conforming to [RFC-0001 Benchmark](RFC-0001-benchmark.md).
 - **Static Declaration via `ifaces.json`**: Nothing executes a plugin package to discover what it carries. `package.json` holds npm fields only (the legacy `package.json#penguin` block is retired and ignored); all contributions are declared as static literals in `src/index.ts` and compiled into `ifaces.json` by `penguin-gen-ifaces`, which both PenguinHarness and the plugin index CI read statically.
-- **Index–Source Separation**: [PenguinHarness Plugins](https://github.com/Prism-Shadow/penguin-harness-plugins) is a curated **index** of immutable versioned manifests (`manifest.toml` + `package-lock.json` pinned by SHA-512 `integrity`), not a source monorepo. Plugin source code lives in its own public repository and installs from npm or a declared release tarball channel.
+- **Index–Source Separation**: [PenguinHarness Plugins](https://github.com/Prism-Shadow/penguin-harness-plugins) is a curated **index** of immutable versioned manifests (`manifest.toml` + `package-lock.json` pinned by SHA-512 `integrity`), not a source monorepo. Community and third-party plugin source code lives in its own public repository and installs from npm or a declared release tarball channel; only core library modules (`library/*`) and built-in plugins (`plugins/*`, or explicitly pinned external built-ins) ship directly with the main PenguinHarness repository.
 
 ## Changes
 

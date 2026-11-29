@@ -11,7 +11,18 @@ Plugin 是由一组 PenguinHarness 模块组成的标准 **npm 包**（详见官
 - **服务端插件（Server plugin）**：通过默认导出 `{ modules, replaces }` 声明服务端模块，安装后进入 PenguinHarness 服务端的模块树（例如 Agent Sandbox 后端或系统应用）。
 - **混合插件**：同一个包可以同时携带内容库贡献与服务端模块。
 
-借助这一可插拔架构，PenguinHarness 可以同时适配任意数量的 RSI 算法。通常我们会将一个 RSI 算法实现为独立插件，源码托管在独立的公开仓库中，发布为 npm 包（或 Release 压缩包），并提交至开源的 [PenguinHarness Plugins 索引仓库](https://github.com/Prism-Shadow/penguin-harness-plugins) 供社区发现与安装。
+借助这一可插拔架构，PenguinHarness 可以同时适配任意数量的 RSI 算法与功能扩展。按「**是否值得推送给每一位用户、是否值得随 PenguinHarness 同步发布与长期维护**」这一核心界限，贡献可以落在四个层级之一（参见官方文档[插件从哪里来](https://penguin.ooo/zh/docs/plugins#%E6%8F%92%E4%BB%B6%E4%BB%8E%E5%93%AA%E9%87%8C%E6%9D%A5)）：
+
+## 插件归属与贡献界限
+
+| 层级 | 所在位置 | 适用界限 |
+| --- | --- | --- |
+| **核心模块库（Library modules）** | 主仓 `library/*` | 构成 PenguinHarness 运行时底座的基础共享模块（如 `agent`、`session`、`auth`、`workbench`、`trace` 等）。仅当某项能力属于所有部署都依赖的平台级通用机制时，才应贡献到 `library/`。 |
+| **内置插件（Built-in plugins）** | 主仓 `plugins/*`（或由主仓锁定发布的外部内置插件，如 `rsi-workbench`、`default-rsi-toolkit`） | 遵循标准插件包格式，但随 PenguinHarness 一同打包、发布与预置（如 `browser-automation`、`goal`、`plan`、`sandbox-*`）。**判定界限**：只有足够通用、稳定、值得推送给每一位 PenguinHarness 用户并随主仓节奏同步维护的插件，才适合合入主仓 `plugins/`。 |
+| **社区 / 第三方插件** | 独立公开仓库 + [PenguinHarness Plugins 索引仓库](https://github.com/Prism-Shadow/penguin-harness-plugins) | 绝大多数 RSI 算法插件、细分领域工具包与外部产品封装的默认路径。源码托管在各自公开仓库中，按自身节奏发布 npm 包或 GitHub Release 压缩包，再向索引仓库提交版本条目；服务端会在**插件**页将其与内置插件合并展示，供用户按需安装。 |
+| **私有 / 未收录插件** | 本机目录或直接 npm 包 | 实验性或团队内部插件无需进入索引：本地用 `penguin plugin link <path>` 原位链接，或按 npm 包名直接安装即可。 |
+
+下文规定各层级插件通用的包格式规范，以及社区插件向索引仓库提交的流程。
 
 ## 包目录结构
 
@@ -204,7 +215,7 @@ export default { modules: [ExampleRsiToolkitPlugin] } satisfies Plugin;
 
 - **算法与数据解耦**：RSI 算法插件只包含通用的**方法（Method）**本身（如提示词与技能演化、反思循环、经验归纳或轨迹优化等），**不得与具体的 Benchmark 数据集或特定任务硬编码绑定**。遵循本规范的任意 RSI 插件都应能直接应用于任意符合 [RFC-0001 Benchmark](RFC-0001-benchmark.zh.md) 的数据集。
 - **基于 `ifaces.json` 的静态声明**：任何环节都不靠执行插件包来发现其能力。`package.json` 只承载 npm 自身字段（旧版 `package.json#penguin` 块已废弃且不再读取）；所有贡献都以静态字面量写在 `src/index.ts` 中，并在构建时经 `penguin-gen-ifaces` 生成 `ifaces.json`，服务端与插件索引 CI 均静态读取该文件。
-- **索引与源码分离**：[PenguinHarness Plugins](https://github.com/Prism-Shadow/penguin-harness-plugins) 是社区**插件索引仓**（按版本存放不可变的 `manifest.toml` 与 `package-lock.json`，并以 SHA-512 `integrity` 锁定字节内容），而非插件源码单仓。插件源码存放于各自的公开仓库，实际安装从 npm 或条目指明的 Release 压缩包渠道拉取。
+- **索引与源码分离**：[PenguinHarness Plugins](https://github.com/Prism-Shadow/penguin-harness-plugins) 是社区**插件索引仓**（按版本存放不可变的 `manifest.toml` 与 `package-lock.json`，并以 SHA-512 `integrity` 锁定字节内容），而非插件源码单仓。社区与第三方插件的源码存放在各自公开仓库，从 npm 或条目指明的 Release 压缩包渠道安装；只有核心模块库（`library/*`）与值得随主仓同步发布给所有用户的内置插件（`plugins/*` 或主仓显式锁定的外部内置插件）才随 PenguinHarness 主仓一起分发。
 
 ## 变更记录
 
