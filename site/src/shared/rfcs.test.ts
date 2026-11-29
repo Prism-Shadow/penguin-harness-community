@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { rfcLabelsFor } from "../../scripts/rfcs/labels.mjs";
+import { rfcLabelsFor } from "artspec";
 import {
   buildRfcIndexRows,
   buildRfcTree,

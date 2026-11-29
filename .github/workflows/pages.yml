@@ -8,7 +8,7 @@ on:
       - "site/**"
       - "assets/**"
       - "scripts/community-agent-sync*"
-      - "scripts/check-rfcs*"
+      - "artspec.config.json"
       - "community/**"
       - "roadmap/**"
       - "workflow/**"
@@ -21,7 +21,7 @@ on:
       - "site/**"
       - "assets/**"
       - "scripts/community-agent-sync*"
-      - "scripts/check-rfcs*"
+      - "artspec.config.json"
       - "community/**"
       - "roadmap/**"
       - "workflow/**"
@@ -42,6 +42,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       # the quests board and contributor leaderboard are built with the synced quests-data branch
       - name: Check out the quests data
@@ -62,8 +64,8 @@ jobs:
           cache: "npm"
           cache-dependency-path: site/package-lock.json
 
-      - name: Test task author sync and RFC checker
-        run: node --test scripts/community-agent-sync.test.mjs scripts/check-rfcs.test.mjs
+      - name: Test task author sync
+        run: node --test scripts/community-agent-sync.test.mjs
 
       - name: Install dependencies
         working-directory: ./site

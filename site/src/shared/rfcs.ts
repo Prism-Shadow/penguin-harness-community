@@ -1,252 +1,151 @@
 /**
- * Computed RFC header metadata and Smartlog PR Stack Graph tree for the Shared RSI Community site:
- * - Current version: highest SemVer `### vX.Y.Z` under `## Changes` (EN) or `## 变更记录` (ZH)
- * - Update time: last date (`YYYY-MM-DD`) a related PR was opened or merged into `main`
- * - Related PRs: all `request-for-comments` PRs editing the RFC document
+ * Computed RFC header metadata, pretty release changes, and Smartlog PR Stack Graph tree
+ * for the Shared RSI Community site — powered by `artspec`.
  */
+import {
+  compareSemver,
+  computeRfcMeta,
+  countRfcTreeEntries,
+  extractRfcChanges,
+  extractRfcHeaderFields,
+  isSemver as isValidRfcSemver,
+  relatedRfcPrs,
+  rfcDocVersion,
+  type RfcChangesSection,
+  type RfcEditionPr,
+  type RfcHeaderField,
+  type RfcIndexRow,
+  type RfcMeta,
+  type RfcPrDocRef,
+  type RfcPrRecord,
+  type RfcRelatedPr,
+  type RfcStatus,
+  type RfcTreeNode,
+} from "artspec";
 import type { DocLink } from "./site";
 
-export type RfcStatus = "merged" | "open" | "draft" | "closed";
+export {
+  compareSemver,
+  computeRfcMeta,
+  countRfcTreeEntries,
+  extractRfcChanges,
+  extractRfcHeaderFields,
+  isValidRfcSemver,
+  relatedRfcPrs,
+  rfcDocVersion,
+  type RfcChangesSection,
+  type RfcEditionPr,
+  type RfcHeaderField,
+  type RfcIndexRow,
+  type RfcMeta,
+  type RfcPrDocRef,
+  type RfcPrRecord,
+  type RfcRelatedPr,
+  type RfcStatus,
+  type RfcTreeNode,
+};
 
-export interface RfcPrDocRef {
-  id: string;
-  number: string;
-  title: string;
-  titleZh?: string;
-  version?: string;
-}
-
-export interface RfcPrRecord {
-  number: number;
-  title: string;
-  url: string;
-  status: RfcStatus;
-  baseRefName: string;
-  headRefOid: string;
-  createdAt?: string | null;
-  mergedAt?: string | null;
-  closedAt?: string | null;
-  rfcs: RfcPrDocRef[];
-}
-
-export interface RfcRelatedPr {
-  number: number;
-  title: string;
-  url: string;
-  status: RfcStatus;
-  date?: string;
-}
-
-export interface RfcMeta {
-  version?: string;
-  updatedAt?: string;
-  prs: RfcRelatedPr[];
-}
-
-export interface RfcEditionPr {
-  number: number;
-  title: string;
-  url: string;
-  status: RfcStatus;
-  version?: string;
-}
-
-export interface RfcIndexRow {
-  id: string;
-  number: string;
-  title: string;
-  href: string;
-  external: boolean;
-  status: RfcStatus;
-  prNumber?: number;
-  prHref?: string;
-  version?: string;
-  updatedAt?: string;
-  prs: RfcRelatedPr[];
-  openEditions: RfcEditionPr[];
-}
-
-export interface RfcTreeNode {
-  key: string;
-  label?: string;
-  entry?: RfcIndexRow;
-  editionPr?: RfcEditionPr;
-  children?: RfcTreeNode[];
-}
-
-const SEMVER_REGEX =
-  /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
-
-export function isValidRfcSemver(version: string): boolean {
-  const m = SEMVER_REGEX.exec(version.trim());
-  if (!m) return false;
-  return Number(m[1]) !== 0 || Number(m[2]) !== 0 || Number(m[3]) !== 0;
-}
-
-function comparePreRelease(a: string, b: string): number {
-  const pa = a.split(".");
-  const pb = b.split(".");
-  const len = Math.max(pa.length, pb.length);
-  for (let i = 0; i < len; i += 1) {
-    const ia = pa[i];
-    const ib = pb[i];
-    if (ia === undefined) return -1;
-    if (ib === undefined) return 1;
-    if (ia === ib) continue;
-    const na = /^(?:0|[1-9]\d*)$/.test(ia);
-    const nb = /^(?:0|[1-9]\d*)$/.test(ib);
-    if (na && nb) return Number(ia) - Number(ib);
-    if (na) return -1;
-    if (nb) return 1;
-    return ia < ib ? -1 : 1;
-  }
-  return 0;
-}
-
-export function compareSemver(a: string, b: string): number {
-  const ma = SEMVER_REGEX.exec(a.trim());
-  const mb = SEMVER_REGEX.exec(b.trim());
-  if (!ma && !mb) return 0;
-  if (!ma) return -1;
-  if (!mb) return 1;
-  const core =
-    Number(ma[1]) - Number(mb[1]) ||
-    Number(ma[2]) - Number(mb[2]) ||
-    Number(ma[3]) - Number(mb[3]);
-  if (core !== 0) return core;
-  const pa = ma[4] ?? "";
-  const pb = mb[4] ?? "";
-  if (!pa && !pb) return 0;
-  if (!pa && pb) return 1;
-  if (pa && !pb) return -1;
-  return comparePreRelease(pa, pb);
-}
-
-/** Highest SemVer `### vX.Y.Z` heading under `## Changes` (EN) or `## 变更记录` (ZH). */
-export function rfcDocVersion(raw: string): string | undefined {
-  const text = raw.replace(/<!--[\s\S]*?-->/g, "");
-  const changes = /^##\s+(?:Changes|变更记录)\s*$/m.exec(text);
-  if (!changes) return undefined;
-  const after = text.slice(changes.index + changes[0].length);
-  const next = after.search(/\n##\s+/);
-  const block = next >= 0 ? after.slice(0, next) : after;
-  const versions = [...block.matchAll(/^###\s+(\S+)\s*$/gm)]
-    .map((m) => m[1]!)
-    .filter((v) => isValidRfcSemver(v));
-  return versions.sort(compareSemver).at(-1);
-}
-
-function relatedPrDate(pr: RfcPrRecord): string | undefined {
-  const mergedIntoMain = pr.status === "merged" && (!pr.baseRefName || pr.baseRefName === "main");
-  const at = mergedIntoMain ? (pr.mergedAt ?? pr.createdAt) : pr.createdAt;
-  return at ? at.slice(0, 10) : undefined;
-}
-
-/** Pull requests (`request-for-comments`) that edit an RFC document. */
-export function relatedRfcPrs(
-  rfcId: string,
-  rfcNumber: string,
-  records: readonly RfcPrRecord[],
-): RfcRelatedPr[] {
-  return records
-    .flatMap((pr): RfcRelatedPr[] => {
-      const edits = (pr.rfcs ?? []).some((ref) => ref.id === rfcId || ref.number === rfcNumber);
-      if (!edits) return [];
-      const date = relatedPrDate(pr);
-      return [
-        {
-          number: pr.number,
-          title: pr.title,
-          url: pr.url,
-          status: pr.status,
-          ...(date ? { date } : {}),
-        },
-      ];
-    })
-    .sort((a, b) => a.number - b.number);
-}
-
-/** Derive the canonical RFC ID (`RFC-0003-plugin`) and number (`RFC-0003`) from a `DocLink`. */
+/** Extract `{ id, number }` from a `DocLink` pointing at `rfcs/RFC-NNNN-slug.md`. */
 export function rfcIdentityOfDoc(doc: Pick<DocLink, "source">): { id: string; number: string } | null {
-  const match = /^rfcs\/((RFC-\d+)-.+)\.md$/.exec(doc.source.en);
-  if (!match) return null;
-  return { id: match[1]!, number: match[2]! };
+  const m = /(?:^|\/)(RFC-(\d{4})-[a-z0-9-]+)\.md$/i.exec(doc.source.en);
+  if (!m) return null;
+  return { id: m[1]!, number: `RFC-${m[2]!}` };
 }
 
-/**
- * Compute header metadata for an RFC page:
- * - `version`: highest SemVer under `## Changes` / `## 变更记录`
- * - `updatedAt`: last date (`YYYY-MM-DD`) a related PR was opened or merged into `main`
- *   (closed unmerged PRs do not count)
- * - `prs`: every related PR, oldest first
- */
+/** Compute `RfcMeta` for one landed RFC document from its raw Markdown and PR records. */
 export function rfcMetaForDoc(
   doc: Pick<DocLink, "source">,
-  raw: string,
-  fallbackRaw: string | undefined,
+  rawMarkdown: string,
+  fallbackMarkdown: string | undefined,
   records: readonly RfcPrRecord[],
 ): RfcMeta {
   const identity = rfcIdentityOfDoc(doc);
-  const version = rfcDocVersion(raw) ?? (fallbackRaw ? rfcDocVersion(fallbackRaw) : undefined);
-  const prs = identity ? relatedRfcPrs(identity.id, identity.number, records) : [];
-  const updatedAt = prs
-    .filter((pr) => pr.status !== "closed" && pr.date)
-    .map((pr) => pr.date!)
-    .sort()
-    .at(-1);
-  return {
-    ...(version ? { version } : {}),
-    ...(updatedAt ? { updatedAt } : {}),
-    prs,
-  };
+  if (!identity) {
+    const version = rfcDocVersion(rawMarkdown) ?? (fallbackMarkdown ? rfcDocVersion(fallbackMarkdown) : undefined);
+    const fields = extractRfcHeaderFields(rawMarkdown);
+    return {
+      ...(fields.length > 0 ? { fields } : {}),
+      ...(version ? { version } : {}),
+      prs: [],
+    };
+  }
+  return computeRfcMeta(identity.id, identity.number, rawMarkdown, records, fallbackMarkdown);
+}
+
+/** Extract structured `## Changes` / `## 变更记录` linked with per-version PRs for one landed RFC. */
+export function rfcChangesForDoc(
+  doc: Pick<DocLink, "source">,
+  rawMarkdown: string,
+  records: readonly RfcPrRecord[],
+): RfcChangesSection | undefined {
+  const identity = rfcIdentityOfDoc(doc);
+  if (!identity) return undefined;
+  return extractRfcChanges(rawMarkdown, identity.id, identity.number, records);
 }
 
 /**
- * Build the auto-generated RFC index rows from landed `rfcs/RFC-*.md` docs plus any active
- * (`open` or `draft`) PRs introducing new RFCs not yet landed on `main`.
+ * Strip leading header metadata bullet list (e.g. Feature Name / Start Date) and the trailing
+ * `## Changes` / `## 变更记录` section from compiled RFC HTML when rendered by `<RfcMeta>` and `<RfcChanges>`.
  */
+export function stripRfcRenderedMetaAndChanges(
+  html: string,
+  hasFields: boolean,
+  hasChanges: boolean,
+): string {
+  let out = html;
+  if (hasFields) {
+    out = out.replace(
+      /^\s*(?:<p>(?:<a[^>]*>(?:中文版|English)<\/a>)<\/p>\s*)?<ul\b[^>]*>[\s\S]*?<\/ul>\s*/i,
+      "",
+    );
+  }
+  if (hasChanges) {
+    out = out.replace(/<h2\b[^>]*>\s*(?:Changes|变更记录)\s*<\/h2>[\s\S]*$/i, "");
+  }
+  return out;
+}
+
+/** Combine landed RFC pages with open/draft RFC PRs into sorted index rows. */
 export function buildRfcIndexRows(
-  docs: readonly Pick<DocLink, "slug" | "title" | "source">[],
+  landedDocs: readonly Pick<DocLink, "slug" | "title" | "source">[],
   locale: "en" | "zh",
-  hrefOf: (doc: Pick<DocLink, "slug" | "title" | "source">) => string,
-  rawOf: (doc: Pick<DocLink, "slug" | "title" | "source">) => string,
-  fallbackRawOf: (doc: Pick<DocLink, "slug" | "title" | "source">) => string | undefined,
+  hrefFor: (doc: Pick<DocLink, "slug" | "title" | "source">) => string,
+  rawFor: (doc: Pick<DocLink, "slug" | "title" | "source">) => string,
+  fallbackRawFor: (doc: Pick<DocLink, "slug" | "title" | "source">) => string | undefined,
   records: readonly RfcPrRecord[],
 ): RfcIndexRow[] {
   const rowsById = new Map<string, RfcIndexRow>();
 
-  for (const doc of docs) {
+  for (const doc of landedDocs) {
     const identity = rfcIdentityOfDoc(doc);
     if (!identity) continue;
-    const meta = rfcMetaForDoc(doc, rawOf(doc), fallbackRawOf(doc), records);
-    const docPrs = records.filter(
-      (pr) =>
-        (!pr.baseRefName || pr.baseRefName === "main") &&
-        (pr.rfcs ?? []).some((ref) => ref.id === identity.id),
-    );
-    const mergedDocPrs = docPrs
-      .filter((pr) => pr.status === "merged")
-      .sort((a, b) => a.number - b.number);
-    const mainPr = mergedDocPrs[0];
-    const openEditions: RfcEditionPr[] = docPrs
-      .filter((pr) => pr.status === "open" || pr.status === "draft")
-      .sort((a, b) => a.number - b.number)
-      .map((pr) => {
-        const ref = pr.rfcs.find((r) => r.id === identity.id);
-        return {
-          number: pr.number,
-          title: pr.title,
-          url: pr.url,
-          status: pr.status,
-          ...(ref?.version ? { version: ref.version } : {}),
-        };
-      });
+    const meta = rfcMetaForDoc(doc, rawFor(doc), fallbackRawFor(doc), records);
     const shortTitle = doc.title[locale].replace(/^RFC-\d+\s*/, "").trim() || doc.title[locale];
+    const mainPr =
+      meta.prs.find((pr) => pr.status === "merged") ??
+      meta.prs.find((pr) => pr.status === "open" || pr.status === "draft") ??
+      meta.prs[0];
+    const openEditions: RfcEditionPr[] = [];
+    for (const pr of records) {
+      if (pr.status !== "open" && pr.status !== "draft") continue;
+      if (pr.baseRefName && pr.baseRefName !== "main") continue;
+      const match = (pr.rfcs ?? []).find(
+        (ref) => ref.id === identity.id || ref.number === identity.number,
+      );
+      if (!match) continue;
+      openEditions.push({
+        number: pr.number,
+        title: pr.title,
+        url: pr.url,
+        status: pr.status,
+        ...(match.version ? { version: match.version } : {}),
+      });
+    }
     rowsById.set(identity.id, {
       id: identity.id,
       number: identity.number,
       title: shortTitle,
-      href: hrefOf(doc),
+      href: hrefFor(doc),
       external: false,
       status: "merged",
       ...(mainPr ? { prNumber: mainPr.number, prHref: mainPr.url } : {}),
@@ -378,15 +277,6 @@ export function buildRfcTree(rows: readonly RfcIndexRow[], locale: "en" | "zh"):
     }
   }
   return tree;
-}
-
-export function countRfcTreeEntries(node: RfcTreeNode): number {
-  let count = 0;
-  for (const child of node.children ?? []) {
-    if (child.entry) count += 1;
-    count += countRfcTreeEntries(child);
-  }
-  return count;
 }
 
 function formatTreeLines(nodes: readonly RfcTreeNode[], siteOrigin?: string, depth = 0): string[] {
