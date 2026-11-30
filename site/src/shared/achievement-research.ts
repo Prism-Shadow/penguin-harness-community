@@ -318,38 +318,46 @@ const solExecBenchErnie: TopicDefinition = {
 const hleEvalPr = `${REPO.bench}/pull/32`;
 const honestyPr = `${REPO.bench}/pull/42`;
 
+const autoBenchKbRepo = "https://github.com/Prism-Shadow/AutoBench-Knowledge-Base";
+const autoBenchCollectionUrl = `${autoBenchKbRepo}/tree/main/Benchmark-Collection`;
+
 const autoBenchJudgeAlignment: TopicDefinition = {
   id: "auto-bench-judge-alignment",
   title: {
-    zh: "从原始数据自动生成评测基准实验",
-    en: "Automated Benchmark Generation and Judge Calibration",
+    zh: "AutoBench 高质量评测基准自动合成系统",
+    en: "AutoBench: A System for Synthesizing High-Quality Benchmarks",
   },
   phases: [
     {
       label: L.bench,
-      pending: P.integrate,
+      state: "active",
       work: {
-        zh: "从已完成 Harbor 改造的 TableQA（#103）等基准抽取判分边界争议样本，建立人类专家裁决金标准。",
-        en: "Curate ambiguous boundary samples from Harbor-adapted TableQA (#103) with human expert gold labels.",
+        zh: "收集调研 18 个垂域（财务、法律、医疗、数据分析、表格问答、Code、Cowork 与多轮交互、Long Horizon、Infra、Browser Use、Safety 等）的高质量 Benchmark 以及 Auto Benchmark、AutoResearch、数据合成方向的前沿工作，筛选代表性基准完成 Harbor 环境适配，构建服务评测打分的 Judge KB（覆盖 Question、Rubric、Solvability、Rule-based Quality 四维准则）与服务题目生产的 Builder KB（覆盖造题方法、ENV 构建与 Rubric 设计）。",
+        en: "Survey high-quality benchmarks across 18 vertical domains alongside frontier work on Auto Benchmark, AutoResearch, and data synthesis. Adapt representative benchmarks to Harbor environments and build dual dynamic knowledge bases: Judge KB (covering Question, Rubric, Solvability, and Rule-based Quality criteria) and Builder KB (covering task synthesis, ENV construction, and rubric design).",
       },
       dataset: {
-        zh: "包含客观简答等价判分边界题（可复用 PR #32 与 PR #42 的双口径分歧样本）与主观成对盲测样本。",
-        en: "Combines short-answer equivalence boundary cases (bootstrapped with PR #32 and PR #42 judge disagreements) and paired blind samples.",
+        zh: "各领域代表性开源 Benchmark 筛选样本集、动态双知识库（Judge KB 与 Builder KB）初始条目，以及包含好题与坏题的人工偏序标注真值对。",
+        en: "Curated multi-domain benchmark suites, initial entries for Judge KB and Builder KB, and human preference ground-truth pairs across good and bad task samples.",
       },
-      evidence: { zh: "带专家双盲标注与争议理由说明的校准样本集。", en: "A calibration dataset with double-blind expert labels and rationales." },
-      issues: [103],
+      evidence: {
+        zh: "AutoBench-Knowledge-Base 第一阶段调研库、Harbor 标准化适配基准包，以及 Judge KB 与 Builder KB 初始版本。",
+        en: "Stage-1 survey repository in AutoBench-Knowledge-Base, Harbor-adapted benchmark packages, and initial versions of Judge KB and Builder KB.",
+      },
       references: [
-        { label: { zh: "HLE 简答人工复核记录 PR #32", en: "HLE manual judge audit PR #32" }, url: hleEvalPr },
-        { label: { zh: "盲测/非盲测判分对比 PR #42", en: "Blind vs. non-blind judge audit PR #42" }, url: honestyPr },
+        { label: { zh: "AutoBench Knowledge Base 仓库", en: "AutoBench Knowledge Base repository" }, url: autoBenchKbRepo },
+        { label: { zh: "Benchmark Collection 调研收集目录", en: "Benchmark Collection directory" }, url: autoBenchCollectionUrl },
       ],
     },
     {
       label: L.algo,
       work: {
-        zh: "开发 Auto Bench 插件（#78），实现从原始业务数据自动生成评测题、引入人类选样、边界样本消歧与多轮判分规则修订。",
-        en: "Develop the Auto Bench plugin (#78) supporting automated task generation from raw data, human sample selection, boundary disambiguation, and iterative rubric refinement.",
+        zh: "基于 Auto-Research 核心底座围绕双知识库构建 Creator Agent、Builder Agent、Judge Agent、Editor Agent 四个智能体（#78）。先运行 3 轮 Judge 校准阶段（对比 Judge Agent 在候选对上的偏序判定与人工偏序真值，由 Editor Agent 结合系统运行 Trace 迭代修订并冻结 Judge KB），再运行 3 轮 Benchmark 生产阶段（由 Builder Agent 搭建并行 Subagent 与 Verifier 合成新题，依据 Judge Agent 输出的多维评分与报告驱动 Editor Agent 持续优化 Builder 与 Builder KB）。",
+        en: "Build four agents (Creator, Builder, Judge, and Editor) around the dual knowledge bases on top of the Auto-Research core (#78). Run 3 rounds of Judge calibration against human preference ground truth to refine and freeze Judge KB, followed by 3 rounds of Benchmark production where Builder orchestrates parallel subagents and verifiers while Editor optimizes Builder and Builder KB from Judge reports and execution traces.",
       },
-      evidence: { zh: "Auto Bench 插件实现与判分规则多轮迭代校准工具链。", en: "Auto Bench plugin implementation and iterative rubric calibration toolchain." },
+      evidence: {
+        zh: "校准冻结后的 Judge KB、经多轮迭代优化的 Builder Agent System 与 Builder KB，以及封装发布的 PenguinHarness AutoBench 插件（#78）。",
+        en: "Calibrated and frozen Judge KB, iteratively optimized Builder Agent System and Builder KB, and the packaged PenguinHarness AutoBench plugin (#78).",
+      },
       issues: [78],
     },
     {
@@ -357,10 +365,13 @@ const autoBenchJudgeAlignment: TopicDefinition = {
       state: "planned",
       pending: P.benchAcceptance,
       work: {
-        zh: "待校准样本集与 #78 插件就绪后，对比「LLM 零样本自动生成判分规则」与「Auto Bench 人机协同校准判分器」，测量与人类专家裁决的一致率（Cohen's κ）、边界样本误判率及抑制奖励黑客的效果。",
-        en: "Once the calibration set and #78 plugin are ready, compare zero-shot LLM rubric generation against the calibrated Auto Bench judge, measuring human agreement (Cohen's κ), boundary error rates, and reward-hacking resistance.",
+        zh: "在多个目标领域上开展三组对照验证实验：对比「Baseline 1（固定 Prompts 直接生成）」、「Baseline 2（未经数据飞轮优化的初始 AutoBench 系统）」与「经数据飞轮优化后生成的 Benchmark」，评测各组在 Direction（Question、Rubric）与 Quality（Solvability、Rule-based Quality）四个维度的得分表现，以及 Judge Agent 校准前后与人工偏序真值的一致率。",
+        en: "Conduct three-way comparative experiments across target domains comparing fixed-prompt generation (Baseline 1), the unoptimized initial AutoBench system (Baseline 2), and the data-flywheel-optimized AutoBench system across Direction (Question, Rubric) and Quality (Solvability, Rule-based Quality) dimensions as well as Judge agreement with human preferences.",
       },
-      evidence: { zh: "判分一致率对照表、误判案例消融分析与 Auto Bench 验收报告。", en: "Judge agreement comparison tables, boundary error ablations, and the Auto Bench evaluation report." },
+      evidence: {
+        zh: "自动合成的高质量垂域 Benchmark 样本集、各维度表现与人工偏序一致率对比表，以及完整实验验证报告。",
+        en: "Synthesized domain benchmark suites, multi-dimensional score and human preference agreement comparison tables, and a complete evaluation report.",
+      },
     },
   ],
 };
@@ -1206,7 +1217,7 @@ const publishedAppProjects = [
 
 const routeProjects: Record<RouteId, ProjectDefinition[]> = {
   infra: [autoResearch, ascendInference, qwenPostTraining, solExecBenchErnie],
-  "auto-bench": [turingBenchWritingRealism],
+  "auto-bench": [autoBenchJudgeAlignment, turingBenchWritingRealism],
   agent: [contextCompactionHandoff, personalAgentComputerUse, companyModeCoordination],
   platform: [
     { ...gdpevoSkillEvolution, followUp: gdpevoOntologyTransfer },
