@@ -12,7 +12,7 @@
  *    - Scans GitHub Issues labeled `task` in `Prism-Shadow/penguin-harness-community`
  *      authored by authorized RSI Community Committee members (`COMMITTEE_HANDLES`),
  *      plus comments (`/claim`, `/unclaim`, `/complete`) and linked target-repo PRs.
- *    - Enforces <= 2 concurrent `in_progress` claims per user and the 30-day completion
+ *    - Enforces <= 4 concurrent `in_progress` claims per user and the 30-day completion
  *      grace period; updates the GitHub Issue body (`### Status`, `### Assignee`,
  *      `### Pull Request`) when a transition occurs.
  *    - Writes `quests.json` and `tasks.yaml` into `--out <dir>` (published to the
@@ -112,7 +112,7 @@ const COMMANDS_REFERENCE_MD = [
   "",
   "| Command / 指令 | Who / 权限 | Action / 说明 |",
   "| :--- | :--- | :--- |",
-  "| `/claim` | Any contributor / 任意社区成员 | Claim an `open` task (first-come, first-served; max 2 active claims per user; 30-day grace period) / 认领待认领任务（先到先得，每人同时最多 2 个进行中任务，宽限期 30 天） |",
+  "| `/claim` | Any contributor / 任意社区成员 | Claim an `open` task (first-come, first-served; max 4 active claims per user; 30-day grace period) / 认领待认领任务（先到先得，每人同时最多 4 个进行中任务，宽限期 30 天） |",
   "| `/claim @username` | Committee / 委员会成员 | Assign or reassign task to `@username` / 指定或改派任务认领人为 `@username` |",
   "| `/claim https://github.com/.../pull/123` | Assignee or Committee / 认领人或委员会 | Link a target-repository Pull Request URL to this task / 关联目标仓库 PR 链接 |",
   "| `/unclaim` | Assignee or Committee / 认领人或委员会 | Release claim and reset task status to `open` / 释放认领并将任务重置为 `open` 待认领状态 |",
@@ -190,7 +190,7 @@ export function formatTaskIssueBody(task, sourceIssueNumber) {
 
 function parseTasksYaml(content) {
   const maxConcurrentMatch = content.match(/max_concurrent_claims_per_user:\s*(\d+)/);
-  const maxConcurrent = maxConcurrentMatch ? Number(maxConcurrentMatch[1]) : 2;
+  const maxConcurrent = maxConcurrentMatch ? Number(maxConcurrentMatch[1]) : 4;
 
   const taskBlocks = content.split(/\n  - id:\s*/).slice(1);
   const tasks = taskBlocks.map((block) => {
@@ -234,7 +234,7 @@ function parseTasksYaml(content) {
   return { maxConcurrent, tasks };
 }
 
-function serializeTasksYaml(tasks, maxConcurrent = 2) {
+function serializeTasksYaml(tasks, maxConcurrent = 4) {
   const esc = (s) => String(s ?? "").replace(/\\/g, "\\\\").replace(/"/g, '\\"');
   const lines = [
     "# Shared RSI Community — Task Board Registry",

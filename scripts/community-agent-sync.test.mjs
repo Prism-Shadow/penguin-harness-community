@@ -10,7 +10,7 @@ test("syncs Issue authors independently of claimants and body fields", () => {
   const dir = mkdtempSync(join(tmpdir(), "quest-authors-"));
   try {
     mkdirSync(join(dir, "community"));
-    writeFileSync(join(dir, "community/tasks.yaml"), "max_concurrent_claims_per_user: 2\ntasks:\n");
+    writeFileSync(join(dir, "community/tasks.yaml"), "max_concurrent_claims_per_user: 4\ntasks:\n");
     const body = "### Title (English)\n\nExample task\n\n### Description (English)\n\nExample description.\n\n### Author\n\nforged-user\n";
     const now = new Date().toISOString();
     const fixture = [
@@ -58,7 +58,7 @@ test("retains the original author when repairing and creating recurring copies",
   const dir = mkdtempSync(join(tmpdir(), "recurring-quest-author-"));
   try {
     mkdirSync(join(dir, "community"));
-    writeFileSync(join(dir, "community/tasks.yaml"), "max_concurrent_claims_per_user: 2\ntasks:\n");
+    writeFileSync(join(dir, "community/tasks.yaml"), "max_concurrent_claims_per_user: 4\ntasks:\n");
     const fixturePath = join(dir, "issues.json");
     const now = new Date().toISOString();
     const makeBody = (title, assignee) =>
@@ -124,6 +124,57 @@ test("retains the original author when repairing and creating recurring copies",
     savedSource.body = makeBody("Renamed recurring evaluation", "first-claimant");
     writeIssues([savedSource, savedCopy, newest]);
     assert.equal(sync("1")[0].author, "Yu-Yang-Li");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("allows up to 4 concurrent in_progress claims per user and resets the 5th to open", () => {
+  const dir = mkdtempSync(join(tmpdir(), "quest-claim-cap-"));
+  try {
+    mkdirSync(join(dir, "community"));
+    writeFileSync(join(dir, "community/tasks.yaml"), "max_concurrent_claims_per_user: 4\ntasks:\n");
+    const now = new Date().toISOString();
+    const makeTaskIssue = (number, assignee = "Nhckdvrl") => ({
+      number,
+      user: { login: "lzh368" },
+      state: "open",
+      comments: 0,
+      created_at: now,
+      updated_at: now,
+      body: [
+        "### Domain", "", "Algorithm", "",
+        "### Status", "", "in_progress", "",
+        "### Assignee", "", `@${assignee}`, "",
+        "### Title (English)", "", `Task #${number}`, "",
+        "### Description (English)", "", `Description for #${number}`, "",
+      ].join("\n"),
+    });
+    const fixture = [71, 74, 120, 121, 133].map((n) => makeTaskIssue(n));
+    writeFileSync(join(dir, "issues.json"), JSON.stringify(fixture));
+    writeFileSync(join(dir, "mock-github.mjs"), `
+      import { readFileSync } from "node:fs";
+      const issues = JSON.parse(readFileSync(new URL("./issues.json", import.meta.url), "utf8"));
+      globalThis.fetch = async (input) => {
+        const pathname = new URL(input).pathname;
+        if (pathname.endsWith("/issues")) return new Response(JSON.stringify(issues), { status: 200 });
+        throw new Error("Unexpected request: " + pathname);
+      };
+    `);
+    const env = { ...process.env, GITHUB_REPOSITORY: "Prism-Shadow/penguin-harness-community" };
+    delete env.GH_TOKEN;
+    delete env.GITHUB_TOKEN;
+    const script = fileURLToPath(new URL("./community-agent-sync.mjs", import.meta.url));
+    execFileSync(process.execPath, ["--import", join(dir, "mock-github.mjs"), script, "--sync", "--out", "out"], { cwd: dir, env });
+    const { max_concurrent_claims_per_user, tasks } = JSON.parse(readFileSync(join(dir, "out/quests.json"), "utf8"));
+    assert.equal(max_concurrent_claims_per_user, 4);
+    const byNum = new Map(tasks.map((t) => [t.issue_number, t]));
+    assert.equal(byNum.get(71).status, "in_progress");
+    assert.equal(byNum.get(74).status, "in_progress");
+    assert.equal(byNum.get(120).status, "in_progress");
+    assert.equal(byNum.get(121).status, "in_progress");
+    assert.equal(byNum.get(133).status, "open");
+    assert.equal(byNum.get(133).assignee, null);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

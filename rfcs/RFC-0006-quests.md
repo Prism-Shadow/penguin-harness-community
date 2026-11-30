@@ -13,7 +13,7 @@ To coordinate open collaboration across Recursive Self-Improvement (RSI) benchma
 - **GitHub Issue as the Single Source of Truth**: Every task — whether `open`, `in_progress`, or `completed` — **must have a corresponding standardized GitHub Issue** in `Prism-Shadow/penguin-harness-community` as its authoritative data source.
 - **Proposing Task Ideas**: Community members who wish to suggest a new task may share their proposal with the Committee's Proposal Group in the community WeChat group or during the bi-weekly meeting; once approved, a committee member will publish the official task issue.
 
-<figure class="flowchart"><svg class="flowchart-svg" viewBox="0 0 640 120" role="img" aria-labelledby="rfc-0006-en-title"><title id="rfc-0006-en-title">Issue-Driven Task Publishing, Claiming, and Settlement Flow</title><defs><marker id="rfc-0006-en-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" class="fc-arrowhead"/></marker></defs><rect x="14" y="14" width="612" height="92" rx="10" class="fc-stage-primary"/><text x="28" y="34" class="fc-stage-title">Task Board Workflow (Committee-Published Tasks Only · Max 2 Active Claims/User)</text><rect x="28" y="46" width="176" height="46" rx="6" class="fc-process"/><text x="116" y="74" class="fc-title" text-anchor="middle">1. Open (open)</text><path d="M204 69H232" class="fc-edge" marker-end="url(#rfc-0006-en-arrow)"/><rect x="232" y="46" width="176" height="46" rx="6" class="fc-process"/><text x="320" y="74" class="fc-title" text-anchor="middle">2. In Progress (in_progress)</text><path d="M408 69H436" class="fc-edge" marker-end="url(#rfc-0006-en-arrow)"/><rect x="436" y="46" width="176" height="46" rx="6" class="fc-process"/><text x="524" y="74" class="fc-title" text-anchor="middle">3. Completed (completed)</text></svg></figure>
+<figure class="flowchart"><svg class="flowchart-svg" viewBox="0 0 640 120" role="img" aria-labelledby="rfc-0006-en-title"><title id="rfc-0006-en-title">Issue-Driven Task Publishing, Claiming, and Settlement Flow</title><defs><marker id="rfc-0006-en-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" class="fc-arrowhead"/></marker></defs><rect x="14" y="14" width="612" height="92" rx="10" class="fc-stage-primary"/><text x="28" y="34" class="fc-stage-title">Task Board Workflow (Committee-Published Tasks Only · Max 4 Active Claims/User)</text><rect x="28" y="46" width="176" height="46" rx="6" class="fc-process"/><text x="116" y="74" class="fc-title" text-anchor="middle">1. Open (open)</text><path d="M204 69H232" class="fc-edge" marker-end="url(#rfc-0006-en-arrow)"/><rect x="232" y="46" width="176" height="46" rx="6" class="fc-process"/><text x="320" y="74" class="fc-title" text-anchor="middle">2. In Progress (in_progress)</text><path d="M408 69H436" class="fc-edge" marker-end="url(#rfc-0006-en-arrow)"/><rect x="436" y="46" width="176" height="46" rx="6" class="fc-process"/><text x="524" y="74" class="fc-title" text-anchor="middle">3. Completed (completed)</text></svg></figure>
 
 ## 2. Domain Groups, Sorting & Pagination
 
@@ -105,7 +105,7 @@ Reply in the comments below with one of the following slash commands (automatica
 
 | Command / 指令 | Who / 权限 | Action / 说明 |
 | :--- | :--- | :--- |
-| `/claim` | Any contributor / 任意社区成员 | Claim an `open` task (first-come, first-served; max 2 active claims per user; 30-day grace period) / 认领待认领任务（先到先得，每人同时最多 2 个进行中任务，宽限期 30 天） |
+| `/claim` | Any contributor / 任意社区成员 | Claim an `open` task (first-come, first-served; max 4 active claims per user; 30-day grace period) / 认领待认领任务（先到先得，每人同时最多 4 个进行中任务，宽限期 30 天） |
 | `/claim @username` | Committee / 委员会成员 | Assign or reassign task to `@username` / 指定或改派任务认领人为 `@username` |
 | `/claim https://github.com/.../pull/123` | Assignee or Committee / 认领人或委员会 | Link a target-repository Pull Request URL to this task / 关联目标仓库 PR 链接 |
 | `/unclaim` | Assignee or Committee / 认领人或委员会 | Release claim and reset task status to `open` / 释放认领并将任务重置为 `open` 待认领状态 |
@@ -144,7 +144,7 @@ Every task issue must satisfy the stage-specific requirements for `### Status`, 
 
 1. **Transitioning to `in_progress` (`/claim`)**:
    - Contributors claim an open task by replying `/claim` under its official GitHub Issue (or `/claim @<handle> <pr-url>` if a PR is already open).
-   - **Concurrent Claim Limit & Completion Grace Period**: Each GitHub user may hold at most **2** `in_progress` tasks at the same time; additional `/claim` requests beyond 2 are ignored. Tasks have a **1-month (30-day) completion grace period** — claims not completed within 1 month (or released via `/unclaim`) automatically return to `open`.
+   - **Concurrent Claim Limit & Completion Grace Period**: Each GitHub user may hold at most **4** `in_progress` tasks at the same time; additional `/claim` requests beyond 4 are ignored. Tasks have a **1-month (30-day) completion grace period** — claims not completed within 1 month (or released via `/unclaim`) automatically return to `open`.
    - Once verified, `rsi_community_steward` updates the Issue body's `### Status` to `in_progress` and `### Assignee` to `@<handle>` (plus `### Pull Request` if provided).
 2. **Transitioning to `completed` (`/complete`)**:
    - Once the Pull Request in `### Target Repository` is reviewed and merged by the Committee's Review Group, a standardized completion comment is recorded on the task Issue:
@@ -155,6 +155,10 @@ Every task issue must satisfy the stage-specific requirements for `### Status`, 
    - The task's EXP is immediately settled onto the Monthly and All-Time Leaderboards (see [RFC-0007 People & Rewards](RFC-0007-people.md)).
 
 ## Changes
+
+### v1.3.0
+
+- Raised the per-user concurrent active claim limit (`max_concurrent_claims_per_user`) from 2 to 4.
 
 ### v1.2.0
 

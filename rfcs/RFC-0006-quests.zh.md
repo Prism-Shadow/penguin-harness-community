@@ -13,7 +13,7 @@
 - **GitHub Issue 为唯一权威数据源**：无论是 `待认领（open）`、`进行中（in_progress）` 还是 `已完成（completed）` 的任务，**均必须在 `Prism-Shadow/penguin-harness-community` 仓库中拥有对应的标准任务 Issue** 作为唯一数据源。
 - **社区任务建议渠道**：普通社区成员如有新任务建议（如新增 Benchmark、算法复现或插件需求），可在社区微信群或双周会向委员会提案小组反馈，经委员会评估通过后由委员会成员统一创建任务 Issue。
 
-<figure class="flowchart"><svg class="flowchart-svg" viewBox="0 0 640 120" role="img" aria-labelledby="rfc-0006-zh-title"><title id="rfc-0006-zh-title">Issue 驱动的任务发布、认领与结算流程</title><defs><marker id="rfc-0006-zh-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" class="fc-arrowhead"/></marker></defs><rect x="14" y="14" width="612" height="92" rx="10" class="fc-stage-primary"/><text x="28" y="34" class="fc-stage-title">任务板全流程（仅认可委员会成员发布的任务 · 每人同时进行中上限 ≤ 2）</text><rect x="28" y="46" width="176" height="46" rx="6" class="fc-process"/><text x="116" y="74" class="fc-title" text-anchor="middle">1. 待认领 (open)</text><path d="M204 69H232" class="fc-edge" marker-end="url(#rfc-0006-zh-arrow)"/><rect x="232" y="46" width="176" height="46" rx="6" class="fc-process"/><text x="320" y="74" class="fc-title" text-anchor="middle">2. 进行中 (in_progress)</text><path d="M408 69H436" class="fc-edge" marker-end="url(#rfc-0006-zh-arrow)"/><rect x="436" y="46" width="176" height="46" rx="6" class="fc-process"/><text x="524" y="74" class="fc-title" text-anchor="middle">3. 已完成 (completed)</text></svg></figure>
+<figure class="flowchart"><svg class="flowchart-svg" viewBox="0 0 640 120" role="img" aria-labelledby="rfc-0006-zh-title"><title id="rfc-0006-zh-title">Issue 驱动的任务发布、认领与结算流程</title><defs><marker id="rfc-0006-zh-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" class="fc-arrowhead"/></marker></defs><rect x="14" y="14" width="612" height="92" rx="10" class="fc-stage-primary"/><text x="28" y="34" class="fc-stage-title">任务板全流程（仅认可委员会成员发布的任务 · 每人同时进行中上限 ≤ 4）</text><rect x="28" y="46" width="176" height="46" rx="6" class="fc-process"/><text x="116" y="74" class="fc-title" text-anchor="middle">1. 待认领 (open)</text><path d="M204 69H232" class="fc-edge" marker-end="url(#rfc-0006-zh-arrow)"/><rect x="232" y="46" width="176" height="46" rx="6" class="fc-process"/><text x="320" y="74" class="fc-title" text-anchor="middle">2. 进行中 (in_progress)</text><path d="M408 69H436" class="fc-edge" marker-end="url(#rfc-0006-zh-arrow)"/><rect x="436" y="46" width="176" height="46" rx="6" class="fc-process"/><text x="524" y="74" class="fc-title" text-anchor="middle">3. 已完成 (completed)</text></svg></figure>
 
 ## 2. 任务板领域分组、排序与分页
 
@@ -105,7 +105,7 @@ Reply in the comments below with one of the following slash commands (automatica
 
 | Command / 指令 | Who / 权限 | Action / 说明 |
 | :--- | :--- | :--- |
-| `/claim` | Any contributor / 任意社区成员 | Claim an `open` task (first-come, first-served; max 2 active claims per user; 30-day grace period) / 认领待认领任务（先到先得，每人同时最多 2 个进行中任务，宽限期 30 天） |
+| `/claim` | Any contributor / 任意社区成员 | Claim an `open` task (first-come, first-served; max 4 active claims per user; 30-day grace period) / 认领待认领任务（先到先得，每人同时最多 4 个进行中任务，宽限期 30 天） |
 | `/claim @username` | Committee / 委员会成员 | Assign or reassign task to `@username` / 指定或改派任务认领人为 `@username` |
 | `/claim https://github.com/.../pull/123` | Assignee or Committee / 认领人或委员会 | Link a target-repository Pull Request URL to this task / 关联目标仓库 PR 链接 |
 | `/unclaim` | Assignee or Committee / 认领人或委员会 | Release claim and reset task status to `open` / 释放认领并将任务重置为 `open` 待认领状态 |
@@ -144,7 +144,7 @@ Reply in the comments below with one of the following slash commands (automatica
 
 1. **认领并进入「进行中（`in_progress`）」**：
    - 贡献者在对应官方任务 Issue 下方评论回复 `/claim`（若已创建 PR，可附带 PR 链接：`/claim @<handle> <pr-url>`）。
-   - **防占坑并发上限与认领完成宽限期**：每位 GitHub 用户同一时间最多只能持有 **2 项**处于 `in_progress` 状态的任务；若已有 2 项进行中任务，新的 `/claim` 请求不予生效。任务的认领完成宽限期为 **1 个月（30 天）**——认领后超过 1 个月未完成（无实质进展）或主动回复 `/unclaim` 时，任务将自动释放回 `open`。
+   - **防占坑并发上限与认领完成宽限期**：每位 GitHub 用户同一时间最多只能持有 **4 项**处于 `in_progress` 状态的任务；若已有 4 项进行中任务，新的 `/claim` 请求不予生效。任务的认领完成宽限期为 **1 个月（30 天）**——认领后超过 1 个月未完成（无实质进展）或主动回复 `/unclaim` 时，任务将自动释放回 `open`。
    - 校验通过后，定时 Agent（`rsi_community_steward`）将 Issue 正文中的 `### Status` 更新为 `in_progress`、`### Assignee` 更新为 `@<handle>`（若附带 PR 链接则同步更新 `### Pull Request`）。
 2. **完成验收并进入「已完成（`completed`）」**：
    - 贡献者向 `### Target Repository` 指定的目标仓库提交 Pull Request 并经委员会审核小组验收合入后，在任务 Issue 下方记录标准完成指令评论：
@@ -155,6 +155,10 @@ Reply in the comments below with one of the following slash commands (automatica
    - 任务经验值（EXP）立即结算计入该贡献者的当月贡献榜与总贡献榜（月度激励核算规则详见 [RFC-0007 成员与激励](RFC-0007-people.zh.md)）。
 
 ## 变更记录
+
+### v1.3.0
+
+- 将单用户同时进行中任务的认领上限（`max_concurrent_claims_per_user`）从 2 项提升至 4 项。
 
 ### v1.2.0
 
