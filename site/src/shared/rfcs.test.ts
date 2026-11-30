@@ -1,9 +1,6 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
 import test from "node:test";
-import { fileURLToPath } from "node:url";
-import { rfcLabelsFor } from "artspec";
+import { loadConfig, rfcLabelsFor } from "artspec";
 import {
   buildRfcIndexRows,
   buildRfcTree,
@@ -16,11 +13,6 @@ import {
   rfcTreeMarkdown,
   type RfcPrRecord,
 } from "./rfcs.ts";
-
-const HERE = dirname(fileURLToPath(import.meta.url));
-const COMMITTED_SNAPSHOT = JSON.parse(
-  readFileSync(join(HERE, "rfc-pr-status.json"), "utf8"),
-) as { updatedAt: string; prs: RfcPrRecord[] };
 
 test("rfcDocVersion reads highest SemVer under ## Changes and ## 变更记录, ignoring HTML comments", () => {
   const en = [
@@ -118,13 +110,12 @@ test("relatedRfcPrs and rfcMetaForDoc compute version, update date, and related 
   assert.equal(meta.prs.length, 3);
 });
 
-test("committed PR snapshot links historical PRs for RFC-0001..RFC-0007", () => {
-  assert.ok(COMMITTED_SNAPSHOT.prs.length >= 15);
-  const rfc3 = relatedRfcPrs("RFC-0003-plugin", "RFC-0003", COMMITTED_SNAPSHOT.prs);
-  assert.deepEqual(
-    rfc3.map((p) => p.number),
-    [14, 15, 17, 21],
-  );
+test("zero-config artspec detects repository RFC defaults without artspec.config.json", () => {
+  const { config, configPath } = loadConfig();
+  assert.equal(configPath, null);
+  assert.equal(config.rfcs.dir, "rfcs");
+  assert.equal(config.rfcs.prefix, "RFC");
+  assert.deepEqual(config.languages, ["en", "zh"]);
 });
 
 test("rfcLabelsFor assigns only the single existing request-for-comments label", () => {

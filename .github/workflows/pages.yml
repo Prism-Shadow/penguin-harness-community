@@ -8,7 +8,6 @@ on:
       - "site/**"
       - "assets/**"
       - "scripts/community-agent-sync*"
-      - "artspec.config.json"
       - "community/**"
       - "roadmap/**"
       - "workflow/**"
@@ -21,7 +20,6 @@ on:
       - "site/**"
       - "assets/**"
       - "scripts/community-agent-sync*"
-      - "artspec.config.json"
       - "community/**"
       - "roadmap/**"
       - "workflow/**"
@@ -74,6 +72,14 @@ jobs:
       - name: Test Markdown rendering, quest data, and RFC metadata
         working-directory: ./site
         run: npm test
+
+      - name: Restore RFC PR status cache
+        uses: actions/cache@v4
+        with:
+          path: node_modules/.cache/artspec
+          key: artspec-rfc-prs-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            artspec-rfc-prs-${{ runner.os }}-
 
       - name: Build
         working-directory: ./site
