@@ -1282,8 +1282,8 @@ Deliverables and acceptance criteria:
     issue_number: 111
     author: "hiyouga"
     pr_number: 96
-    published_at: "2026-11-18T12:05:44Z"
-    status: "in_progress"
+    published_at: "2026-11-30T08:33:34Z"
+    status: "completed"
     domain: "Awesome RSI"
     exp: 10
     target_repository: "https://github.com/Prism-Shadow/awesome-rsi"
