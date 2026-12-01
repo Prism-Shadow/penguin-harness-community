@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "max_concurrent_claims_per_user": 2,
+  "max_concurrent_claims_per_user": 4,
   "claim_grace_period_days": 30,
   "reward_payout_day_of_month": 5,
   "tasks": [
