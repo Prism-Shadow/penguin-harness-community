@@ -18,14 +18,14 @@ const COPY = {
     ctaPeople: "成员",
     wechat: "微信群",
     discord: "Discord",
-    meetingNextDate: "11-17",
-    meetingNextText: "第二次双周会回顾",
+    meetingNextDate: "12-01",
+    meetingNextText: "第三次双周会回顾",
     meetingNotes: "双周会 →",
+    meeting2Date: "11-17",
+    meeting2Text: "第二次双周会回顾",
     event1Date: "11-07",
     event1Text: "五道口原点社区 PyTorch Meetup：RSI 实操 Workshop",
     event1Link: "活动详情 →",
-    meeting1Date: "11-03",
-    meeting1Text: "首次双周会回顾",
     meeting1Video: "录播视频 ↗",
   },
   en: {
@@ -36,14 +36,14 @@ const COPY = {
     ctaPeople: "People",
     wechat: "WeChat",
     discord: "Discord",
-    meetingNextDate: "11-17",
-    meetingNextText: "2nd Bi-weekly Meeting",
+    meetingNextDate: "12-01",
+    meetingNextText: "3rd Bi-weekly Meeting",
     meetingNotes: "Meetings →",
+    meeting2Date: "11-17",
+    meeting2Text: "2nd Bi-weekly Meeting",
     event1Date: "11-07",
     event1Text: "PyTorch Meetup @ Wudaokou: RSI Workshop",
     event1Link: "Events →",
-    meeting1Date: "11-03",
-    meeting1Text: "1st Bi-weekly Meeting",
     meeting1Video: "Video ↗",
   },
 }[locale];
@@ -136,7 +136,7 @@ const COPY = {
           <span class="mono shrink-0 text-xs text-brand-600 dark:text-brand-400">{COPY.meetingNextDate}</span>
           <span class="truncate">{COPY.meetingNextText}</span>
           <a
-            href="https://www.bilibili.com/video/BV1thsr68E3y/"
+            href="https://www.bilibili.com/video/BV1pg1ezYEEM/"
             target="_blank"
             rel="noopener noreferrer"
             class="shrink-0 text-brand-600 hover:underline dark:text-brand-400"
@@ -152,6 +152,18 @@ const COPY = {
           </a>
         </div>
         <div class="flex items-center gap-2 overflow-hidden whitespace-nowrap">
+          <span class="mono shrink-0 text-xs text-gray-400 dark:text-gray-500">{COPY.meeting2Date}</span>
+          <span class="truncate">{COPY.meeting2Text}</span>
+          <a
+            href="https://www.bilibili.com/video/BV1thsr68E3y/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shrink-0 text-brand-600 hover:underline dark:text-brand-400"
+          >
+            {COPY.meeting1Video}
+          </a>
+        </div>
+        <div class="flex items-center gap-2 overflow-hidden whitespace-nowrap">
           <span class="mono shrink-0 text-xs text-gray-400 dark:text-gray-500">{COPY.event1Date}</span>
           <span class="truncate">{COPY.event1Text}</span>
           <a
@@ -159,18 +171,6 @@ const COPY = {
             class="shrink-0 text-brand-600 hover:underline dark:text-brand-400"
           >
             {COPY.event1Link}
-          </a>
-        </div>
-        <div class="flex items-center gap-2 overflow-hidden whitespace-nowrap">
-          <span class="mono shrink-0 text-xs text-gray-400 dark:text-gray-500">{COPY.meeting1Date}</span>
-          <span class="truncate">{COPY.meeting1Text}</span>
-          <a
-            href="https://www.bilibili.com/video/BV1ACxS67EBa/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="shrink-0 text-brand-600 hover:underline dark:text-brand-400"
-          >
-            {COPY.meeting1Video}
           </a>
         </div>
       </div>
