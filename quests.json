@@ -503,7 +503,7 @@
       "issue_number": 61,
       "author": "lzh368",
       "pr_number": 37,
-      "published_at": "2026-11-12T05:16:42Z",
+      "published_at": "2026-12-01T10:35:58Z",
       "status": "in_progress",
       "domain": "Benchmark",
       "exp": 50,
@@ -1608,9 +1608,9 @@
       "id": "RSI-Q066",
       "issue_number": 129,
       "author": "lzh368",
-      "pr_number": null,
-      "published_at": "2026-11-23T08:26:41Z",
-      "status": "in_progress",
+      "pr_number": 35,
+      "published_at": "2026-12-01T10:54:02Z",
+      "status": "completed",
       "domain": "PenguinHarness",
       "exp": 100,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness-apps",
@@ -1629,7 +1629,7 @@
       ],
       "assignee": "yenanjing",
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/129",
-      "linked_pr": null
+      "linked_pr": "https://github.com/Prism-Shadow/penguin-harness-apps/pull/35"
     },
     {
       "id": "RSI-Q067",
@@ -1815,8 +1815,8 @@
   "leaderboard": [
     {
       "handle": "yenanjing",
-      "monthlyExp": 220,
-      "reachedAt": "2026-11-28T17:30:51Z"
+      "monthlyExp": 320,
+      "reachedAt": "2026-12-01T10:54:02Z"
     },
     {
       "handle": "hiyouga",
