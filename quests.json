@@ -1383,7 +1383,7 @@
       "author": "lzh368",
       "pr_number": null,
       "published_at": "2026-11-19T12:11:47Z",
-      "status": "in_progress",
+      "status": "open",
       "domain": "Benchmark",
       "exp": 50,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness-benchmark",
@@ -1398,7 +1398,7 @@
         "https://github.com/Prism-Shadow/penguin-harness/pull/1551#issuecomment-6997394473",
         "https://gist.github.com/Nhckdvrl/18b16626da74de0a8acc01fa753dc3b1"
       ],
-      "assignee": "Nhckdvrl",
+      "assignee": null,
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/120",
       "linked_pr": null
     },
@@ -1408,7 +1408,7 @@
       "author": "lzh368",
       "pr_number": null,
       "published_at": "2026-11-19T12:11:49Z",
-      "status": "in_progress",
+      "status": "open",
       "domain": "Evaluation",
       "exp": 50,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness-benchmark",
@@ -1424,7 +1424,7 @@
         "https://github.com/Prism-Shadow/penguin-harness/pull/1551#issuecomment-6997394473",
         "https://gist.github.com/Nhckdvrl/18b16626da74de0a8acc01fa753dc3b1"
       ],
-      "assignee": "Nhckdvrl",
+      "assignee": null,
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/121",
       "linked_pr": null
     },

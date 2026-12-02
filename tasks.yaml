@@ -1520,7 +1520,7 @@ Submit the revised LaTeX sources, figures, and compiled PDF in a pull request to
     issue_number: 120
     author: "lzh368"
     published_at: "2026-11-19T12:11:47Z"
-    status: "in_progress"
+    status: "open"
     domain: "Benchmark"
     exp: 50
     target_repository: "https://github.com/Prism-Shadow/penguin-harness-benchmark"
@@ -1545,7 +1545,7 @@ Submit the revised LaTeX sources, figures, and compiled PDF in a pull request to
       - "https://github.com/karpathy/autoresearch/tree/228791fb499afffb54b46200aca536f79142f117"
       - "https://github.com/Prism-Shadow/penguin-harness/pull/1551#issuecomment-6997394473"
       - "https://gist.github.com/Nhckdvrl/18b16626da74de0a8acc01fa753dc3b1"
-    assignee: "Nhckdvrl"
+    assignee: null
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/120"
     linked_pr: null
 
@@ -1553,7 +1553,7 @@ Submit the revised LaTeX sources, figures, and compiled PDF in a pull request to
     issue_number: 121
     author: "lzh368"
     published_at: "2026-11-19T12:11:49Z"
-    status: "in_progress"
+    status: "open"
     domain: "Evaluation"
     exp: 50
     target_repository: "https://github.com/Prism-Shadow/penguin-harness-benchmark"
@@ -1579,7 +1579,7 @@ Submit the revised LaTeX sources, figures, and compiled PDF in a pull request to
       - "https://github.com/TokenRhythm/InfraRSI"
       - "https://github.com/Prism-Shadow/penguin-harness/pull/1551#issuecomment-6997394473"
       - "https://gist.github.com/Nhckdvrl/18b16626da74de0a8acc01fa753dc3b1"
-    assignee: "Nhckdvrl"
+    assignee: null
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/121"
     linked_pr: null
 
