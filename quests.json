@@ -215,9 +215,9 @@
       "id": "RSI-Q005",
       "issue_number": 34,
       "author": "hiyouga",
-      "pr_number": null,
-      "published_at": "2026-11-10T10:20:00Z",
-      "status": "in_progress",
+      "pr_number": 20,
+      "published_at": "2026-12-02T08:58:40Z",
+      "status": "completed",
       "domain": "RSI Algorithm",
       "exp": 100,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness-plugins",
@@ -234,7 +234,7 @@
       ],
       "assignee": "KeBbboy",
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/34",
-      "linked_pr": null
+      "linked_pr": "https://github.com/Prism-Shadow/penguin-harness-plugins/pull/20"
     },
     {
       "id": "RSI-Q006",
@@ -1882,6 +1882,11 @@
       "handle": "ussumer",
       "monthlyExp": 100,
       "reachedAt": "2026-12-01T10:35:58Z"
+    },
+    {
+      "handle": "KeBbboy",
+      "monthlyExp": 100,
+      "reachedAt": "2026-12-02T08:58:40Z"
     },
     {
       "handle": "rank-Yu",
