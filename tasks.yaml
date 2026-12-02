@@ -2121,3 +2121,69 @@ Save outputs and grades by problem and run so an interrupted run can resume from
     assignee: null
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/142"
     linked_pr: null
+
+  - id: "RSI-Q074"
+    issue_number: 150
+    author: "lzh368"
+    published_at: "2026-12-02T06:53:41Z"
+    status: "open"
+    domain: "Evaluation"
+    exp: 75
+    target_repository: "https://github.com/Prism-Shadow/penguin-harness-benchmark"
+    related_issue: "https://github.com/Prism-Shadow/penguin-harness-community/issues/43"
+    title: "Compare Agent Harnesses with GPT-6.2 Sol"
+    title_zh: "用 GPT-6.2 Sol 对比不同 Agent Harness"
+    description: "Compare DeepSeek Harness, PenguinHarness, Pi, and Codex on the existing Sec A–E benchmarks with GPT-6.2 Sol (`gpt-6.2-sol`) at `xhigh` reasoning effort. Reuse the task and scoring protocol from [#43](https://github.com/Prism-Shadow/penguin-harness-community/issues/43) and [Benchmark PR #21](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/21). This evaluation covers 50 tasks per Harness, with three independent repetitions per task (600 scored runs in total).
+
+#### Deliverables and acceptance criteria
+
+1. Before the full run, smoke-test model access, tool calling, and scoring in all four Harnesses. Use the same model release, serving provider, and effective reasoning level across them. Record Harness and adapter versions, the exact model ID and provider, and the effective reasoning setting.
+2. Pin the benchmark data and graders. Use the same tasks and per-task budgets for all four Harnesses and a fresh session for every trial. Report per-task scores, errors and timeouts, elapsed time, input, cached-input and output token counts where available, cost, and reproduction commands.
+3. Submit the results under `experiments/harness-comparison/` in `penguin-harness-benchmark` per [RFC-0002](https://github.com/Prism-Shadow/penguin-harness-community/blob/main/rfcs/RFC-0002-evaluation.md), with experiment metadata, per-attempt records, and test summaries. In the same PR, update `leaderboards/harness-comparison/leaderboard.yaml` per [RFC-0005](https://github.com/Prism-Shadow/penguin-harness-community/blob/main/rfcs/RFC-0005-leaderboard.md) with one entry per Harness, each averaging its Sec A–E test scores. Link the PR to this task."
+    description_zh: "使用 GPT-6.2 Sol (`gpt-6.2-sol`) 和 `xhigh` 推理强度，在 DeepSeek Harness、PenguinHarness、Pi 和 Codex 上复用现有 Sec A–E 基准。沿用 [#43](https://github.com/Prism-Shadow/penguin-harness-community/issues/43) 和 [Benchmark PR #21](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/21) 的题目与评分口径。每个 Harness 跑 50 道题，每题独立复测三次，共 600 次计分运行。
+
+#### 交付与验收要求
+
+1. 先在四个 Harness 上各选一道题，确认模型接入、工具调用和评分都能跑通。四个 Harness 使用同一模型版本、供应商和实际生效的推理档位。记录 Harness 与适配器版本、模型 ID、供应商和实际推理设置。
+2. 锁定基准数据和评分器版本。各 Harness 使用相同题目和单题预算，每次独立启动新会话。记录逐题得分、失败与超时、耗时、可获取的输入、缓存命中输入及输出 Token 数、费用和复跑命令。
+3. 按 [RFC-0002](https://github.com/Prism-Shadow/penguin-harness-community/blob/main/rfcs/RFC-0002-evaluation.md) 将实验元信息、每轮逐题记录和测试汇总提交到 `penguin-harness-benchmark` 的 `experiments/harness-comparison/`。同一个 PR 按 [RFC-0005](https://github.com/Prism-Shadow/penguin-harness-community/blob/main/rfcs/RFC-0005-leaderboard.md) 更新 `leaderboards/harness-comparison/leaderboard.yaml`，为四个 Harness 各添加一个结果条目，分别聚合 Sec A–E 的测试分数，并关联本任务。"
+    references:
+      - "https://penguin.ooo/leaderboards/harness-comparison"
+      - "https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/21"
+      - "https://developers.openai.com/api/docs/models/gpt-6.2-sol"
+    assignee: null
+    issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/150"
+    linked_pr: null
+
+  - id: "RSI-Q075"
+    issue_number: 151
+    author: "lzh368"
+    published_at: "2026-12-02T06:53:43Z"
+    status: "open"
+    domain: "Evaluation"
+    exp: 75
+    target_repository: "https://github.com/Prism-Shadow/penguin-harness-benchmark"
+    related_issue: "https://github.com/Prism-Shadow/penguin-harness-community/issues/43"
+    title: "Compare Agent Harnesses with Hy4"
+    title_zh: "用腾讯混元 Hy4 对比不同 Agent Harness"
+    description: "Compare DeepSeek Harness, PenguinHarness, Pi, and Codex on the existing Sec A–E benchmarks with Tencent Hy4 (`hy4` on TokenHub or `tencent/hy4` on OpenRouter) at `high` reasoning effort. Reuse the task and scoring protocol from [#43](https://github.com/Prism-Shadow/penguin-harness-community/issues/43) and [Benchmark PR #21](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/21). This evaluation covers 50 tasks per Harness, with three independent repetitions per task (600 scored runs in total).
+
+#### Deliverables and acceptance criteria
+
+1. Before the full run, smoke-test model access, tool calling, and scoring in all four Harnesses. Use the same model release, serving provider, and effective reasoning level across them. Record Harness and adapter versions, the exact model ID and provider, and the effective reasoning setting.
+2. Pin the benchmark data and graders. Use the same tasks and per-task budgets for all four Harnesses and a fresh session for every trial. Report per-task scores, errors and timeouts, elapsed time, input, cached-input and output token counts where available, cost, and reproduction commands.
+3. Submit the results under `experiments/harness-comparison/` in `penguin-harness-benchmark` per [RFC-0002](https://github.com/Prism-Shadow/penguin-harness-community/blob/main/rfcs/RFC-0002-evaluation.md), with experiment metadata, per-attempt records, and test summaries. In the same PR, update `leaderboards/harness-comparison/leaderboard.yaml` per [RFC-0005](https://github.com/Prism-Shadow/penguin-harness-community/blob/main/rfcs/RFC-0005-leaderboard.md) with one entry per Harness, each averaging its Sec A–E test scores. Link the PR to this task."
+    description_zh: "使用 腾讯混元 Hy4 正式版（腾讯云 TokenHub `hy4`，或 OpenRouter `tencent/hy4`） 和 `high` 推理强度，在 DeepSeek Harness、PenguinHarness、Pi 和 Codex 上复用现有 Sec A–E 基准。沿用 [#43](https://github.com/Prism-Shadow/penguin-harness-community/issues/43) 和 [Benchmark PR #21](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/21) 的题目与评分口径。每个 Harness 跑 50 道题，每题独立复测三次，共 600 次计分运行。
+
+#### 交付与验收要求
+
+1. 先在四个 Harness 上各选一道题，确认模型接入、工具调用和评分都能跑通。四个 Harness 使用同一模型版本、供应商和实际生效的推理档位。记录 Harness 与适配器版本、模型 ID、供应商和实际推理设置。
+2. 锁定基准数据和评分器版本。各 Harness 使用相同题目和单题预算，每次独立启动新会话。记录逐题得分、失败与超时、耗时、可获取的输入、缓存命中输入及输出 Token 数、费用和复跑命令。
+3. 按 [RFC-0002](https://github.com/Prism-Shadow/penguin-harness-community/blob/main/rfcs/RFC-0002-evaluation.md) 将实验元信息、每轮逐题记录和测试汇总提交到 `penguin-harness-benchmark` 的 `experiments/harness-comparison/`。同一个 PR 按 [RFC-0005](https://github.com/Prism-Shadow/penguin-harness-community/blob/main/rfcs/RFC-0005-leaderboard.md) 更新 `leaderboards/harness-comparison/leaderboard.yaml`，为四个 Harness 各添加一个结果条目，分别聚合 Sec A–E 的测试分数，并关联本任务。"
+    references:
+      - "https://penguin.ooo/leaderboards/harness-comparison"
+      - "https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/21"
+      - "https://cloud.tencent.com/document/product/1823/131208"
+    assignee: null
+    issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/151"
+    linked_pr: null
