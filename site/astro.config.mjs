@@ -2,7 +2,7 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
-import { rfcPrStatusPlugin } from "./scripts/rfc-plugin.mjs";
+import { artspecRfcPlugin } from "artspec/vite";
 
 function watchParentDocs() {
   return {
@@ -41,7 +41,15 @@ export default defineConfig({
     shikiConfig: { themes: { light: "github-light", dark: "github-dark" } },
   },
   vite: {
-    plugins: [tailwindcss(), watchParentDocs(), rfcPrStatusPlugin()],
+    plugins: [
+      tailwindcss(),
+      watchParentDocs(),
+      artspecRfcPlugin({
+        virtualId: "virtual:community-rfc-prs",
+        offline: process.env.COMMUNITY_RFCS_OFFLINE === "1" || process.env.ARTSPEC_OFFLINE === "1",
+        force: process.env.COMMUNITY_RFCS_REFRESH === "1" || process.env.ARTSPEC_REFRESH === "1",
+      }),
+    ],
     server: { fs: { allow: [".."] } },
   },
 });
