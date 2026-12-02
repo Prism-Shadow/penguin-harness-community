@@ -994,7 +994,7 @@ Deliverables and acceptance criteria:
     issue_number: 90
     author: "hiyouga"
     published_at: "2026-11-16T09:57:23Z"
-    status: "in_progress"
+    status: "open"
     domain: "Benchmark"
     exp: 100
     target_repository: "https://github.com/Prism-Shadow/penguin-harness-benchmark"
@@ -1028,7 +1028,7 @@ Build and integrate an Agent Memory benchmark suite in penguin-harness-benchmark
       - "https://github.com/tommy0103/obelisk"
       - "https://mem.nowledge.co"
       - "https://github.com/tommy0103/talks/tree/main/2026-11-15-coscon26-magic"
-    assignee: "KeBbboy"
+    assignee: null
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/90"
     linked_pr: null
 
