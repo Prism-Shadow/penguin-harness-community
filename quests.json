@@ -974,7 +974,7 @@
       "author": "hiyouga",
       "pr_number": null,
       "published_at": "2026-11-16T09:57:23Z",
-      "status": "open",
+      "status": "in_progress",
       "domain": "Benchmark",
       "exp": 100,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness-benchmark",
@@ -990,7 +990,7 @@
         "https://mem.nowledge.co",
         "https://github.com/tommy0103/talks/tree/main/2026-11-15-coscon26-magic"
       ],
-      "assignee": null,
+      "assignee": "KeBbboy",
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/90",
       "linked_pr": null
     },
