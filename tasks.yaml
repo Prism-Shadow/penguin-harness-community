@@ -2160,7 +2160,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
     issue_number: 151
     author: "lzh368"
     published_at: "2026-12-02T06:53:43Z"
-    status: "open"
+    status: "in_progress"
     domain: "Evaluation"
     exp: 75
     target_repository: "https://github.com/Prism-Shadow/penguin-harness-benchmark"
@@ -2185,7 +2185,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
       - "https://penguin.ooo/leaderboards/harness-comparison"
       - "https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/21"
       - "https://cloud.tencent.com/document/product/1823/131208"
-    assignee: null
+    assignee: "yenanjing"
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/151"
     linked_pr: null
 

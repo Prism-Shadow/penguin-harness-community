@@ -1842,7 +1842,7 @@
       "author": "lzh368",
       "pr_number": null,
       "published_at": "2026-12-02T06:53:43Z",
-      "status": "open",
+      "status": "in_progress",
       "domain": "Evaluation",
       "exp": 75,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness-benchmark",
@@ -1857,7 +1857,7 @@
         "https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/21",
         "https://cloud.tencent.com/document/product/1823/131208"
       ],
-      "assignee": null,
+      "assignee": "yenanjing",
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/151",
       "linked_pr": null
     },
