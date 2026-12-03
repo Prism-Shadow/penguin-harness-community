@@ -284,7 +284,7 @@ tasks:
     author: "hiyouga"
     pr_number: 1491
     published_at: "2026-11-16T19:44:47Z"
-    status: "in_progress"
+    status: "completed"
     domain: "PenguinHarness"
     exp: 50
     target_repository: "https://github.com/Prism-Shadow/penguin-harness"
