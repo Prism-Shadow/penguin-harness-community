@@ -641,7 +641,7 @@
       "id": "RSI-Q029",
       "issue_number": 72,
       "author": "lzh368",
-      "pr_number": 1553,
+      "pr_number": 94,
       "published_at": "2026-11-13T03:45:21Z",
       "status": "in_progress",
       "domain": "RSI Algorithm",
@@ -660,13 +660,13 @@
       ],
       "assignee": "leslie520-bye",
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/72",
-      "linked_pr": "https://github.com/Prism-Shadow/penguin-harness/pull/1553"
+      "linked_pr": "https://github.com/Prism-Shadow/penguin-harness-plugins/pull/94"
     },
     {
       "id": "RSI-Q030",
       "issue_number": 73,
       "author": "lzh368",
-      "pr_number": 1555,
+      "pr_number": 95,
       "published_at": "2026-11-13T06:10:18Z",
       "status": "in_progress",
       "domain": "RSI Algorithm",
@@ -684,7 +684,7 @@
       ],
       "assignee": "leslie520-bye",
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/73",
-      "linked_pr": "https://github.com/Prism-Shadow/penguin-harness/pull/1555"
+      "linked_pr": "https://github.com/Prism-Shadow/penguin-harness-plugins/pull/95"
     },
     {
       "id": "RSI-Q031",
@@ -1865,7 +1865,7 @@
       "id": "RSI-Q076",
       "issue_number": 155,
       "author": "lzh368",
-      "pr_number": null,
+      "pr_number": 56,
       "published_at": "2026-12-03T08:55:40Z",
       "status": "in_progress",
       "domain": "Benchmark",
@@ -1884,13 +1884,13 @@
       ],
       "assignee": "lzh368",
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/155",
-      "linked_pr": null
+      "linked_pr": "https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/56"
     },
     {
       "id": "RSI-Q077",
       "issue_number": 156,
       "author": "lzh368",
-      "pr_number": null,
+      "pr_number": 57,
       "published_at": "2026-12-03T08:56:10Z",
       "status": "in_progress",
       "domain": "Evaluation",
@@ -1911,7 +1911,7 @@
       ],
       "assignee": "lzh368",
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/156",
-      "linked_pr": null
+      "linked_pr": "https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/57"
     }
   ],
   "leaderboard": [

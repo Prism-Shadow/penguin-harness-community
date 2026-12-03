@@ -574,7 +574,7 @@ tasks:
   - id: "RSI-Q029"
     issue_number: 72
     author: "lzh368"
-    pr_number: 1553
+    pr_number: 94
     published_at: "2026-11-13T03:45:21Z"
     status: "in_progress"
     domain: "RSI Algorithm"
@@ -591,12 +591,12 @@ tasks:
       - "https://sakana.ai/dgm/"
     assignee: "leslie520-bye"
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/72"
-    linked_pr: "https://github.com/Prism-Shadow/penguin-harness/pull/1553"
+    linked_pr: "https://github.com/Prism-Shadow/penguin-harness-plugins/pull/94"
 
   - id: "RSI-Q030"
     issue_number: 73
     author: "lzh368"
-    pr_number: 1555
+    pr_number: 95
     published_at: "2026-11-13T06:10:18Z"
     status: "in_progress"
     domain: "RSI Algorithm"
@@ -612,7 +612,7 @@ tasks:
       - "https://github.com/noahshinn/reflexion"
     assignee: "leslie520-bye"
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/73"
-    linked_pr: "https://github.com/Prism-Shadow/penguin-harness/pull/1555"
+    linked_pr: "https://github.com/Prism-Shadow/penguin-harness-plugins/pull/95"
 
   - id: "RSI-Q031"
     issue_number: 74
@@ -2192,6 +2192,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
   - id: "RSI-Q076"
     issue_number: 155
     author: "lzh368"
+    pr_number: 56
     published_at: "2026-12-03T08:55:40Z"
     status: "in_progress"
     domain: "Benchmark"
@@ -2216,11 +2217,12 @@ Save outputs and grades by problem and run so an interrupted run can resume from
       - "https://github.com/Prism-Shadow/penguin-harness-community/blob/main/workflow/benchmark.md"
     assignee: "lzh368"
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/155"
-    linked_pr: null
+    linked_pr: "https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/56"
 
   - id: "RSI-Q077"
     issue_number: 156
     author: "lzh368"
+    pr_number: 57
     published_at: "2026-12-03T08:56:10Z"
     status: "in_progress"
     domain: "Evaluation"
@@ -2245,4 +2247,4 @@ Save outputs and grades by problem and run so an interrupted run can resume from
       - "https://github.com/Prism-Shadow/penguin-harness-community/blob/main/rfcs/RFC-0005-leaderboard.md"
     assignee: "lzh368"
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/156"
-    linked_pr: null
+    linked_pr: "https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/57"
