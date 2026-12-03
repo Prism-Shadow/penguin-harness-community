@@ -309,16 +309,11 @@ export const CONTRIBUTORS: ContributorStats[] = buildContributorsFromQuests();
 
 export const TOP_FIVE_BONUSES_RMB = [800, 400, 200, 100, 50] as const;
 
-const settlementMonthFormat = new Intl.DateTimeFormat("en-CA", {
+const contributionMonthFormat = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Asia/Shanghai",
   year: "numeric",
   month: "2-digit",
 });
-
-function getPreviousSettlementMonth(now: Date): string {
-  const [year, month] = settlementMonthFormat.format(now).split("-").map(Number);
-  return settlementMonthFormat.format(new Date(Date.UTC(year, month - 2, 1)));
-}
 
 export interface RankedContributorRow {
   rank: number;
@@ -335,13 +330,13 @@ export function computeContributorRankings(now = new Date()): {
   monthly: RankedContributorRow[];
   allTime: { rank: number; name: string; handle: string; github: string; exp: number }[];
 } {
-  const settlementMonth = getPreviousSettlementMonth(now);
-  const settlementQuests = QUESTS.filter((quest) => {
+  const currentMonth = contributionMonthFormat.format(now);
+  const monthlyQuests = QUESTS.filter((quest) => {
     // The sync script stores the linked PR's merge time in publishedAt for completed tasks.
     const timestamp = Date.parse(quest.publishedAt);
-    return Number.isFinite(timestamp) && settlementMonthFormat.format(timestamp) === settlementMonth;
+    return Number.isFinite(timestamp) && contributionMonthFormat.format(timestamp) === currentMonth;
   });
-  const sortedMonthly = buildContributorsFromQuests(settlementQuests);
+  const sortedMonthly = buildContributorsFromQuests(monthlyQuests);
 
   const monthly: RankedContributorRow[] = sortedMonthly.map((c, idx) => {
     const expRmb = c.totalExp;
