@@ -15,24 +15,33 @@ export function initAtlas(root: HTMLDetailsElement) {
     e.preventDefault();
     if (!root.open) {
       root.setAttribute("data-closing", "");
+      body.style.height = "0px";
       root.open = true;
       applyFit();
       drawWires();
       syncScrollEdges();
+      const targetHeight = body.scrollHeight;
       void body.offsetHeight;
       root.removeAttribute("data-closing");
+      body.style.height = `${targetHeight}px`;
     } else if (root.hasAttribute("data-closing")) {
       root.removeAttribute("data-closing");
+      body.style.height = `${body.scrollHeight}px`;
     } else {
       hideResearch();
+      body.style.height = `${body.offsetHeight}px`;
+      void body.offsetHeight;
       root.setAttribute("data-closing", "");
+      body.style.height = "0px";
     }
   });
   body.addEventListener("transitionend", (e) => {
-    if (e.target === body && e.propertyName === "grid-template-rows" && root.hasAttribute("data-closing")) {
+    if (e.target !== body || e.propertyName !== "height") return;
+    if (root.hasAttribute("data-closing")) {
       root.removeAttribute("data-closing");
       root.open = false;
     }
+    body.style.height = "";
   });
 
   /* ---------- Panning ---------- */
@@ -276,6 +285,7 @@ export function initAtlas(root: HTMLDetailsElement) {
     const branch = heading?.matches("[data-domain-node] h3") ? heading.closest<HTMLElement>("[data-domain]") : null;
     if (!heading || !branch || !root.contains(heading)) return;
     root.removeAttribute("data-closing");
+    body.style.height = "";
     root.open = true;
     requestAnimationFrame(() => {
       if (desktop.matches) {
