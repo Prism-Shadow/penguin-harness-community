@@ -326,19 +326,14 @@ export interface RankedContributorRow {
   totalEstimatedRmb: number;
 }
 
-export function computeContributorRankings(now = new Date()): {
-  monthly: RankedContributorRow[];
-  allTime: { rank: number; name: string; handle: string; github: string; exp: number }[];
-} {
-  const currentMonth = contributionMonthFormat.format(now);
+function rankMonthlyContributors(month: string): RankedContributorRow[] {
   const monthlyQuests = QUESTS.filter((quest) => {
     // The sync script stores the linked PR's merge time in publishedAt for completed tasks.
     const timestamp = Date.parse(quest.publishedAt);
-    return Number.isFinite(timestamp) && contributionMonthFormat.format(timestamp) === currentMonth;
+    return Number.isFinite(timestamp) && contributionMonthFormat.format(timestamp) === month;
   });
-  const sortedMonthly = buildContributorsFromQuests(monthlyQuests);
 
-  const monthly: RankedContributorRow[] = sortedMonthly.map((c, idx) => {
+  return buildContributorsFromQuests(monthlyQuests).map((c, idx) => {
     const expRmb = c.totalExp;
     const topBonusRmb = c.totalExp > 0 ? (TOP_FIVE_BONUSES_RMB[idx] ?? 0) : 0;
     return {
@@ -352,6 +347,16 @@ export function computeContributorRankings(now = new Date()): {
       totalEstimatedRmb: expRmb + topBonusRmb,
     };
   });
+}
+
+export function computeContributorRankings(now = new Date()): {
+  monthly: RankedContributorRow[];
+  previousMonth: RankedContributorRow[];
+  allTime: { rank: number; name: string; handle: string; github: string; exp: number }[];
+} {
+  const currentMonth = contributionMonthFormat.format(now);
+  const previousMonthStart = new Date(`${currentMonth}-01T00:00:00Z`);
+  previousMonthStart.setUTCMonth(previousMonthStart.getUTCMonth() - 1);
 
   const allTime = [...CONTRIBUTORS]
     .sort((a, b) => b.totalExp - a.totalExp || a.reachedAt.localeCompare(b.reachedAt))
@@ -363,7 +368,11 @@ export function computeContributorRankings(now = new Date()): {
       exp: c.totalExp,
     }));
 
-  return { monthly, allTime };
+  return {
+    monthly: rankMonthlyContributors(currentMonth),
+    previousMonth: rankMonthlyContributors(contributionMonthFormat.format(previousMonthStart)),
+    allTime,
+  };
 }
 
 function parseOpenSourceContributorsFromYaml(raw: string): string[] {
