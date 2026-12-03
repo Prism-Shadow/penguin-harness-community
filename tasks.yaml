@@ -2193,7 +2193,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
     issue_number: 155
     author: "lzh368"
     published_at: "2026-12-03T08:55:40Z"
-    status: "open"
+    status: "in_progress"
     domain: "Benchmark"
     exp: 50
     target_repository: "https://github.com/Prism-Shadow/penguin-harness-benchmark"
@@ -2214,7 +2214,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
       - "https://github.com/frontier-harness-eval/eval"
       - "https://github.com/Prism-Shadow/penguin-harness-community/blob/main/rfcs/RFC-0001-benchmark.md"
       - "https://github.com/Prism-Shadow/penguin-harness-community/blob/main/workflow/benchmark.md"
-    assignee: null
+    assignee: "lzh368"
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/155"
     linked_pr: null
 
@@ -2222,7 +2222,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
     issue_number: 156
     author: "lzh368"
     published_at: "2026-12-03T08:56:10Z"
-    status: "open"
+    status: "in_progress"
     domain: "Evaluation"
     exp: 50
     target_repository: "https://github.com/Prism-Shadow/penguin-harness-benchmark"
@@ -2243,6 +2243,6 @@ Save outputs and grades by problem and run so an interrupted run can resume from
       - "https://frontierharness.org/live/"
       - "https://github.com/Prism-Shadow/penguin-harness-community/blob/main/rfcs/RFC-0002-evaluation.md"
       - "https://github.com/Prism-Shadow/penguin-harness-community/blob/main/rfcs/RFC-0005-leaderboard.md"
-    assignee: null
+    assignee: "lzh368"
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/156"
     linked_pr: null
