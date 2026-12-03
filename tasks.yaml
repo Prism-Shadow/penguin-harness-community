@@ -2217,3 +2217,32 @@ Save outputs and grades by problem and run so an interrupted run can resume from
     assignee: null
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/155"
     linked_pr: null
+
+  - id: "RSI-Q077"
+    issue_number: 156
+    author: "lzh368"
+    published_at: "2026-12-03T08:56:10Z"
+    status: "open"
+    domain: "Evaluation"
+    exp: 50
+    target_repository: "https://github.com/Prism-Shadow/penguin-harness-benchmark"
+    related_issue: "https://github.com/Prism-Shadow/penguin-harness-community/issues/155"
+    title: "Archive FrontierHarness Eval v1.1 results and publish the leaderboard"
+    title_zh: "归档 FrontierHarness Eval v1.1 评测结果并接入官网榜单"
+    description: "Archive PenguinHarness's existing FrontierHarness Eval v1.1 evaluation and publish it on the PenguinHarness leaderboard. Use the benchmark from #155 so future runs can use the same 62 tasks.
+
+- Convert the existing four rounds (248 scored trials) to RFC-0002 experiment records. Include `meta_info.yaml`, four `test/attempt-<n>.yaml` files, and `test/summary.yaml`. Record the harness, model, and adapter versions, run settings, rerun commands, and links to the public traces. Verify the 170 passes and 68.55% pass rate against the trial records.
+- Add `leaderboard.yaml` per RFC-0005. Display Penguin alongside comparable public harness results from the same suite and show only mean cost per task versus pass rate in the Pareto view. Use a single pricing basis across the chart and follow the RFC-0002 MMSP price convention in experiment files. Link to upstream results when the published data is insufficient for a comparable entry. Label Penguin as a candidate while upstream PR #43 is open."
+    description_zh: "归档已完成的 PenguinHarness FrontierHarness Eval v1.1 评测，并接入 PenguinHarness 官网榜单。实验引用 #155 接入的同一套 62 道题，便于后续复跑对比。
+
+- 将已有的 4 轮、248 次试验按 RFC-0002 整理为 `meta_info.yaml`、4 份 `test/attempt-<n>.yaml` 和 `test/summary.yaml`。记录 Harness、模型及适配器版本、运行配置和复跑命令，关联公开 Trace。用逐题记录核对 170 次通过、总通过率 68.55%。
+- 按 RFC-0005 新增 `leaderboard.yaml`，展示 Penguin 和同套题上可比的其他公开 Harness 结果。Pareto 图展示单题平均成本与通过率，图内统一计价口径，实验记录的费用按 RFC-0002 使用 MMSP 目录价。公开数据不足以同口径比较的结果附上游链接。上游 PR #43 待审期间，注明 Penguin 是候选结果。"
+    references:
+      - "https://github.com/frontier-harness-eval/eval/pull/43"
+      - "https://github.com/lzh368/penguin-eval/releases/tag/penguinharness-v1.1-ds1017-evidence"
+      - "https://frontierharness.org/live/"
+      - "https://github.com/Prism-Shadow/penguin-harness-community/blob/main/rfcs/RFC-0002-evaluation.md"
+      - "https://github.com/Prism-Shadow/penguin-harness-community/blob/main/rfcs/RFC-0005-leaderboard.md"
+    assignee: null
+    issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/156"
+    linked_pr: null
