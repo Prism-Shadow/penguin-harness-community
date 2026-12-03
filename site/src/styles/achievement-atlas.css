@@ -93,11 +93,13 @@
 .atlas .atlas-head { cursor: pointer; list-style: none; }
 .atlas .atlas-head::-webkit-details-marker { display: none; }
 .atlas .disclosure { display: inline-flex; flex: none; gap: 8px; align-items: center; padding-right: 2px; color: var(--muted); font-size: 12px; font-weight: 400; letter-spacing: normal; }
-.atlas .disclosure i { width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+.atlas .disclosure i { width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); transition: transform 320ms cubic-bezier(0.4, 0, 0.2, 1); }
 .atlas .opened { display: none; }
-.atlas[open] .opened { display: inline; }
-.atlas[open] .closed { display: none; }
-.atlas[open] .disclosure i { transform: translateY(2px) rotate(225deg); }
+.atlas[open]:not([data-closing]) .opened { display: inline; }
+.atlas[open]:not([data-closing]) .closed { display: none; }
+.atlas[open]:not([data-closing]) .disclosure i { transform: translateY(2px) rotate(225deg); }
+.atlas .atlas-frame { transition: height 320ms cubic-bezier(0.4, 0, 0.2, 1), margin-top 320ms cubic-bezier(0.4, 0, 0.2, 1); }
+.atlas[data-closing] .atlas-frame { margin-top: 0; pointer-events: none; }
 
 /* ---------- Toolbar ---------- */
 .atlas .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 20px; }
