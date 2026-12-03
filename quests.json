@@ -1122,7 +1122,7 @@
       "author": "hiyouga",
       "pr_number": null,
       "published_at": "2026-11-16T10:01:17Z",
-      "status": "open",
+      "status": "in_progress",
       "domain": "Benchmark",
       "exp": 150,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness-benchmark",
@@ -1136,7 +1136,7 @@
         "https://github.com/Prism-Shadow/penguin-harness-benchmark",
         "https://github.com/Prism-Shadow/penguin-harness"
       ],
-      "assignee": null,
+      "assignee": "passengerxuhongli",
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/96",
       "linked_pr": null
     },
@@ -1943,6 +1943,7 @@
     "Yu-Yang-Li",
     "kuromi9527",
     "VinciJL",
+    "passengerxuhongli",
     "BlackCatXJ",
     "Huster-LiShuangJia",
     "Ori3570",
