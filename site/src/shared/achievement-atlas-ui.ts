@@ -3,10 +3,37 @@ import { bindResearchDetails } from "./achievement-research-ui";
 export function initAtlas(root: HTMLDetailsElement) {
   const zoomConfig = JSON.parse(root.dataset.atlasZoom!) as { initial: number; min: number; max: number };
   const get = <T extends HTMLElement = HTMLElement>(attr: string) => root.querySelector<T>(`[data-${attr}]`)!;
-  const stage = get("stage"), viewport = get("scroll"), canvas = get("canvas");
+  const stage = get("stage"), viewport = get("scroll"), canvas = get("canvas"), body = get("atlas-body");
+  const summary = root.querySelector<HTMLElement>("summary")!;
   const branches = Array.from(root.querySelectorAll<HTMLElement>("[data-domain]"));
   const paths = root.querySelector<SVGGElement>("[data-paths]")!;
   const hideResearch = bindResearchDetails(root, viewport);
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  summary.addEventListener("click", (e) => {
+    if (reducedMotion.matches) return;
+    e.preventDefault();
+    if (!root.open) {
+      root.setAttribute("data-closing", "");
+      root.open = true;
+      applyFit();
+      drawWires();
+      syncScrollEdges();
+      void body.offsetHeight;
+      root.removeAttribute("data-closing");
+    } else if (root.hasAttribute("data-closing")) {
+      root.removeAttribute("data-closing");
+    } else {
+      hideResearch();
+      root.setAttribute("data-closing", "");
+    }
+  });
+  body.addEventListener("transitionend", (e) => {
+    if (e.target === body && e.propertyName === "grid-template-rows" && root.hasAttribute("data-closing")) {
+      root.removeAttribute("data-closing");
+      root.open = false;
+    }
+  });
 
   /* ---------- Panning ---------- */
   // Current CSS zoom of the canvas; rects are in zoomed pixels, layout (and the SVG wires) in canvas pixels.
@@ -248,6 +275,7 @@ export function initAtlas(root: HTMLDetailsElement) {
     }
     const branch = heading?.matches("[data-domain-node] h3") ? heading.closest<HTMLElement>("[data-domain]") : null;
     if (!heading || !branch || !root.contains(heading)) return;
+    root.removeAttribute("data-closing");
     root.open = true;
     requestAnimationFrame(() => {
       if (desktop.matches) {
