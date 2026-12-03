@@ -33,49 +33,47 @@ const zoom = { initial: 1, min: 0.5, max: 1.25 };
     </h2>
   </summary>
 
-  <div class="atlas-body" data-atlas-body>
-    <div class="atlas-frame mt-4">
-      <div class="toolbar">
-        <ul class="research-legend" aria-label={t("阶段进度图例", "Stage progress legend")}>
-          {Object.entries(researchStageLabels[locale]).map(([state, label]) => (
-            <li><span class="research-legend-swatch" data-progress={state} aria-hidden="true"></span>{label}</li>
-          ))}
-        </ul>
-      </div>
+  <div class="atlas-frame mt-4">
+    <div class="toolbar">
+      <ul class="research-legend" aria-label={t("阶段进度图例", "Stage progress legend")}>
+        {Object.entries(researchStageLabels[locale]).map(([state, label]) => (
+          <li><span class="research-legend-swatch" data-progress={state} aria-hidden="true"></span>{label}</li>
+        ))}
+      </ul>
+    </div>
 
-      <div class="stage" data-stage>
-        <div class="viewport" data-scroll tabindex="0" role="region" aria-keyshortcuts="+ - 0"
-          aria-label={t("社区成就树，从左往右浏览", "Community achievement tree, read from left to right")}>
-          <div class="canvas" data-canvas>
-            <svg class="wires" data-wires aria-hidden="true"><g data-paths></g></svg>
+    <div class="stage" data-stage>
+      <div class="viewport" data-scroll tabindex="0" role="region" aria-keyshortcuts="+ - 0"
+        aria-label={t("社区成就树，从左往右浏览", "Community achievement tree, read from left to right")}>
+        <div class="canvas" data-canvas>
+          <svg class="wires" data-wires aria-hidden="true"><g data-paths></g></svg>
 
-            <div class="hub" data-hub style={`grid-row: 1 / span ${routes.length}`}>
-              <span class="medal">
-                <Logo class="brand-mark" />
-                <b>{t("RSI 社区", "RSI community")}</b>
-              </span>
-            </div>
+          <div class="hub" data-hub style={`grid-row: 1 / span ${routes.length}`}>
+            <span class="medal">
+              <Logo class="brand-mark" />
+              <b>{t("RSI 社区", "RSI community")}</b>
+            </span>
+          </div>
 
-            <div class="branches">
-              {routes.map((route) => (
-                <section class="branch" data-domain={route.id} aria-labelledby={`${prefix}-heading-${route.id}`}>
-                  <div class="domain" data-domain-node>
-                    {icons[route.id] && <span class="domain-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[route.id]} /></svg></span>}
-                    <h3 id={`${prefix}-heading-${route.id}`}>{route.title}</h3>
-                  </div>
-                  <div class="lanes">
-                    {route.projects.map((project) => (
-                      <div class="lane lane-direct">
-                        <AchievementResearchCard project={project} locale={locale} prefix={prefix} />
-                        {project.followUp && (
-                          <AchievementResearchCard project={project.followUp} predecessor={project} locale={locale} prefix={prefix} />
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              ))}
-            </div>
+          <div class="branches">
+            {routes.map((route) => (
+              <section class="branch" data-domain={route.id} aria-labelledby={`${prefix}-heading-${route.id}`}>
+                <div class="domain" data-domain-node>
+                  {icons[route.id] && <span class="domain-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[route.id]} /></svg></span>}
+                  <h3 id={`${prefix}-heading-${route.id}`}>{route.title}</h3>
+                </div>
+                <div class="lanes">
+                  {route.projects.map((project) => (
+                    <div class="lane lane-direct">
+                      <AchievementResearchCard project={project} locale={locale} prefix={prefix} />
+                      {project.followUp && (
+                        <AchievementResearchCard project={project.followUp} predecessor={project} locale={locale} prefix={prefix} />
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            ))}
           </div>
         </div>
       </div>

@@ -3,46 +3,10 @@ import { bindResearchDetails } from "./achievement-research-ui";
 export function initAtlas(root: HTMLDetailsElement) {
   const zoomConfig = JSON.parse(root.dataset.atlasZoom!) as { initial: number; min: number; max: number };
   const get = <T extends HTMLElement = HTMLElement>(attr: string) => root.querySelector<T>(`[data-${attr}]`)!;
-  const stage = get("stage"), viewport = get("scroll"), canvas = get("canvas"), body = get("atlas-body");
-  const summary = root.querySelector<HTMLElement>("summary")!;
+  const stage = get("stage"), viewport = get("scroll"), canvas = get("canvas");
   const branches = Array.from(root.querySelectorAll<HTMLElement>("[data-domain]"));
   const paths = root.querySelector<SVGGElement>("[data-paths]")!;
   const hideResearch = bindResearchDetails(root, viewport);
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  summary.addEventListener("click", (e) => {
-    if (reducedMotion.matches) return;
-    e.preventDefault();
-    if (!root.open) {
-      root.setAttribute("data-closing", "");
-      body.style.height = "0px";
-      root.open = true;
-      applyFit();
-      drawWires();
-      syncScrollEdges();
-      const targetHeight = body.scrollHeight;
-      void body.offsetHeight;
-      root.removeAttribute("data-closing");
-      body.style.height = `${targetHeight}px`;
-    } else if (root.hasAttribute("data-closing")) {
-      root.removeAttribute("data-closing");
-      body.style.height = `${body.scrollHeight}px`;
-    } else {
-      hideResearch();
-      body.style.height = `${body.offsetHeight}px`;
-      void body.offsetHeight;
-      root.setAttribute("data-closing", "");
-      body.style.height = "0px";
-    }
-  });
-  body.addEventListener("transitionend", (e) => {
-    if (e.target !== body || e.propertyName !== "height") return;
-    if (root.hasAttribute("data-closing")) {
-      root.removeAttribute("data-closing");
-      root.open = false;
-    }
-    body.style.height = "";
-  });
 
   /* ---------- Panning ---------- */
   // Current CSS zoom of the canvas; rects are in zoomed pixels, layout (and the SVG wires) in canvas pixels.
@@ -284,8 +248,6 @@ export function initAtlas(root: HTMLDetailsElement) {
     }
     const branch = heading?.matches("[data-domain-node] h3") ? heading.closest<HTMLElement>("[data-domain]") : null;
     if (!heading || !branch || !root.contains(heading)) return;
-    root.removeAttribute("data-closing");
-    body.style.height = "";
     root.open = true;
     requestAnimationFrame(() => {
       if (desktop.matches) {

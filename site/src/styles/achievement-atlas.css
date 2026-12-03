@@ -90,17 +90,17 @@
 .atlas summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
 /* ---------- Header ---------- */
+.atlas { interpolate-size: allow-keywords; }
 .atlas .atlas-head { cursor: pointer; list-style: none; }
 .atlas .atlas-head::-webkit-details-marker { display: none; }
 .atlas .disclosure { display: inline-flex; flex: none; gap: 8px; align-items: center; padding-right: 2px; color: var(--muted); font-size: 12px; font-weight: 400; letter-spacing: normal; }
 .atlas .disclosure i { width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); transition: transform 320ms cubic-bezier(0.4, 0, 0.2, 1); }
 .atlas .opened { display: none; }
-.atlas[open]:not([data-closing]) .opened { display: inline; }
-.atlas[open]:not([data-closing]) .closed { display: none; }
-.atlas[open]:not([data-closing]) .disclosure i { transform: translateY(2px) rotate(225deg); }
-.atlas .atlas-body { overflow: hidden; opacity: 1; transition: height 320ms cubic-bezier(0.4, 0, 0.2, 1), opacity 280ms cubic-bezier(0.4, 0, 0.2, 1); }
-.atlas:not([open]) .atlas-body,
-.atlas[data-closing] .atlas-body { opacity: 0; pointer-events: none; }
+.atlas[open] .opened { display: inline; }
+.atlas[open] .closed { display: none; }
+.atlas[open] .disclosure i { transform: translateY(2px) rotate(225deg); }
+.atlas::details-content { display: flow-root; overflow-y: clip; height: 0; opacity: 0; transition: height 320ms cubic-bezier(0.4, 0, 0.2, 1), opacity 280ms cubic-bezier(0.4, 0, 0.2, 1), content-visibility 320ms allow-discrete; }
+.atlas[open]::details-content { height: auto; opacity: 1; }
 
 /* ---------- Toolbar ---------- */
 .atlas .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 20px; }
@@ -278,8 +278,7 @@
 /* ---------- Narrow screens: keep the horizontal canvas, tighten the grid ---------- */
 @media (max-width: 650px) {
   .atlas { --pad-x: 10px; --pad-y: 22px; --hub-w: 72px; --trunk-gap: 16px; --domain-w: 160px; --fork-gap: 22px; --category-w: 118px; --member-gap: 20px; --leaf-w: 208px; --leaf-gap: 20px; --lane-gap: 18px; --branch-gap: 28px; }
-  .atlas .atlas-body { margin-inline: -24px; }
-  .atlas .atlas-frame { border-inline: 0; border-radius: 0; }
+  .atlas .atlas-frame { margin-inline: -24px; border-inline: 0; border-radius: 0; }
   .atlas .toolbar { padding: 8px 12px; gap: 8px; }
   .atlas .filters { gap: 5px; }
   .atlas .filters button { min-height: 30px; padding: 3px 9px; gap: 5px; font-size: 12px; }
