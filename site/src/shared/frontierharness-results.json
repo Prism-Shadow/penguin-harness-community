@@ -1,0 +1,213 @@
+{
+  "snapshot": "2026-12-03",
+  "version": "1xhh2cu",
+  "results": [
+    {
+      "name": "ZCode",
+      "version": "0.17.0",
+      "passed": 171,
+      "tb21Passed": 152,
+      "tb4Passed": 19,
+      "costPerTask": 0.152923,
+      "cacheHitPercent": 97.28
+    },
+    {
+      "name": "Penguin",
+      "version": null,
+      "passed": 170,
+      "tb21Passed": 149,
+      "tb4Passed": 21,
+      "costPerTask": 0.14070774,
+      "cacheHitPercent": 99.13
+    },
+    {
+      "name": "Claude Code",
+      "version": "2.1.308",
+      "passed": 169,
+      "tb21Passed": 148,
+      "tb4Passed": 21,
+      "costPerTask": 0.194042,
+      "cacheHitPercent": 95.81
+    },
+    {
+      "name": "Codex CLI",
+      "version": "0.164.0+baseten-catalog.1",
+      "passed": 167,
+      "tb21Passed": 143,
+      "tb4Passed": 24,
+      "costPerTask": 0.159625,
+      "cacheHitPercent": 96.76
+    },
+    {
+      "name": "KimiCode",
+      "version": "2.3.1",
+      "passed": 165,
+      "tb21Passed": 150,
+      "tb4Passed": 15,
+      "costPerTask": 0.175439,
+      "cacheHitPercent": 96.67
+    },
+    {
+      "name": "Grok Build",
+      "version": "1.0.67",
+      "passed": 164,
+      "tb21Passed": 146,
+      "tb4Passed": 18,
+      "costPerTask": 0.187716,
+      "cacheHitPercent": 95.92
+    },
+    {
+      "name": "mini-SWE-agent",
+      "version": "2.4.6",
+      "passed": 161,
+      "tb21Passed": 147,
+      "tb4Passed": 14,
+      "costPerTask": 0.142399,
+      "cacheHitPercent": 97.44
+    },
+    {
+      "name": "DeepSeek Harness: Creator",
+      "version": "0.2.1-rc.3",
+      "passed": 161,
+      "tb21Passed": 144,
+      "tb4Passed": 17,
+      "costPerTask": 0.177554,
+      "cacheHitPercent": 97.64
+    },
+    {
+      "name": "DeepSeek Harness: Code",
+      "version": "0.2.1-rc.3",
+      "passed": 159,
+      "tb21Passed": 147,
+      "tb4Passed": 12,
+      "costPerTask": 0.155784,
+      "cacheHitPercent": 97.07
+    },
+    {
+      "name": "OpenCode 2.2.7",
+      "version": "2.2.7",
+      "passed": 159,
+      "tb21Passed": 148,
+      "tb4Passed": 11,
+      "costPerTask": 0.173358,
+      "cacheHitPercent": 95.44
+    },
+    {
+      "name": "DeepSeek Harness: Minimal",
+      "version": "0.2.1-rc.3",
+      "passed": 158,
+      "tb21Passed": 140,
+      "tb4Passed": 18,
+      "costPerTask": 0.162958,
+      "cacheHitPercent": 97.59
+    },
+    {
+      "name": "Cline CLI",
+      "version": "3.0.73",
+      "passed": 157,
+      "tb21Passed": 147,
+      "tb4Passed": 10,
+      "costPerTask": 0.544558,
+      "cacheHitPercent": 86.3
+    },
+    {
+      "name": "Alma",
+      "version": "0.4.212",
+      "passed": 155,
+      "tb21Passed": 147,
+      "tb4Passed": 8,
+      "costPerTask": 0.155502,
+      "cacheHitPercent": 96.78
+    },
+    {
+      "name": "Hermes Agent",
+      "version": "0.22.5",
+      "passed": 155,
+      "tb21Passed": 139,
+      "tb4Passed": 16,
+      "costPerTask": 0.196438,
+      "cacheHitPercent": 97.72
+    },
+    {
+      "name": "DeepSeek Harness: Standard",
+      "version": "0.2.1-rc.3",
+      "passed": 154,
+      "tb21Passed": 141,
+      "tb4Passed": 13,
+      "costPerTask": 0.181065,
+      "cacheHitPercent": 97.78
+    },
+    {
+      "name": "OpenCode 1.19.4",
+      "version": "1.19.4",
+      "passed": 152,
+      "tb21Passed": 135,
+      "tb4Passed": 17,
+      "costPerTask": 0.108376,
+      "cacheHitPercent": 96.85
+    },
+    {
+      "name": "Pi",
+      "version": "1.4.0",
+      "passed": 152,
+      "tb21Passed": 139,
+      "tb4Passed": 13,
+      "costPerTask": 0.128765,
+      "cacheHitPercent": 97.0
+    },
+    {
+      "name": "Maka",
+      "version": "0.2.2-dev.92.20261019",
+      "passed": 150,
+      "tb21Passed": 138,
+      "tb4Passed": 12,
+      "costPerTask": 0.116825,
+      "cacheHitPercent": 95.94
+    },
+    {
+      "name": "MiniMax Code",
+      "version": "0.6.13",
+      "passed": 149,
+      "tb21Passed": 136,
+      "tb4Passed": 13,
+      "costPerTask": 0.153668,
+      "cacheHitPercent": 96.46
+    },
+    {
+      "name": "Antigravity CLI",
+      "version": "1.4.6",
+      "passed": 146,
+      "tb21Passed": 135,
+      "tb4Passed": 11,
+      "costPerTask": 0.171634,
+      "cacheHitPercent": 97.79
+    },
+    {
+      "name": "GitHub Copilot CLI",
+      "version": "1.0.103",
+      "passed": 145,
+      "tb21Passed": 134,
+      "tb4Passed": 11,
+      "costPerTask": 0.287451,
+      "cacheHitPercent": 91.51
+    },
+    {
+      "name": "Oh My Pi",
+      "version": "18.12.6",
+      "passed": 143,
+      "tb21Passed": 133,
+      "tb4Passed": 10,
+      "costPerTask": 0.143936,
+      "cacheHitPercent": 96.45
+    },
+    {
+      "name": "Exo",
+      "version": "825318306c0e",
+      "passed": 134,
+      "tb21Passed": 124,
+      "tb4Passed": 10,
+      "costPerTask": 0.181438,
+      "cacheHitPercent": 94.99
+    }
+  ]
+}
