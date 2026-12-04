@@ -1,0 +1,29 @@
+name: Check RFCs
+
+on:
+  pull_request:
+    paths:
+      - "rfcs/**"
+      - "scripts/check-rfcs*"
+      - ".github/workflows/check-rfcs.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check-rfcs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run RFC checker tests
+        run: node --test scripts/check-rfcs.test.mjs
+
+      - name: Check RFC documents
+        run: node scripts/check-rfcs.mjs --base "origin/${{ github.base_ref }}"

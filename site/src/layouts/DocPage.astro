@@ -1,10 +1,16 @@
 ---
 import Base from "./Base.astro";
 import DocSearch from "../components/DocSearch.astro";
-import { docDescription, docSummary, renderedHtml, type DocFile } from "../shared/docs";
+import RfcIndexTable from "../components/RfcIndex.astro";
+import RfcMetaBar from "../components/RfcMeta.astro";
+import { prs as rfcPrRecords } from "virtual:community-rfc-prs";
+import { docDescription, docFile, docSummary, renderedHtml, type DocFile } from "../shared/docs";
 import { STRINGS, localePath, type Locale } from "../shared/i18n";
+import { buildRfcIndexRows, buildRfcTree, rfcMetaForDoc } from "../shared/rfcs";
 import {
+  ALL_RFCS,
   REPO_URL,
+  RFC_INDEX,
   docHref,
   docMarkdownPath,
   pagesOfArea,
@@ -36,6 +42,35 @@ const href = (item: DocLink) => docHref(locale, item);
 const entryTitle = (item: DocLink) =>
   item.number ? item.title[locale].replace(/^RFC-\d+\s+/, "") : item.title[locale];
 const markdown = localePath(locale, docMarkdownPath(doc));
+const isRfcIndex = doc === RFC_INDEX;
+const isRfcDoc = doc.area === "rfc" && !isRfcIndex;
+const rfcMeta = isRfcDoc
+  ? rfcMetaForDoc(
+      doc,
+      page.rawContent(),
+      locale === "zh" ? docFile("en", doc).rawContent() : undefined,
+      rfcPrRecords,
+    )
+  : undefined;
+const rfcTree = isRfcIndex
+  ? buildRfcTree(
+      buildRfcIndexRows(
+        ALL_RFCS.filter((item) => item !== RFC_INDEX),
+        locale,
+        (item) => docHref(locale, item as DocLink),
+        (item) => docFile(locale, item as DocLink).rawContent(),
+        (item) => (locale === "zh" ? docFile("en", item as DocLink).rawContent() : undefined),
+        rfcPrRecords,
+      ),
+      locale,
+    )
+  : undefined;
+const splitIdx = isRfcIndex ? html.search(/<h2[\s>]/i) : -1;
+const indexIntroHtml = isRfcIndex ? (splitIdx >= 0 ? html.slice(0, splitIdx) : html) : "";
+const indexTailHtml = isRfcIndex && splitIdx >= 0 ? html.slice(splitIdx) : "";
+const tocHeadings = isRfcIndex
+  ? [{ depth: 2, slug: "all-rfcs", text: s.rfcIndex.heading }, ...headings]
+  : headings;
 
 const label = "text-[13px] font-semibold text-gray-900 dark:text-gray-100";
 const entry = "-ml-px block border-l py-1 pl-3 transition-colors";
@@ -147,11 +182,30 @@ const number = "mono shrink-0 text-xs text-gray-400 dark:text-gray-500";
           <p class="mono mt-2 text-xs text-gray-400 dark:text-gray-500">
             {doc.source[locale]}
           </p>
+          {rfcMeta && <RfcMetaBar locale={locale} meta={rfcMeta} />}
         </header>
 
-        <div class="md-body mt-6 text-[15px] text-gray-800 dark:text-gray-200">
-          <Fragment set:html={html} />
-        </div>
+        {
+          isRfcIndex && rfcTree ? (
+            <>
+              {indexIntroHtml.trim() && (
+                <div class="md-body mt-6 text-[15px] text-gray-800 dark:text-gray-200">
+                  <Fragment set:html={indexIntroHtml} />
+                </div>
+              )}
+              <RfcIndexTable locale={locale} tree={rfcTree} />
+              {indexTailHtml.trim() && (
+                <div class="md-body mt-8 text-[15px] text-gray-800 dark:text-gray-200">
+                  <Fragment set:html={indexTailHtml} />
+                </div>
+              )}
+            </>
+          ) : (
+            <div class="md-body mt-6 text-[15px] text-gray-800 dark:text-gray-200">
+              <Fragment set:html={html} />
+            </div>
+          )
+        }
 
         <div class="mt-10 grid gap-3 border-t border-gray-200 pt-6 sm:grid-cols-2 dark:border-gray-800">
           {
@@ -194,11 +248,11 @@ const number = "mono shrink-0 text-xs text-gray-400 dark:text-gray-500";
 
     <aside class="hidden xl:block">
       {
-        headings.length > 0 && (
+        tocHeadings.length > 0 && (
           <nav class="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto py-10 pr-6" aria-label={s.onThisPage}>
             <p class={label}>{s.onThisPage}</p>
             <ul class="mt-3 space-y-1 border-l border-gray-200 text-sm dark:border-gray-800" data-toc>
-              {headings.map((heading) => (
+              {tocHeadings.map((heading) => (
                 <li>
                   <a
                     href={`#${heading.slug}`}

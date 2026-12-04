@@ -2,6 +2,7 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
+import { rfcPrStatusPlugin } from "./scripts/rfc-plugin.mjs";
 
 function watchParentDocs() {
   return {
@@ -40,7 +41,7 @@ export default defineConfig({
     shikiConfig: { themes: { light: "github-light", dark: "github-dark" } },
   },
   vite: {
-    plugins: [tailwindcss(), watchParentDocs()],
+    plugins: [tailwindcss(), watchParentDocs(), rfcPrStatusPlugin()],
     server: { fs: { allow: [".."] } },
   },
 });

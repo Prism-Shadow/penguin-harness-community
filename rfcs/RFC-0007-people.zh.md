@@ -2,8 +2,6 @@
 
 - Feature Name: `people`
 - Start Date: 2026-11-11
-- RFC PR: [#29](https://github.com/Prism-Shadow/penguin-harness-community/pull/29)
-- Updated by: N/A
 
 [English](RFC-0007-people.md)
 
@@ -53,3 +51,13 @@
 $$\text{个人当月总激励} = \text{个人当月 EXP} \times 1\text{ 元} + \text{当月排名额外奖励}$$
 
 全社区当月贡献榜激励发放总额以 **10,000 元人民币 / 月**为上限。
+
+## 变更记录
+
+### v1.1.0
+
+- 自动化 `quests-data` 同步工作流、新增开源贡献者致谢墙、更新委员会成员并精简激励说明。
+
+### v1.0.0
+
+- 初始成员与激励规范，定义 RSI 社区委员会职责架构与贡献榜月度激励机制。

@@ -2,8 +2,6 @@
 
 - Feature Name: `meeting`
 - Start Date: 2026-10-30
-- RFC PR: [#21](https://github.com/Prism-Shadow/penguin-harness-community/pull/21)
-- Updated by: N/A
 
 [English](RFC-0004-meeting.md)
 
@@ -38,3 +36,13 @@
 ## 会后归档
 
 每次双周会结束后，Maintainer 会整理简要的**会议纪要（Meeting Notes）**、录播视频与资料，归档在**[双周会](../roadmap/meetings.zh.md)**页面并同步至社区交流群。
+
+## 变更记录
+
+### v1.0.1
+
+- 完善社区网站交叉链接与双周会文档引用说明。
+
+### v1.0.0
+
+- 初始双周会流程规范。

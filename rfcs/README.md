@@ -2,12 +2,12 @@
 
 [中文版](README.zh.md)
 
-| RFC | Title | Description | Status |
-| --- | --- | --- | --- |
-| [RFC-0001](RFC-0001-benchmark.md) | Benchmark | Standard Benchmark file structure | Draft |
-| [RFC-0002](RFC-0002-evaluation.md) | Evaluation | Standard Evaluation data structure | Draft |
-| [RFC-0003](RFC-0003-plugin.md) | Plugin | Standard Plugin file structure | Draft |
-| [RFC-0004](RFC-0004-meeting.md) | Bi-weekly Meeting | Community bi-weekly meeting workflow | Draft |
-| [RFC-0005](RFC-0005-leaderboard.md) | Leaderboard | Standard Leaderboard chart configuration format | Draft |
-| [RFC-0006](RFC-0006-quests.md) | Quests | Community task board, standard Issue template format, and claiming workflow | Draft |
-| [RFC-0007](RFC-0007-people.md) | People & Rewards | RSI Community Committee structure and monthly contributor reward rules | Draft |
+Community specifications for the Shared RSI Community (Benchmarks, Evaluations, Plugins, Leaderboards, Quests, and Governance). Start new proposals from [TEMPLATE.md](TEMPLATE.md).
+
+## RFC Metadata & Maintenance
+
+- **Auto-generated index**: The RFC list on this page is generated automatically from `rfcs/RFC-*.md` and labeled pull requests — do not maintain an index table in `rfcs/README.md` by hand.
+- **No hand-kept PR headers**: RFC files carry only immutable header lines (`Feature Name` and `Start Date`). Do not add `RFC PR` or `Updated by` lines.
+- **Automated page header**: Each RFC page displays its **Current version** (highest SemVer `### vX.Y.Z` under `## Changes`), **Update time** (last date a related PR was opened or merged into `main`), and **Related PRs** (all `request-for-comments` PRs that edit the RFC).
+- **Label**: Pull requests that edit `rfcs/RFC-*.md` are automatically labeled with the existing `request-for-comments` label (no per-RFC labels are created).
+- **Sections & CI checks**: `## Changes` (and `## 变更记录` in `.zh.md`) is required with matching SemVer `### vX.Y.Z` entries, and any PR changing an RFC's body must bump the version. `## Invariants` (`## 不变量`) is optional; when present, it sits immediately before `## Changes` (`## 变更记录`) and is validated by CI.

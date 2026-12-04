@@ -2,8 +2,6 @@
 
 - Feature Name: `benchmark`
 - Start Date: 2026-10-29
-- RFC PR: [#14](https://github.com/Prism-Shadow/penguin-harness-community/pull/14)
-- Updated by: [#15](https://github.com/Prism-Shadow/penguin-harness-community/pull/15), [#21](https://github.com/Prism-Shadow/penguin-harness-community/pull/21)
 
 [中文版](RFC-0001-benchmark.zh.md)
 
@@ -122,7 +120,11 @@ Optional fields:
   - `disk` — Allocated disk space limit in GB (e.g., `20`; omit for unlimited).
   - `gpus` — Allocated GPU count (`0` for no GPU / CPU-only, positive integer for GPU count; omit for unlimited).
 
-4. If the tasks include large raw datasets or sandbox environment files, place the raw data in a dedicated external GitHub repository for that Benchmark and provide a `README.md` entrypoint. The external data repository can be created either by the contributor or by contacting the Community Committee. Full sets and subsets of the same Benchmark are maintained together in a single external data repository named after the full Benchmark, with unrestricted internal layout. The repository URL can be recorded in the optional `data_url` field in `benchmark_config.toml`. Which specific data a given `<benchmark-id>` uses is specified in `packages/<benchmark-id>/<task-id>/statement/README.md` via pinned-commit references and execution instructions, so that an Agent can fetch the required data and run the Benchmark by following the metadata and instructions in `packages/<benchmark-id>/`.
+4. If the tasks include large raw datasets or sandbox environment files, place the raw data in a dedicated external GitHub repository for that Benchmark and provide a `README.md` entrypoint. The external data repository can be created either by the contributor or by contacting the Community Committee. Full sets and subsets of the same Benchmark are maintained together in a single external data repository named after the full Benchmark, with unrestricted internal layout. The repository URL can be listed in `data_url` and papers or other reference sources can be listed in `references` in `benchmark_config.toml`.
+
+   Which external data, task environments, and grading files a given `<benchmark-id>` uses is specified in `statement/README.md` or `rubric/README.md` via pinned-commit links and execution instructions. If a task requires separately downloaded datasets, state their upstream version.
+
+   Link the [shared Harbor execution guide](https://github.com/Prism-Shadow/penguin-harness-benchmark/blob/main/README.md#running-a-task-for-agents) and the [PenguinHarness adapter](https://github.com/Prism-Shadow/penguin-harness-benchmark/tree/main/agents) directly to the `main` branch of the Benchmark repository. Record the adapter's actual commit at the start of an experiment.
 
 ## Training Data & GDPevo Evaluation Protocol
 
@@ -131,3 +133,25 @@ Training datasets can also be organized in the standard Benchmark format—store
 Under the [GDPevo](https://arxiv.org/pdf/2608.03764) self-evolution evaluation protocol, tasks are organized into independent **Sub-benchmarks / Task Groups** across business domains (for example, `GDPevo-essential` comprises six sub-benchmarks: `court-clerk-operations`, `coverage-review`, `engineering-portfolio-analytics`, `financial-control`, `portfolio-management`, and `service-ticket-resolution`):
 1. **Independent Per-Sub-Benchmark Training & Evaluation**: The Agent undergoes self-evolution training on each sub-benchmark's training split (`*-train`) independently, freezes its evolved state, and evaluates on the paired test split (`*-test`). When submitting Evaluations, **each independently trained and evaluated sub-benchmark must be recorded as its own separate `<experiment-id>` folder** (see [penguin-harness-benchmark#18](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/18) and [RFC-0002 Evaluation](RFC-0002-evaluation.md)).
 2. **Macro-Averaging at the Leaderboard Layer**: Averaging scores and computing standard deviations across sub-benchmarks is performed declaratively via expressions in [RFC-0005 Leaderboard](RFC-0005-leaderboard.md).
+
+## Changes
+
+### v1.3.1
+
+- Clarified when to use pinned commit links for external task files, required upstream versions for separately downloaded datasets, and specified linking shared Harbor instructions and the PenguinHarness adapter to `main` while recording the adapter commit at the start of each experiment.
+
+### v1.3.0
+
+- Added an optional `data_url` field in `benchmark_config.toml` for referencing externally hosted benchmark data.
+
+### v1.2.0
+
+- Documented storing large benchmark raw datasets in dedicated external repositories.
+
+### v1.1.0
+
+- Added the `references` field and clarified multi-dataset / sub-benchmark splitting rules (such as GDPevo task groups).
+
+### v1.0.0
+
+- Initial Benchmark specification defining the Agent-driven directory structure, `benchmark_config.toml`, `task_config.toml`, and scoring rubric format.

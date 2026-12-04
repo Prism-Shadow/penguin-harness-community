@@ -2,8 +2,6 @@
 
 - Feature Name: `leaderboard`
 - Start Date: 2026-10-30
-- RFC PR: [#23](https://github.com/Prism-Shadow/penguin-harness-community/pull/23)
-- Updated by: [#25](https://github.com/Prism-Shadow/penguin-harness-community/pull/25), [#27](https://github.com/Prism-Shadow/penguin-harness-community/pull/27)
 
 [中文版](RFC-0005-leaderboard.zh.md)
 
@@ -94,3 +92,17 @@ $$\text{std}(Y) = \sqrt{\frac{1}{n - 1} \sum_{j=1}^{n} \left(Y_j - \bar{Y}\right
 Or from independent sub-benchmark `score_std` values ($s_g$):
 
 $$\text{std}(Y) = \sqrt{\sum_{g=1}^{G} w_g^2 s_g^2}$$
+
+## Changes
+
+### v1.2.0
+
+- Added the `status` field to Leaderboard configuration files.
+
+### v1.1.0
+
+- Unified Leaderboard configuration into a single YAML file.
+
+### v1.0.0
+
+- Initial Leaderboard specification defining chart views, experiment references, and aggregation formulas.

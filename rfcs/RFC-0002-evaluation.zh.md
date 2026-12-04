@@ -2,8 +2,6 @@
 
 - Feature Name: `evaluation`
 - Start Date: 2026-10-29
-- RFC PR: [#14](https://github.com/Prism-Shadow/penguin-harness-community/pull/14)
-- Updated by: [#15](https://github.com/Prism-Shadow/penguin-harness-community/pull/15), [#21](https://github.com/Prism-Shadow/penguin-harness-community/pull/21)
 
 [English](RFC-0002-evaluation.md)
 
@@ -199,3 +197,17 @@ $$\text{pass@}k = \frac{100}{M} \sum_{i=1}^{M} \mathbb{I}_i$$
 
 1. **按子基准拆分为独立 Experiment**：因为不同子基准之间的训练与评估相互隔离（不能合并在一起训练），每种方法在每个子基准上的实验**必须拆分为独立的 `<experiment-id>` 文件夹**（参见 [penguin-harness-benchmark#18](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/18)）。例如对于第 $g$ 个子基准（$g = 1, \dots, 6$），在其独立 `<experiment-id>` 中记录 `train-1`、`train-2` 等训练阶段以及最终在对应 `*-test` 上的 `test` 评估阶段。
 2. **通过 Leaderboard 表达式跨子基准聚合**：单个 `<experiment-id>` 的 `summary.yaml` 仅计算该子基准自身的统计量；六个子基准测试集结果的算术平均与合成样本标准差统一在 [RFC-0005 Leaderboard](RFC-0005-leaderboard.zh.md) 中通过表达式引用计算。
+
+## 变更记录
+
+### v1.2.0
+
+- 新增 `references` 字段，并明确按子基准拆分 Evaluation 实验目录的规则。
+
+### v1.1.0
+
+- 支持分组任务来源及可选的 `pass@k` 指标。
+
+### v1.0.0
+
+- 初始 Evaluation 规范，定义 `meta_info.yaml`、`summary.yaml`、`attempt-<n>.yaml` 与实验目录结构。

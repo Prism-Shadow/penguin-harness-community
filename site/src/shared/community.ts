@@ -44,6 +44,7 @@ export const TARGET_REPOSITORIES = [
   "https://github.com/Prism-Shadow/penguin-harness-community",
   "https://github.com/Prism-Shadow/penguin-harness-benchmark",
   "https://github.com/Prism-Shadow/penguin-harness-plugins",
+  "https://github.com/Prism-Shadow/penguin-harness-apps",
   "https://github.com/Prism-Shadow/awesome-rsi",
   "https://github.com/Prism-Shadow/penguin-harness-paper",
 ] as const;
@@ -259,7 +260,6 @@ export interface ContributorStats {
   name: string;
   handle: string;
   github: string;
-  monthlyExp: number;
   totalExp: number;
   reachedAt: string;
 }
@@ -276,25 +276,23 @@ const CONTRIBUTOR_NAME_BY_HANDLE: Record<string, string> = {
 };
 
 /**
- * Automatically settles EXP from all `completed` quests in `QUESTS`.
+ * Adds EXP from completed quests in the supplied period.
  * Tie-breaking rule (per RFC-0007): When two contributors have the same EXP,
- * whoever reached that EXP score earlier (earliest PR merge timestamp `reachedAt`) ranks higher.
+ * whoever completed their last scoring task earlier ranks higher.
  */
-export function buildContributorsFromQuests(): ContributorStats[] {
+export function buildContributorsFromQuests(quests: readonly QuestItem[] = QUESTS): ContributorStats[] {
   const byHandle = new Map<string, ContributorStats>();
 
-  for (const q of QUESTS) {
+  for (const q of quests) {
     if (q.status !== "completed" || !q.assignee) continue;
     const handle = q.assignee;
     const existing = byHandle.get(handle) ?? {
       name: CONTRIBUTOR_NAME_BY_HANDLE[handle] ?? handle,
       handle,
       github: `https://github.com/${handle}`,
-      monthlyExp: 0,
       totalExp: 0,
       reachedAt: q.publishedAt,
     };
-    existing.monthlyExp += q.exp;
     existing.totalExp += q.exp;
     if (q.publishedAt > existing.reachedAt) {
       existing.reachedAt = q.publishedAt;
@@ -311,6 +309,12 @@ export const CONTRIBUTORS: ContributorStats[] = buildContributorsFromQuests();
 
 export const TOP_FIVE_BONUSES_RMB = [800, 400, 200, 100, 50] as const;
 
+const contributionMonthFormat = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Shanghai",
+  year: "numeric",
+  month: "2-digit",
+});
+
 export interface RankedContributorRow {
   rank: number;
   name: string;
@@ -322,28 +326,37 @@ export interface RankedContributorRow {
   totalEstimatedRmb: number;
 }
 
-export function computeContributorRankings(): {
-  monthly: RankedContributorRow[];
-  allTime: { rank: number; name: string; handle: string; github: string; exp: number }[];
-} {
-  const sortedMonthly = [...CONTRIBUTORS].sort(
-    (a, b) => b.monthlyExp - a.monthlyExp || a.reachedAt.localeCompare(b.reachedAt),
-  );
+function rankMonthlyContributors(month: string): RankedContributorRow[] {
+  const monthlyQuests = QUESTS.filter((quest) => {
+    // The sync script stores the linked PR's merge time in publishedAt for completed tasks.
+    const timestamp = Date.parse(quest.publishedAt);
+    return Number.isFinite(timestamp) && contributionMonthFormat.format(timestamp) === month;
+  });
 
-  const monthly: RankedContributorRow[] = sortedMonthly.map((c, idx) => {
-    const expRmb = c.monthlyExp;
-    const topBonusRmb = c.monthlyExp > 0 ? (TOP_FIVE_BONUSES_RMB[idx] ?? 0) : 0;
+  return buildContributorsFromQuests(monthlyQuests).map((c, idx) => {
+    const expRmb = c.totalExp;
+    const topBonusRmb = c.totalExp > 0 ? (TOP_FIVE_BONUSES_RMB[idx] ?? 0) : 0;
     return {
       rank: idx + 1,
       name: c.name,
       handle: c.handle,
       github: c.github,
-      exp: c.monthlyExp,
+      exp: c.totalExp,
       expRmb,
       topBonusRmb,
       totalEstimatedRmb: expRmb + topBonusRmb,
     };
   });
+}
+
+export function computeContributorRankings(now = new Date()): {
+  monthly: RankedContributorRow[];
+  previousMonth: RankedContributorRow[];
+  allTime: { rank: number; name: string; handle: string; github: string; exp: number }[];
+} {
+  const currentMonth = contributionMonthFormat.format(now);
+  const previousMonthStart = new Date(`${currentMonth}-01T00:00:00Z`);
+  previousMonthStart.setUTCMonth(previousMonthStart.getUTCMonth() - 1);
 
   const allTime = [...CONTRIBUTORS]
     .sort((a, b) => b.totalExp - a.totalExp || a.reachedAt.localeCompare(b.reachedAt))
@@ -355,7 +368,11 @@ export function computeContributorRankings(): {
       exp: c.totalExp,
     }));
 
-  return { monthly, allTime };
+  return {
+    monthly: rankMonthlyContributors(currentMonth),
+    previousMonth: rankMonthlyContributors(contributionMonthFormat.format(previousMonthStart)),
+    allTime,
+  };
 }
 
 function parseOpenSourceContributorsFromYaml(raw: string): string[] {

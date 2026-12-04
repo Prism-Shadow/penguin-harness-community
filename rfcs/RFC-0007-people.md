@@ -2,8 +2,6 @@
 
 - Feature Name: `people`
 - Start Date: 2026-11-11
-- RFC PR: [#29](https://github.com/Prism-Shadow/penguin-harness-community/pull/29)
-- Updated by: N/A
 
 [中文版](RFC-0007-people.zh.md)
 
@@ -53,3 +51,13 @@ Each contributor's total monthly reward is the sum of both components:
 $$\text{Total Monthly Reward} = \text{Individual Monthly EXP} \times ¥1\text{ RMB} + \text{Top-5 Rank Bonus}$$
 
 Total monthly disbursements across the contributor leaderboard are capped at **¥10,000 RMB / month**.
+
+## Changes
+
+### v1.1.0
+
+- Automated `quests-data` sync workflow, added the Open-Source Contributors Name Wall, updated committee membership, and simplified reward presentation.
+
+### v1.0.0
+
+- Initial People & Rewards specification defining the RSI Community Committee structure and monthly contributor incentive mechanism.

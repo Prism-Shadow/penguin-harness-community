@@ -2,8 +2,6 @@
 
 - Feature Name: `benchmark`
 - Start Date: 2026-10-29
-- RFC PR: [#14](https://github.com/Prism-Shadow/penguin-harness-community/pull/14)
-- Updated by: [#15](https://github.com/Prism-Shadow/penguin-harness-community/pull/15), [#21](https://github.com/Prism-Shadow/penguin-harness-community/pull/21)
 
 [English](RFC-0001-benchmark.md)
 
@@ -122,7 +120,11 @@ gpus = 0                                # 选填。GPU 数量限制（单位：�
   - `disk` — 分配的磁盘空间，单位为 GB（例如 `20`；不填代表不限制）。
   - `gpus` — 分配的 GPU 数量（`0` 表示不使用 GPU，正整数表示卡数；不填代表不限制）。
 
-4. 如果题目包含体积较大的原始数据或沙箱环境文件，请为该 Benchmark 准备一个独立的外部数据仓库，并在仓库中提供 `README.md` 说明文件。外部数据仓库既可以由贡献者自行创建，也可以联系社区委员会创建。同一个 Benchmark 的全量集与子集统一维护在同一个以该 Benchmark 完整名称命名的外部数据仓库中，仓库内部的数据组织形式不限。仓库地址可填在 `benchmark_config.toml` 的 `data_url` 字段中。具体某个 `<benchmark-id>` 使用哪些数据，在 `packages/<benchmark-id>/<task-id>/statement/README.md` 中通过固定 Commit 链接与运行说明来指定，只要 Agent 可以参考 `packages/<benchmark-id>/` 中的元信息自动拉取数据并运行该 Benchmark 即可。
+4. 如果题目包含体积较大的原始数据或沙箱环境文件，请为该 Benchmark 准备一个独立的外部数据仓库，并在仓库中提供 `README.md` 说明文件。外部数据仓库既可以由贡献者自行创建，也可以联系社区委员会创建。同一个 Benchmark 的全量集与子集统一维护在同一个以该 Benchmark 完整名称命名的外部数据仓库中，仓库内部的数据组织形式不限。仓库地址可填在 `benchmark_config.toml` 的 `data_url` 中，论文等参考来源可填在 `references` 中。
+
+   具体某个 `<benchmark-id>` 使用哪些外部数据、任务环境与评分文件，在 `statement/README.md` 或 `rubric/README.md` 中通过固定 Commit 链接与运行说明来指定。若涉及另行下载的数据集，请注明其上游版本。
+
+   [共享 Harbor 运行说明](https://github.com/Prism-Shadow/penguin-harness-benchmark/blob/main/README.md#running-a-task-for-agents)和 [PenguinHarness 适配器](https://github.com/Prism-Shadow/penguin-harness-benchmark/tree/main/agents)直接链接到 Benchmark 仓库的 `main` 分支。实验开始时需要记录适配器的实际 commit。
 
 ## 训练数据与 GDPevo 评估方法
 
@@ -131,3 +133,25 @@ gpus = 0                                # 选填。GPU 数量限制（单位：�
 在 [GDPevo](https://arxiv.org/pdf/2608.03764) 的自进化评估协议中，数据按不同业务场景划分为多个独立的**子基准 / 任务组（Sub-benchmark / Task Group）**（例如 `GDPevo-essential` 包含 `court-clerk-operations`、`coverage-review`、`engineering-portfolio-analytics`、`financial-control`、`portfolio-management`、`service-ticket-resolution` 六个子基准）：
 1. **按子基准独立训练与评估**：Agent 在每个子基准的训练集（`*-train`）上独立进行自进化训练，随后冻结状态并在该子基准对应的测试集（`*-test`）上评估。在提交 Evaluation 时，**每个独立训练与评估的子基准必须拆分为单独的 `<experiment-id>` 文件夹**（参见 [penguin-harness-benchmark#18](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/18) 及 [RFC-0002 Evaluation](RFC-0002-evaluation.zh.md)）。
 2. **在 Leaderboard 层聚合取平均**：所有子基准测试集结果的算术平均值与标准差通过 [RFC-0005 Leaderboard](RFC-0005-leaderboard.zh.md) 中的表达式统一聚合计算。
+
+## 变更记录
+
+### v1.3.1
+
+- 明确外部任务文件使用固定 Commit 链接的范围，要求注明另行下载数据集的上游版本，并约定共享 Harbor 运行说明与 PenguinHarness 适配器链接至 `main` 且在实验开始时记录适配器的实际 commit。
+
+### v1.3.0
+
+- 在 `benchmark_config.toml` 中新增可选的 `data_url` 字段，用于指向外部托管的基准数据。
+
+### v1.2.0
+
+- 规范了将大型基准原始数据存放于独立外部仓库的做法。
+
+### v1.1.0
+
+- 新增 `references` 字段，并明确多数据集 / 子基准（如 GDPevo 任务组）的拆分规则。
+
+### v1.0.0
+
+- 初始 Benchmark 规范，定义 Agent-driven 目录结构、`benchmark_config.toml`、`task_config.toml` 与评分标准格式。

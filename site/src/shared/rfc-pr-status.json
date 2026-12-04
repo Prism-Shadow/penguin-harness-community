@@ -1,0 +1,419 @@
+{
+  "updatedAt": "2026-11-29T04:56:45.042Z",
+  "prs": [
+    {
+      "number": 14,
+      "title": "feat: Shared RSI Community docs, RFCs, Astro site & GitHub Pages (club.penguin.ooo)",
+      "url": "https://github.com/Prism-Shadow/penguin-harness-community/pull/14",
+      "status": "merged",
+      "baseRefName": "main",
+      "headRefOid": "ed9d19087fd40f21c69c56eb24bedff5ebc785f7",
+      "createdAt": "2026-10-29T20:14:14Z",
+      "mergedAt": "2026-10-29T20:15:04Z",
+      "closedAt": "2026-10-29T20:15:04Z",
+      "rfcs": [
+        {
+          "id": "RFC-0001-benchmark",
+          "number": "RFC-0001",
+          "title": "RFC-0001 Benchmark",
+          "titleZh": "RFC-0001 Benchmark"
+        },
+        {
+          "id": "RFC-0002-evaluation",
+          "number": "RFC-0002",
+          "title": "RFC-0002 Evaluation",
+          "titleZh": "RFC-0002 Evaluation"
+        },
+        {
+          "id": "RFC-0003-plugin",
+          "number": "RFC-0003",
+          "title": "RFC-0003 Plugin",
+          "titleZh": "RFC-0003 Plugin"
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "title": "docs: refine roadmap diagram, RFC formulas/metadata, and workflow guidelines",
+      "url": "https://github.com/Prism-Shadow/penguin-harness-community/pull/15",
+      "status": "merged",
+      "baseRefName": "main",
+      "headRefOid": "f4eda524665891817b9cc2aadc22432f46e37cf7",
+      "createdAt": "2026-10-30T08:31:05Z",
+      "mergedAt": "2026-10-30T08:31:39Z",
+      "closedAt": "2026-10-30T08:31:39Z",
+      "rfcs": [
+        {
+          "id": "RFC-0001-benchmark",
+          "number": "RFC-0001",
+          "title": "RFC-0001 Benchmark",
+          "titleZh": "RFC-0001 Benchmark"
+        },
+        {
+          "id": "RFC-0002-evaluation",
+          "number": "RFC-0002",
+          "title": "RFC-0002 Evaluation",
+          "titleZh": "RFC-0002 Evaluation"
+        },
+        {
+          "id": "RFC-0003-plugin",
+          "number": "RFC-0003",
+          "title": "RFC-0003 Plugin",
+          "titleZh": "RFC-0003 Plugin"
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "title": "docs(rfc-0003): rename heading to 设计原则：算法与数据解耦",
+      "url": "https://github.com/Prism-Shadow/penguin-harness-community/pull/17",
+      "status": "merged",
+      "baseRefName": "main",
+      "headRefOid": "ba458780701e69336ecf8a9f1d911287bcf318f2",
+      "createdAt": "2026-10-30T08:39:35Z",
+      "mergedAt": "2026-10-30T08:40:10Z",
+      "closedAt": "2026-10-30T08:40:10Z",
+      "rfcs": [
+        {
+          "id": "RFC-0003-plugin",
+          "number": "RFC-0003",
+          "title": "RFC-0003 Plugin",
+          "titleZh": "RFC-0003 Plugin"
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "title": "docs(evaluation): support grouped task sources and optional pass@k",
+      "url": "https://github.com/Prism-Shadow/penguin-harness-community/pull/20",
+      "status": "merged",
+      "baseRefName": "main",
+      "headRefOid": "4c25c5f854b17aab38552355febd6c1a781715fa",
+      "createdAt": "2026-10-30T10:01:14Z",
+      "mergedAt": "2026-11-02T07:23:01Z",
+      "closedAt": "2026-11-02T07:23:01Z",
+      "rfcs": [
+        {
+          "id": "RFC-0002-evaluation",
+          "number": "RFC-0002",
+          "title": "RFC-0002 Evaluation",
+          "titleZh": "RFC-0002 Evaluation"
+        }
+      ]
+    },
+    {
+      "number": 21,
+      "title": "docs(rfcs): add references field to RFC-0001..0003 and add RFC-0004 bi-weekly meeting",
+      "url": "https://github.com/Prism-Shadow/penguin-harness-community/pull/21",
+      "status": "merged",
+      "baseRefName": "main",
+      "headRefOid": "1dbb6e99d5ca4ce2faa2b469f1f541151cb3dfb8",
+      "createdAt": "2026-10-30T17:29:12Z",
+      "mergedAt": "2026-11-02T15:17:05Z",
+      "closedAt": "2026-11-02T15:17:05Z",
+      "rfcs": [
+        {
+          "id": "RFC-0001-benchmark",
+          "number": "RFC-0001",
+          "title": "RFC-0001 Benchmark",
+          "titleZh": "RFC-0001 Benchmark"
+        },
+        {
+          "id": "RFC-0002-evaluation",
+          "number": "RFC-0002",
+          "title": "RFC-0002 Evaluation",
+          "titleZh": "RFC-0002 Evaluation"
+        },
+        {
+          "id": "RFC-0003-plugin",
+          "number": "RFC-0003",
+          "title": "RFC-0003 Plugin",
+          "titleZh": "RFC-0003 Plugin"
+        },
+        {
+          "id": "RFC-0004-meeting",
+          "number": "RFC-0004",
+          "title": "RFC-0004 Bi-weekly Meeting",
+          "titleZh": "RFC-0004 双周会"
+        }
+      ]
+    },
+    {
+      "number": 23,
+      "title": "docs(rfcs): clarify multi-dataset splitting rule and add RFC-0005 Leaderboard",
+      "url": "https://github.com/Prism-Shadow/penguin-harness-community/pull/23",
+      "status": "merged",
+      "baseRefName": "main",
+      "headRefOid": "de5746e75afbc488dc316553926ee80d96382890",
+      "createdAt": "2026-11-02T15:38:13Z",
+      "mergedAt": "2026-11-02T16:49:49Z",
+      "closedAt": "2026-11-02T16:49:49Z",
+      "rfcs": [
+        {
+          "id": "RFC-0001-benchmark",
+          "number": "RFC-0001",
+          "title": "RFC-0001 Benchmark",
+          "titleZh": "RFC-0001 Benchmark"
+        },
+        {
+          "id": "RFC-0002-evaluation",
+          "number": "RFC-0002",
+          "title": "RFC-0002 Evaluation",
+          "titleZh": "RFC-0002 Evaluation"
+        },
+        {
+          "id": "RFC-0005-leaderboard",
+          "number": "RFC-0005",
+          "title": "RFC-0005 Leaderboard",
+          "titleZh": "RFC-0005 Leaderboard"
+        }
+      ]
+    },
+    {
+      "number": 25,
+      "title": "docs(rfc): unify RFC-0005 Leaderboard into a single YAML file",
+      "url": "https://github.com/Prism-Shadow/penguin-harness-community/pull/25",
+      "status": "merged",
+      "baseRefName": "main",
+      "headRefOid": "0f4970b03723932a79c9a79644988928120f1d4c",
+      "createdAt": "2026-11-03T06:46:13Z",
+      "mergedAt": "2026-11-03T07:02:06Z",
+      "closedAt": "2026-11-03T07:02:06Z",
+      "rfcs": [
+        {
+          "id": "RFC-0005-leaderboard",
+          "number": "RFC-0005",
+          "title": "RFC-0005 Leaderboard",
+          "titleZh": "RFC-0005 Leaderboard"
+        }
+      ]
+    },
+    {
+      "number": 27,
+      "title": "docs(rfc): add status field to RFC-0005 Leaderboard",
+      "url": "https://github.com/Prism-Shadow/penguin-harness-community/pull/27",
+      "status": "merged",
+      "baseRefName": "main",
+      "headRefOid": "d37a1389452605a465100295a20528b6d5c4a10d",
+      "createdAt": "2026-11-03T08:20:23Z",
+      "mergedAt": "2026-11-03T08:23:09Z",
+      "closedAt": "2026-11-03T08:23:09Z",
+      "rfcs": [
+        {
+          "id": "RFC-0005-leaderboard",
+          "number": "RFC-0005",
+          "title": "RFC-0005 Leaderboard",
+          "titleZh": "RFC-0005 Leaderboard"
+        }
+      ]
+    },
+    {
+      "number": 29,
+      "title": "feat(community): add gamified quests, $2,000/mo rewards, forum tavern, people & committee, and steward agent",
+      "url": "https://github.com/Prism-Shadow/penguin-harness-community/pull/29",
+      "status": "merged",
+      "baseRefName": "main",
+      "headRefOid": "b234ef8cad7fe0dbf3fde98621057ab220b1ae63",
+      "createdAt": "2026-11-09T21:07:18Z",
+      "mergedAt": "2026-11-11T04:42:21Z",
+      "closedAt": "2026-11-11T04:42:21Z",
+      "rfcs": [
+        {
+          "id": "RFC-0006-quests",
+          "number": "RFC-0006",
+          "title": "RFC-0006 Quests",
+          "titleZh": "RFC-0006 任务板"
+        },
+        {
+          "id": "RFC-0007-people",
+          "number": "RFC-0007",
+          "title": "RFC-0007 People & Rewards",
+          "titleZh": "RFC-0007 成员与激励"
+        }
+      ]
+    },
+    {
+      "number": 46,
+      "title": "feat(community): raise RSI-Q004 to 100 EXP and add Open-Source Contributors Name Wall",
+      "url": "https://github.com/Prism-Shadow/penguin-harness-community/pull/46",
+      "status": "merged",
+      "baseRefName": "main",
+      "headRefOid": "b6bd3cac626717ac76be54928e239508233dcd15",
+      "createdAt": "2026-11-11T04:55:55Z",
+      "mergedAt": "2026-11-11T05:19:50Z",
+      "closedAt": "2026-11-11T05:19:51Z",
+      "rfcs": [
+        {
+          "id": "RFC-0006-quests",
+          "number": "RFC-0006",
+          "title": "RFC-0006 Quests",
+          "titleZh": "RFC-0006 任务板"
+        },
+        {
+          "id": "RFC-0007-people",
+          "number": "RFC-0007",
+          "title": "RFC-0007 People & Rewards",
+          "titleZh": "RFC-0007 成员与激励"
+        }
+      ]
+    },
+    {
+      "number": 59,
+      "title": "feat(community): automate quests-data sync workflow, add Yuyang Li to committee, and publish RSI-Q021..Q023",
+      "url": "https://github.com/Prism-Shadow/penguin-harness-community/pull/59",
+      "status": "merged",
+      "baseRefName": "main",
+      "headRefOid": "9f65ab00e07304eff3562b2c6728a50eb9e0ab69",
+      "createdAt": "2026-11-11T15:27:48Z",
+      "mergedAt": "2026-11-11T15:45:26Z",
+      "closedAt": "2026-11-11T15:45:26Z",
+      "rfcs": [
+        {
+          "id": "RFC-0007-people",
+          "number": "RFC-0007",
+          "title": "RFC-0007 People & Rewards",
+          "titleZh": "RFC-0007 成员与激励"
+        }
+      ]
+    },
+    {
+      "number": 60,
+      "title": "feat(quests): include slash-command reference table in task issue template and bodies",
+      "url": "https://github.com/Prism-Shadow/penguin-harness-community/pull/60",
+      "status": "merged",
+      "baseRefName": "main",
+      "headRefOid": "f3d998d1046ce5bc058046023a47065f34820421",
+      "createdAt": "2026-11-11T19:51:23Z",
+      "mergedAt": "2026-11-12T07:07:42Z",
+      "closedAt": "2026-11-12T07:07:43Z",
+      "rfcs": [
+        {
+          "id": "RFC-0006-quests",
+          "number": "RFC-0006",
+          "title": "RFC-0006 Quests",
+          "titleZh": "RFC-0006 任务板"
+        }
+      ]
+    },
+    {
+      "number": 65,
+      "title": "feat(community): refine OSS contributors wall and add Awesome RSI standing quest",
+      "url": "https://github.com/Prism-Shadow/penguin-harness-community/pull/65",
+      "status": "merged",
+      "baseRefName": "main",
+      "headRefOid": "7db6427f2493f186fbac1bb896e06f5fff5df0c3",
+      "createdAt": "2026-11-12T09:25:41Z",
+      "mergedAt": "2026-11-12T12:30:42Z",
+      "closedAt": "2026-11-12T12:30:43Z",
+      "rfcs": [
+        {
+          "id": "RFC-0006-quests",
+          "number": "RFC-0006",
+          "title": "RFC-0006 Quests",
+          "titleZh": "RFC-0006 任务板"
+        }
+      ]
+    },
+    {
+      "number": 67,
+      "title": "docs(site): add community vision to roadmap, add events page, and simplify RFC-0007",
+      "url": "https://github.com/Prism-Shadow/penguin-harness-community/pull/67",
+      "status": "merged",
+      "baseRefName": "main",
+      "headRefOid": "ab7d3c70ad469dde279597a574cb69d2920454ec",
+      "createdAt": "2026-11-12T15:16:19Z",
+      "mergedAt": "2026-11-12T16:09:23Z",
+      "closedAt": "2026-11-12T16:09:23Z",
+      "rfcs": [
+        {
+          "id": "RFC-0004-meeting",
+          "number": "RFC-0004",
+          "title": "RFC-0004 Bi-weekly Meeting",
+          "titleZh": "RFC-0004 双周会"
+        },
+        {
+          "id": "RFC-0007-people",
+          "number": "RFC-0007",
+          "title": "RFC-0007 People & Rewards",
+          "titleZh": "RFC-0007 成员与激励"
+        }
+      ]
+    },
+    {
+      "number": 114,
+      "title": "docs(rfc-0001,workflow): store large benchmark raw data in dedicated external repositories",
+      "url": "https://github.com/Prism-Shadow/penguin-harness-community/pull/114",
+      "status": "merged",
+      "baseRefName": "main",
+      "headRefOid": "6eac860869ab5c8d0712ecc9890b072afec307ad",
+      "createdAt": "2026-11-19T05:56:48Z",
+      "mergedAt": "2026-11-19T13:01:45Z",
+      "closedAt": "2026-11-19T13:01:46Z",
+      "rfcs": [
+        {
+          "id": "RFC-0001-benchmark",
+          "number": "RFC-0001",
+          "title": "RFC-0001 Benchmark",
+          "titleZh": "RFC-0001 Benchmark"
+        }
+      ]
+    },
+    {
+      "number": 117,
+      "title": "Allow PenguinHarness paper as a task target",
+      "url": "https://github.com/Prism-Shadow/penguin-harness-community/pull/117",
+      "status": "merged",
+      "baseRefName": "main",
+      "headRefOid": "48083a55b36491588289d8ef034677e5a19026bd",
+      "createdAt": "2026-11-19T08:44:26Z",
+      "mergedAt": "2026-11-19T09:05:29Z",
+      "closedAt": "2026-11-19T09:05:29Z",
+      "rfcs": [
+        {
+          "id": "RFC-0006-quests",
+          "number": "RFC-0006",
+          "title": "RFC-0006 Quests",
+          "titleZh": "RFC-0006 任务板"
+        }
+      ]
+    },
+    {
+      "number": 123,
+      "title": "docs(rfc-0001): add an optional data_url for benchmark data",
+      "url": "https://github.com/Prism-Shadow/penguin-harness-community/pull/123",
+      "status": "merged",
+      "baseRefName": "main",
+      "headRefOid": "9be35f0a95c0b10debed744f18bf798b2c77a746",
+      "createdAt": "2026-11-20T10:41:43Z",
+      "mergedAt": "2026-11-20T15:48:08Z",
+      "closedAt": "2026-11-20T15:48:08Z",
+      "rfcs": [
+        {
+          "id": "RFC-0001-benchmark",
+          "number": "RFC-0001",
+          "title": "RFC-0001 Benchmark",
+          "titleZh": "RFC-0001 Benchmark"
+        }
+      ]
+    },
+    {
+      "number": 143,
+      "title": "docs(benchmark): clarify when to pin a commit",
+      "url": "https://github.com/Prism-Shadow/penguin-harness-community/pull/143",
+      "status": "open",
+      "baseRefName": "main",
+      "headRefOid": "4685e96e14c1aa3570a51778c14d613ee86a4e03",
+      "createdAt": "2026-11-28T18:45:03Z",
+      "mergedAt": null,
+      "closedAt": null,
+      "rfcs": [
+        {
+          "id": "RFC-0001-benchmark",
+          "number": "RFC-0001",
+          "title": "RFC-0001 Benchmark",
+          "titleZh": "RFC-0001 Benchmark"
+        }
+      ]
+    }
+  ]
+}

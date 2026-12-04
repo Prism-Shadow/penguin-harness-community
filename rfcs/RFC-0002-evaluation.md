@@ -2,8 +2,6 @@
 
 - Feature Name: `evaluation`
 - Start Date: 2026-10-29
-- RFC PR: [#14](https://github.com/Prism-Shadow/penguin-harness-community/pull/14)
-- Updated by: [#15](https://github.com/Prism-Shadow/penguin-harness-community/pull/15), [#21](https://github.com/Prism-Shadow/penguin-harness-community/pull/21)
 
 [中文版](RFC-0002-evaluation.zh.md)
 
@@ -199,3 +197,17 @@ When evaluating self-evolution algorithms, we recommend using [GDPevo](https://a
 
 1. **Split Each Sub-Benchmark into an Independent Experiment**: Because training and evaluation across sub-benchmarks are strictly isolated (they must not be combined into one joint training run), each method on each sub-benchmark **must be recorded as its own separate `<experiment-id>` folder** (see [penguin-harness-benchmark#18](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/18)). Each `<experiment-id>` records its own `train-1`, `train-2`, ... phases and its paired `test` phase.
 2. **Aggregate Across Sub-Benchmarks via Leaderboard Expressions**: Each `<experiment-id>`'s `summary.yaml` summarizes only that single sub-benchmark; averaging scores and propagating sample standard deviations across the six sub-benchmarks is performed via expressions in [RFC-0005 Leaderboard](RFC-0005-leaderboard.md).
+
+## Changes
+
+### v1.2.0
+
+- Added the `references` field and clarified per-sub-benchmark evaluation splitting rules.
+
+### v1.1.0
+
+- Added support for grouped task sources and optional `pass@k` metrics.
+
+### v1.0.0
+
+- Initial Evaluation specification defining `meta_info.yaml`, `summary.yaml`, `attempt-<n>.yaml`, and experiment directory layout.

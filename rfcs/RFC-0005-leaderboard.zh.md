@@ -2,8 +2,6 @@
 
 - Feature Name: `leaderboard`
 - Start Date: 2026-10-30
-- RFC PR: [#23](https://github.com/Prism-Shadow/penguin-harness-community/pull/23)
-- Updated by: [#25](https://github.com/Prism-Shadow/penguin-harness-community/pull/25), [#27](https://github.com/Prism-Shadow/penguin-harness-community/pull/27)
 
 [English](RFC-0005-leaderboard.md)
 
@@ -94,3 +92,17 @@ $$\text{std}(Y) = \sqrt{\frac{1}{n - 1} \sum_{j=1}^{n} \left(Y_j - \bar{Y}\right
 若各子实验相互独立且直接由各自的 `score_std`（$s_g$）合成：
 
 $$\text{std}(Y) = \sqrt{\sum_{g=1}^{G} w_g^2 s_g^2}$$
+
+## 变更记录
+
+### v1.2.0
+
+- 在 Leaderboard 配置文件中新增 `status` 字段。
+
+### v1.1.0
+
+- 将 Leaderboard 配置统一为单个 YAML 文件。
+
+### v1.0.0
+
+- 初始 Leaderboard 规范，定义统计视图、实验引用与聚合公式。

@@ -40,6 +40,24 @@ export const STRINGS = {
       copied: "Copied",
       copyFailed: "Copy failed",
       markdown: "Open as Markdown",
+      rfcMeta: {
+        version: "Current version",
+        updated: "Updated",
+        prs: "Related PRs",
+        noPrs: "None yet",
+      },
+      rfcIndex: {
+        heading: "The RFCs",
+        expandAll: "Expand all",
+        collapseAll: "Collapse all",
+        statusOpen: "Open PR",
+        statusDraft: "Draft PR",
+        notes: [
+          "<strong>Pull Request</strong>: Each entry shows the <code>request-for-comments</code> PR carrying it (with GitHub's Merged, Open, or Draft status icon and <code>#PR</code>); merged RFCs in <code>rfcs/</code> link to their in-site page.",
+          "<strong>Single source of truth</strong>: The tree above is generated at build time from <code>rfcs/</code> and <code>request-for-comments</code> PR statuses.",
+          "<strong>Computed header, not hand-kept metadata</strong>: Each RFC page lists the <code>request-for-comments</code> PRs that edit the document, and dates the document by the last PR opened or merged into <code>main</code>.",
+        ],
+      },
     },
     search: {
       label: "Search",
@@ -89,6 +107,24 @@ export const STRINGS = {
       copied: "已复制",
       copyFailed: "复制失败",
       markdown: "以 Markdown 打开",
+      rfcMeta: {
+        version: "当前版本",
+        updated: "更新时间",
+        prs: "相关 PR",
+        noPrs: "暂无",
+      },
+      rfcIndex: {
+        heading: "全部 RFC",
+        expandAll: "全部展开",
+        collapseAll: "全部折叠",
+        statusOpen: "进行中 PR",
+        statusDraft: "草稿 PR",
+        notes: [
+          "<strong>Pull Request</strong>：每篇 RFC 后附承载它的 <code>request-for-comments</code> PR（图标对应 GitHub PR 的 Merged、Open、Draft 状态，后接 <code>#PR</code>）；已合入 <code>rfcs/</code> 的文档点击标题进入站内正文。",
+          "<strong>唯一索引</strong>：上方树图由 <code>rfcs/</code> 目录与 <code>request-for-comments</code> PR 状态在构建期自动生成。",
+          "<strong>自动头部而非手写元数据</strong>：RFC 页面列出所有修改该文档的 <code>request-for-comments</code> PR，更新时间取其中最近一次开启或合并到 <code>main</code> 的日期。",
+        ],
+      },
     },
     search: {
       label: "搜索",

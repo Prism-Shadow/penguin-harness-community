@@ -8,6 +8,7 @@ on:
       - "site/**"
       - "assets/**"
       - "scripts/community-agent-sync*"
+      - "scripts/check-rfcs*"
       - "community/**"
       - "roadmap/**"
       - "workflow/**"
@@ -20,6 +21,7 @@ on:
       - "site/**"
       - "assets/**"
       - "scripts/community-agent-sync*"
+      - "scripts/check-rfcs*"
       - "community/**"
       - "roadmap/**"
       - "workflow/**"
@@ -60,19 +62,21 @@ jobs:
           cache: "npm"
           cache-dependency-path: site/package-lock.json
 
-      - name: Test task author sync
-        run: node --test scripts/community-agent-sync.test.mjs
+      - name: Test task author sync and RFC checker
+        run: node --test scripts/community-agent-sync.test.mjs scripts/check-rfcs.test.mjs
 
       - name: Install dependencies
         working-directory: ./site
         run: npm ci
 
-      - name: Test Markdown rendering and quest data parsing
+      - name: Test Markdown rendering, quest data, and RFC metadata
         working-directory: ./site
         run: npm test
 
       - name: Build
         working-directory: ./site
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: npm run build
 
       - name: Upload the site
