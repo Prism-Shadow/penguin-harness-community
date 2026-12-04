@@ -477,7 +477,7 @@
       "id": "RSI-Q023",
       "issue_number": 58,
       "author": "hiyouga",
-      "pr_number": null,
+      "pr_number": 102,
       "published_at": "2026-11-11T14:32:00Z",
       "status": "in_progress",
       "domain": "RSI Algorithm",
@@ -496,7 +496,7 @@
       ],
       "assignee": "fanggejiaba",
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/58",
-      "linked_pr": null
+      "linked_pr": "https://github.com/Prism-Shadow/penguin-harness-plugins/pull/102"
     },
     {
       "id": "RSI-Q024",
