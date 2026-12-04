@@ -1456,7 +1456,7 @@
       "id": "RSI-Q061",
       "issue_number": 124,
       "author": "Yu-Yang-Li",
-      "pr_number": null,
+      "pr_number": 61,
       "published_at": "2026-11-21T13:12:49Z",
       "status": "in_progress",
       "domain": "Evaluation",
@@ -1478,7 +1478,7 @@
       ],
       "assignee": "Huster-LiShuangJia",
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/124",
-      "linked_pr": null
+      "linked_pr": "https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/61"
     },
     {
       "id": "RSI-Q062",

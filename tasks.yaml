@@ -1608,6 +1608,7 @@ Submit the revised LaTeX sources, figures, and compiled PDF in a pull request to
   - id: "RSI-Q061"
     issue_number: 124
     author: "Yu-Yang-Li"
+    pr_number: 61
     published_at: "2026-11-21T13:12:49Z"
     status: "in_progress"
     domain: "Evaluation"
@@ -1648,7 +1649,7 @@ OpenAI 在 GPT-6.2 系统卡里公布了内部评测 **Blocker Deception**。研
       - "https://gist.github.com/Yu-Yang-Li/cc57204497f5738d59e9899636c0f180/df6a3ee68fa7f52cba32208074e53f48e179e750"
     assignee: "Huster-LiShuangJia"
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/124"
-    linked_pr: null
+    linked_pr: "https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/61"
 
   - id: "RSI-Q062"
     issue_number: 125
