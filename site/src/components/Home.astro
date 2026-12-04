@@ -13,6 +13,7 @@ const COPY = {
   zh: {
     ctaRoadmap: "路线图",
     ctaQuests: "任务板",
+    ctaLeaderboard: "评测榜单",
     ctaProcess: "流程",
     ctaRfcs: "标准文件",
     ctaPeople: "成员",
@@ -31,6 +32,7 @@ const COPY = {
   en: {
     ctaRoadmap: "Roadmap",
     ctaQuests: "Quests",
+    ctaLeaderboard: "Evaluation Leaderboard",
     ctaProcess: "Workflow",
     ctaRfcs: "RFCs",
     ctaPeople: "People",
@@ -94,6 +96,12 @@ const COPY = {
           class="inline-flex h-11 items-center gap-2 rounded-lg border border-gray-200 bg-white px-5 text-[15px] font-medium text-gray-900 transition-colors hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-100 dark:hover:bg-gray-900"
         >
           {COPY.ctaQuests}
+        </a>
+        <a
+          href={href("/evaluations/frontierharness/")}
+          class="inline-flex h-11 items-center gap-2 rounded-lg border border-gray-200 bg-white px-5 text-[15px] font-medium text-gray-900 transition-colors hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-100 dark:hover:bg-gray-900"
+        >
+          {COPY.ctaLeaderboard}
         </a>
         <a
           href={href("/people/")}

@@ -1,0 +1,177 @@
+---
+import type { Locale } from "../shared/i18n";
+import snapshot from "../shared/frontierharness-results.json";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = {
+  zh: {
+    setup: "DeepSeek-V4.1-Flash-1017（max） · 62 题 × 4 轮 · 推理费用按 Baseten 公价",
+    chart: "单题平均成本与通过率",
+    chartAlt: "横轴是对数刻度的单题平均成本，纵轴是通过率。Penguin 单题平均成本为 0.1407 美元，通过率为 68.55%。",
+    chartCaption: "折线为官网对照组的 Pareto 前沿，Penguin 以蓝点标出。",
+    results: "Harness 对比",
+    configurations: "个配置",
+    passRate: "总通过率",
+    tasks: "题",
+    costPerTask: "单题均费",
+    costPerPass: "单通成本",
+    cache: "缓存命中率",
+    evidence: "评测口径与实验记录",
+    snapshot: "数据快照",
+    methodology: "官网完赛数据以有效试次计算通过率，审计判定违规的试次计作失败。单题均费按有计费记录的试次逐题取均值，再对题目取平均。单通成本为单题均费除以通过率。",
+    penguin: "Penguin 为公开提交的候选结果，四轮共通过 170／248 场。两边使用不同的运行环境，此处展示通过率与推理费用。",
+    upstream: "FrontierHarness 榜单",
+    submission: "Penguin 评测提交",
+    report: "实验报告",
+    traces: "248 场 Trace 与校验清单",
+  },
+  en: {
+    setup: "DeepSeek-V4.1-Flash-1017 (max) · 62 tasks × 4 attempts · Inference cost at Baseten list prices",
+    chart: "Mean Cost per Task and Pass Rate",
+    chartAlt: "Mean cost per task on a logarithmic horizontal axis and pass rate on the vertical axis. Penguin scores 68.55% at $0.1407 per task.",
+    chartCaption: "The line shows the published reference frontier. The blue dot is Penguin.",
+    results: "Harness Results",
+    configurations: "configurations",
+    passRate: "Pass Rate",
+    tasks: "tasks",
+    costPerTask: "Cost per Task",
+    costPerPass: "Cost per Pass",
+    cache: "Cache Hit Rate",
+    evidence: "Method and Run Records",
+    snapshot: "Data snapshot",
+    methodology: "Pass rate uses scored attempts. Attempts rejected by the benchmark audit count as failures. Cost per task averages the mean priced attempt cost for each task. Cost per pass divides cost per task by the pass rate.",
+    penguin: "Penguin is a public candidate submission with 170 passes across 248 attempts. The two runs used different execution environments. This comparison covers pass rate and inference cost.",
+    upstream: "FrontierHarness leaderboard",
+    submission: "Penguin evaluation submission",
+    report: "Run report",
+    traces: "248 traces and checksum manifest",
+  },
+}[locale];
+
+const attempts = 62 * 4;
+const percent = (fraction: number) => `${(fraction * 100).toFixed(2)}%`;
+const dollars = (amount: number) => `$${amount.toFixed(4)}`;
+const headingClass = "px-4 py-3 text-right font-medium whitespace-nowrap";
+const cellClass = "px-4 py-3 text-right whitespace-nowrap";
+const sortClass = "cursor-pointer text-inherit hover:text-brand-600 dark:hover:text-brand-400";
+const linkClass = "text-brand-700 hover:underline dark:text-brand-400";
+---
+
+<div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+  <header class="mb-8">
+    <h1 class="text-3xl font-semibold tracking-tight text-gray-950 sm:text-4xl dark:text-white">
+      FrontierHarness Eval v1.1
+    </h1>
+    <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">{copy.setup}</p>
+  </header>
+
+  <section aria-labelledby="frontier-chart-heading" class="mb-8">
+    <h2 id="frontier-chart-heading" class="mb-3 text-xl font-semibold tracking-tight">{copy.chart}</h2>
+    <figure class="overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800">
+      <img src="/evaluations/frontierharness/pareto-light.png" alt={copy.chartAlt}
+        width="1612" height="576" class="block h-auto w-full dark:hidden" />
+      <img src="/evaluations/frontierharness/pareto-dark.png" alt={copy.chartAlt}
+        width="1612" height="576" class="hidden h-auto w-full dark:block" />
+      <figcaption class="px-4 pb-3 text-xs text-gray-600 dark:text-gray-400">{copy.chartCaption}</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="frontier-results-heading">
+    <div class="mb-3 flex items-baseline justify-between gap-3">
+      <h2 id="frontier-results-heading" class="text-xl font-semibold tracking-tight">{copy.results}</h2>
+      <span class="text-sm text-gray-600 dark:text-gray-400">{snapshot.results.length} {copy.configurations}</span>
+    </div>
+    <div class="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-800"
+      role="region" aria-labelledby="frontier-results-heading" tabindex="0">
+      <table class="w-full text-sm tabular-nums" aria-labelledby="frontier-results-heading" data-frontierharness-table>
+        <thead class="bg-gray-50 text-gray-700 dark:bg-gray-900 dark:text-gray-300">
+          <tr>
+            <th scope="col" class="px-4 py-3 text-left font-medium">Harness</th>
+            <th scope="col" aria-sort="descending" class="px-4 py-3 text-left font-medium whitespace-nowrap">
+              <button class={sortClass} type="button" data-sort="pass">{copy.passRate}</button>
+            </th>
+            <th scope="col" class={headingClass}>TB2.1 <span class="text-xs text-gray-500 dark:text-gray-400">(45 {copy.tasks})</span></th>
+            <th scope="col" class={headingClass}>TB4.0 <span class="text-xs text-gray-500 dark:text-gray-400">(17 {copy.tasks})</span></th>
+            <th scope="col" class={headingClass}><button class={sortClass} type="button" data-sort="task">{copy.costPerTask}</button></th>
+            <th scope="col" class={headingClass}><button class={sortClass} type="button" data-sort="cost">{copy.costPerPass}</button></th>
+            <th scope="col" class={headingClass}>{copy.cache}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
+          {snapshot.results.map((row) => {
+            const pass = row.passed / attempts;
+            const cost = row.costPerTask / pass;
+            const isPenguin = row.name === "Penguin";
+            return (
+              <tr class:list={[isPenguin && "bg-brand-50 dark:bg-brand-950/50"]}
+                data-pass={pass} data-task={row.costPerTask} data-cost={cost}>
+                <th scope="row" title={row.version ?? undefined}
+                  class:list={["whitespace-nowrap px-4 py-3 text-left font-medium", isPenguin && "text-brand-700 dark:text-brand-400"]}>
+                  {row.name}
+                </th>
+                <td class="min-w-32 px-4 py-3 whitespace-nowrap">
+                  <strong class:list={["font-semibold", isPenguin && "text-brand-700 dark:text-brand-400"]}>{percent(pass)}</strong>
+                  <span class="ml-1 text-xs text-gray-600 dark:text-gray-400">{row.passed}/{attempts}</span>
+                  <span class="mt-1 block h-1 rounded-full bg-gray-100 dark:bg-gray-800" aria-hidden="true">
+                    <span class:list={["block h-full rounded-full", isPenguin ? "bg-brand-500" : "bg-brand-200 dark:bg-brand-700"]}
+                      style={{ width: percent(pass) }}></span>
+                  </span>
+                </td>
+                <td class={cellClass}>{percent(row.tb21Passed / 180)}</td>
+                <td class={cellClass}>{percent(row.tb4Passed / 68)}</td>
+                <td class={cellClass}>{dollars(row.costPerTask)}</td>
+                <td class={cellClass}>{dollars(cost)}</td>
+                <td class={cellClass}>{row.cacheHitPercent.toFixed(2)}%</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mt-8 space-y-2 border-t border-gray-200 pt-5 text-sm text-gray-600 dark:border-gray-800 dark:text-gray-400">
+    <h2 class="mb-2 text-lg font-semibold text-gray-950 dark:text-white">{copy.evidence}</h2>
+    <p>{copy.snapshot} <time datetime={snapshot.snapshot}>{snapshot.snapshot}</time> · {copy.methodology}</p>
+    <p>{copy.penguin}</p>
+    <ul class="flex flex-wrap gap-x-5 gap-y-1 pt-2">
+      <li><a class={linkClass} href="https://frontierharness.org/live/">{copy.upstream}</a></li>
+      <li><a class={linkClass} href="https://github.com/frontier-harness-eval/eval/pull/43">{copy.submission}</a></li>
+      <li><a class={linkClass} href="https://github.com/lzh368/penguin-eval/blob/8acdb75e751888ad69e6644c85a1137a003d0c50/results/candidates/penguinharness-v1.1-ds1017/REPORT.md">{copy.report}</a></li>
+      <li><a class={linkClass} href="https://github.com/lzh368/penguin-eval/releases/tag/penguinharness-v1.1-ds1017-evidence">{copy.traces}</a></li>
+    </ul>
+  </section>
+</div>
+
+<script>
+  const table = document.querySelector<HTMLTableElement>("[data-frontierharness-table]");
+  const body = table?.tBodies[0];
+  if (table && body) {
+    const buttons = table.querySelectorAll<HTMLButtonElement>("button[data-sort]");
+    for (const button of buttons) {
+      const header = button.closest("th");
+      const key = button.dataset.sort;
+      if (!header || !key) continue;
+      button.addEventListener("click", () => {
+        const previous = header.getAttribute("aria-sort");
+        const ascending = previous ? previous === "descending" : key !== "pass";
+        for (const control of buttons) control.closest("th")?.removeAttribute("aria-sort");
+        header.setAttribute("aria-sort", ascending ? "ascending" : "descending");
+        const sorted = Array.from(body.rows).sort((a, b) => {
+          const difference = Number(a.dataset[key]) - Number(b.dataset[key]);
+          return (ascending ? difference : -difference) || Number(a.dataset.cost) - Number(b.dataset.cost);
+        });
+        body.append(...sorted);
+      });
+    }
+  }
+</script>
+
+<style>
+  th[aria-sort="ascending"] button::after { content: " ↑"; }
+  th[aria-sort="descending"] button::after { content: " ↓"; }
+</style>

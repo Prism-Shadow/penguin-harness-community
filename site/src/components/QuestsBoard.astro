@@ -1,6 +1,6 @@
 ---
 import AchievementAtlas from "./AchievementAtlas.astro";
-import type { Locale } from "../shared/i18n";
+import { localePath, type Locale } from "../shared/i18n";
 import { renderQuestDescription } from "../shared/quest-markdown";
 import {
   QUESTS,
@@ -23,6 +23,7 @@ const PAGE_SIZE = 5;
 const COPY = {
   zh: {
     title: "任务板",
+    evaluationLeaderboard: "FrontierHarness 评测榜单",
     propose: "发布任务（仅限委员会成员）↗",
     colOpen: "待认领",
     colInProgress: "进行中",
@@ -51,6 +52,7 @@ const COPY = {
   },
   en: {
     title: "Quests",
+    evaluationLeaderboard: "FrontierHarness Leaderboard",
     propose: "Propose Task (Committee Only) ↗",
     colOpen: "Open",
     colInProgress: "In Progress",
@@ -117,11 +119,19 @@ function tasksFor(domain: QuestDomainId, status: QuestStatus): QuestItem[] {
   <div id="quest-list" tabindex="-1" class="scroll-mt-28 space-y-12">
     {
       QUEST_DOMAINS.map((domain) => (
-        <section>
-          <div class="mb-4 flex items-center justify-between border-b border-gray-200 pb-2.5 dark:border-gray-800">
+        <section id={domain.id === "evaluation" ? "evaluation" : undefined} class="scroll-mt-24">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 pb-2.5 dark:border-gray-800">
             <h2 class="text-xl font-semibold tracking-tight text-gray-950 dark:text-white">
               {domain.label[locale]}
             </h2>
+            {domain.id === "evaluation" && (
+              <a
+                href={localePath(locale, "/evaluations/frontierharness/")}
+                class="text-sm font-medium text-brand-700 hover:underline dark:text-brand-400"
+              >
+                {COPY.evaluationLeaderboard} <span aria-hidden="true">→</span>
+              </a>
+            )}
           </div>
 
           <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
