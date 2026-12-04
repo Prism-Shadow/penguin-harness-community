@@ -1520,6 +1520,7 @@ Submit the revised LaTeX sources, figures, and compiled PDF in a pull request to
   - id: "RSI-Q058"
     issue_number: 120
     author: "lzh368"
+    pr_number: 59
     published_at: "2026-11-19T12:11:47Z"
     status: "in_progress"
     domain: "Benchmark"
@@ -1548,7 +1549,7 @@ Submit the revised LaTeX sources, figures, and compiled PDF in a pull request to
       - "https://gist.github.com/Nhckdvrl/18b16626da74de0a8acc01fa753dc3b1"
     assignee: "Nhckdvrl"
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/120"
-    linked_pr: null
+    linked_pr: "https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/59"
 
   - id: "RSI-Q059"
     issue_number: 121
