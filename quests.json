@@ -1687,8 +1687,8 @@
       "issue_number": 132,
       "author": "hiyouga",
       "pr_number": 99,
-      "published_at": "2026-11-23T09:15:15Z",
-      "status": "in_progress",
+      "published_at": "2026-12-07T03:31:29Z",
+      "status": "completed",
       "domain": "Awesome RSI",
       "exp": 10,
       "target_repository": "https://github.com/Prism-Shadow/awesome-rsi",
@@ -1918,7 +1918,7 @@
       "issue_number": 157,
       "author": "hiyouga",
       "pr_number": 100,
-      "published_at": "2026-12-03T21:49:00Z",
+      "published_at": "2026-12-07T03:34:40Z",
       "status": "in_progress",
       "domain": "Awesome RSI",
       "exp": 10,
@@ -2045,8 +2045,8 @@
     },
     {
       "handle": "Huster-LiShuangJia",
-      "monthlyExp": 10,
-      "reachedAt": "2026-11-30T08:33:34Z"
+      "monthlyExp": 20,
+      "reachedAt": "2026-12-07T03:31:29Z"
     }
   ],
   "open_source_contributors": [
