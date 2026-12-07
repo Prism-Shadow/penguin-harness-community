@@ -2227,16 +2227,10 @@ Save outputs and grades by problem and run so an interrupted run can resume from
     exp: 50
     target_repository: "https://github.com/Prism-Shadow/penguin-harness-benchmark"
     related_issue: "https://github.com/Prism-Shadow/penguin-harness-community/issues/155"
-    title: "Archive FrontierHarness Eval v1.1 results and publish the leaderboard"
-    title_zh: "归档 FrontierHarness Eval v1.1 评测结果并接入官网榜单"
-    description: "Archive PenguinHarness's existing FrontierHarness Eval v1.1 evaluation and publish it on the PenguinHarness leaderboard. Use the benchmark from #155 so future runs can use the same 62 tasks.
-
-- Convert the existing four rounds (248 scored trials) to RFC-0002 experiment records. Include `meta_info.yaml`, four `test/attempt-<n>.yaml` files, and `test/summary.yaml`. Record the harness, model, and adapter versions, run settings, rerun commands, and links to the public traces. Verify the 170 passes and 68.55% pass rate against the trial records.
-- Add `leaderboard.yaml` per RFC-0005 and reference Penguin’s archived test score. Use the website’s existing ranking table, Pareto, and per-task views, with links to the run evidence. Keep experiment costs on the RFC-0002 MMSP list-price basis."
-    description_zh: "归档已完成的 PenguinHarness FrontierHarness Eval v1.1 评测，并接入 PenguinHarness 官网榜单。实验引用 #155 接入的同一套 62 道题，便于后续复跑对比。
-
-- 将已有的 4 轮、248 次试验按 RFC-0002 整理为 `meta_info.yaml`、4 份 `test/attempt-<n>.yaml` 和 `test/summary.yaml`。记录 Harness、模型及适配器版本、运行配置和复跑命令，关联公开 Trace。用逐题记录核对 170 次通过、总通过率 68.55%。
-- 按 RFC-0005 新增 `leaderboard.yaml` 并引用 Penguin 的实验得分。使用官网已有的排名表、Pareto 和逐题视图展示成绩，附运行证据链接。实验费用按 RFC-0002 采用 MMSP 目录价。"
+    title: "Run FrontierHarness Eval v1.1 with PenguinHarness"
+    title_zh: "用 PenguinHarness 运行 FrontierHarness Eval v1.1"
+    description: "Run FrontierHarness Eval v1.1 with PenguinHarness 0.2.18, using DeepSeek-V4.1-Flash-1017 at `max` reasoning effort. Run the 62 tasks from #155 across four rounds, for 248 scored trials. Submit the results and public traces under RFC-0002 and add the score to the PenguinHarness leaderboard under RFC-0005."
+    description_zh: "使用 PenguinHarness 0.2.18 运行 FrontierHarness Eval v1.1，模型为 DeepSeek-V4.1-Flash-1017，思考强度为 `max`。使用 #155 接入的 62 道题跑 4 轮，共计 248 次计分试验。按 RFC-0002 提交结果和公开 Trace，并按 RFC-0005 接入 PenguinHarness 官网榜单。"
     references:
       - "https://github.com/frontier-harness-eval/eval/pull/43"
       - "https://github.com/lzh368/penguin-frontier-harness-eval/releases/tag/penguinharness-v1.1-ds1017-evidence"
