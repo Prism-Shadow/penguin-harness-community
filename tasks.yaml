@@ -2207,16 +2207,8 @@ Save outputs and grades by problem and run so an interrupted run can resume from
     related_issue: null
     title: "Integrate FrontierHarness Eval v1.1 into PenguinHarness"
     title_zh: "集成 FrontierHarness Eval v1.1 评估集"
-    description: "Make all 62 tasks in FrontierHarness Eval v1.1 selectable and runnable in PenguinHarness's Evaluation Center, following RFC-0001.
-
-- Add the benchmark package under `packages/<benchmark-id>/`. Pin the Harbor dataset `frontier-harness-eval/frontier-harness-eval@v1.1.0` and reuse the upstream task environments and graders. Record the upstream revision, license, task mapping (45 TB2.1 and 17 TB4.0), and any local changes.
-- Verify that all 62 tasks load. Run at least one representative task from each group through PenguinHarness and check that the upstream grader distinguishes a passing result from a failing result.
-- Document prerequisites and the steps to run a subset or the full suite. Include the verification commands and grading records in the PR."
-    description_zh: "按 RFC-0001 集成 FrontierHarness Eval v1.1，让用户能在 PenguinHarness 的评估中心选择并复跑全部 62 道题。
-
-- 在 `packages/<benchmark-id>/` 提交评估集包。固定 Harbor 数据集 `frontier-harness-eval/frontier-harness-eval@v1.1.0`，复用上游运行环境和评分器，注明上游提交、许可、题目映射（45 道 TB2.1、17 道 TB4.0）和本地改动。
-- 检查 62 道题均可加载。从两组各选至少一道代表题，通过 PenguinHarness 跑通执行和判分，并用通过与未通过的样例核对上游评分器。
-- 写明环境依赖以及如何运行子集和全量题目。PR 附验证命令和评分记录。"
+    description: "Add the 62 FrontierHarness Eval v1.1 tasks under RFC-0001. Pin the data version, keep the upstream environments and graders, and document the sources, licenses, and run steps. Verify that all 62 tasks load and record the grading results for one representative task from TB2.1 and one from TB4.0."
+    description_zh: "按 RFC-0001 接入 FrontierHarness Eval v1.1 的 62 道题，固定数据版本，沿用上游环境和判分器。写明题目来源、许可和运行方法，验证 62 道题可加载，并记录 TB2.1 和 TB4.0 各一道代表题的判分结果。"
     references:
       - "https://github.com/frontier-harness-eval/eval"
       - "https://github.com/Prism-Shadow/penguin-harness-community/blob/main/rfcs/RFC-0001-benchmark.md"
