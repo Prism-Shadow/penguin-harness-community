@@ -1981,7 +1981,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
     issue_number: 133
     author: "lzh368"
     published_at: "2026-11-24T10:20:25Z"
-    status: "open"
+    status: "in_progress"
     domain: "PenguinHarness"
     exp: 100
     target_repository: "https://github.com/Prism-Shadow/penguin-harness-apps"
@@ -2008,7 +2008,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
       - "https://github.com/Prism-Shadow/penguin-harness-community/issues/53"
       - "https://github.com/Prism-Shadow/penguin-harness-apps"
       - "https://github.com/Prism-Shadow/penguin-harness-plugins"
-    assignee: null
+    assignee: "Daisy-HHY"
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/133"
     linked_pr: null
 
