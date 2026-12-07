@@ -2260,7 +2260,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
     author: "hiyouga"
     pr_number: 100
     published_at: "2026-12-07T03:34:40Z"
-    status: "in_progress"
+    status: "completed"
     domain: "Awesome RSI"
     exp: 10
     target_repository: "https://github.com/Prism-Shadow/awesome-rsi"
