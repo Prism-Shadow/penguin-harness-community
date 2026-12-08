@@ -2201,7 +2201,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
     author: "lzh368"
     pr_number: 56
     published_at: "2026-12-07T10:51:24Z"
-    status: "in_progress"
+    status: "completed"
     domain: "Benchmark"
     exp: 50
     target_repository: "https://github.com/Prism-Shadow/penguin-harness-benchmark"
@@ -2223,7 +2223,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
     author: "lzh368"
     pr_number: 57
     published_at: "2026-12-07T10:51:46Z"
-    status: "in_progress"
+    status: "completed"
     domain: "Evaluation"
     exp: 50
     target_repository: "https://github.com/Prism-Shadow/penguin-harness-benchmark"
