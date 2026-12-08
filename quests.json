@@ -1308,9 +1308,9 @@
       "id": "RSI-Q055",
       "issue_number": 116,
       "author": "rank-Yu",
-      "pr_number": null,
+      "pr_number": 64,
       "published_at": "2026-11-19T07:50:45Z",
-      "status": "open",
+      "status": "in_progress",
       "domain": "Evaluation",
       "exp": 75,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness-benchmark",
@@ -1325,9 +1325,9 @@
         "https://arxiv.org/abs/2605.23904",
         "https://arxiv.org/abs/2609.08944"
       ],
-      "assignee": null,
+      "assignee": "kuromi9527",
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/116",
-      "linked_pr": null
+      "linked_pr": "https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/64"
     },
     {
       "id": "RSI-Q056",
