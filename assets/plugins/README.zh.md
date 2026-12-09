@@ -48,7 +48,7 @@ market.json                   市场文档
 
 - **键**是 npm 包名，不是裸插件名：两个 scope 下可能有同名插件。
 - **`selected`**：维护者的精选，按展示顺序排列，最多 12 个。**`hero`**：精选中可以领衔轮播的插件，按轮换顺序排列，1 到 5 个，且都必须在 `selected` 中。服务端没有列出的名字会被跳过。
-- **`plugins`**：按包名给出 `cover`（`src` 必填；`thumb` 与 `tone` 可选，`tone` 是封面底色，写作 `#rrggbb`）、可选的 `icon`，以及最多 6 张 `screenshots`（`src` 必填；`thumb` 与两种语言的说明可选）。`icon` 只用于索引里列出、尚未安装的插件：这类插件在服务端没有自己的图标。
+- **`plugins`**：按包名给出 `cover`（`src` 必填；`thumb` 与 `tone` 可选，`tone` 是封面底色，写作 `#rrggbb`）、可选的 `icon`，以及最多 6 张 `screenshots`（`src` 必填；`thumb` 与两种语言的说明可选）。`icon` 只用于索引里列出、尚未安装的插件：这类插件在服务端没有自己的图标。可选的 **`coverShot`** 写本条目自己某张截图的 `src`：应用在插件市场与 penguin.ooo/plugins 上以这张截图作该插件的封面（裁切填满、顶部对齐）。它必须是插件界面的真实截图，不能是美术图；没有它的插件以自己的应用图标作封面。当前的服务端自行绘制其余封面、不读 `cover`，`cover` 留给旧版本。
 - **路径**相对于本目录，只用小写 `[a-z0-9._/-]`，必须位于该包自己的目录内，以 `.webp`、`.png` 或 `.jpg` 结尾。
 - **`updated`** 是最后一次编辑的日期。服务端把它计入每张图片的缓存键，所以图片有改动时必须更新它；`to-webp.py` 会自动更新。
 - **`popularity`**（可选）供市场的「热门 / 飙升」面板使用：`source`（`"placeholder"` 或 `"live"`）、`generatedAt`（`YYYY-MM-DD`）与按包名给出的 `items`，每项 `{ installs, weekly }`，即累计与近 7 天的安装数，非负整数，`weekly` 不大于 `installs`。**目前是占位数字**，由 `scripts/plugin-covers/popularity.mjs` 以固定种子生成，不代表任何实测；日后由真实的安装量接口替换，以同一形状发布，`source` 为 `"live"`。服务端读不懂这一块时会略去它，文档其余部分照常生效。除此之外，文档中没有任何计数、排名或评分。

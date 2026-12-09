@@ -9,7 +9,8 @@
  * of npm package names, hero 1-5 and every one of them selected, selected at most 12; each
  * plugin entry has a cover with a src (thumb and a #rrggbb tone optional), an optional icon,
  * and at most 6 screenshots, each with a src, an optional thumb and captions in both languages
- * or neither, one sentence of at most 80 characters. Paths are relative, lower-case
+ * or neither, one sentence of at most 80 characters; an optional `coverShot` names the src of one
+ * of the entry's own screenshots, which the app then shows as the plugin's cover. Paths are relative, lower-case
  * [a-z0-9._/-], no `.` or `..` segment, under the package's own folder (`<name>/` for
  * @penguinharness/*, `<scope>__<name>/` for anyone else), ending in .webp, .png or .jpg.
  * `popularity` is optional: { source: "placeholder" | "live", generatedAt: YYYY-MM-DD, items },
@@ -42,7 +43,7 @@ const ROLES = {
 const DOC_KEYS = new Set(["$comment", "schema", "updated", "hero", "selected", "popularity", "plugins"]);
 const POPULARITY_KEYS = new Set(["source", "generatedAt", "items"]);
 const POPULARITY_SOURCES = new Set(["placeholder", "live"]);
-const ENTRY_KEYS = new Set(["cover", "icon", "screenshots"]);
+const ENTRY_KEYS = new Set(["cover", "icon", "screenshots", "coverShot"]);
 const COVER_KEYS = new Set(["src", "thumb", "tone"]);
 const SHOT_KEYS = new Set(["src", "thumb", "caption", "captionZh"]);
 const PACKAGE = /^(@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/;
@@ -172,6 +173,12 @@ function readDocument() {
           if (shot.caption !== undefined) caption(shot.caption, `${sat}.caption`);
           if (shot.captionZh !== undefined) caption(shot.captionZh, `${sat}.captionZh`);
         });
+      }
+    }
+    if (entry.coverShot !== undefined) {
+      const shots = Array.isArray(entry.screenshots) ? entry.screenshots : [];
+      if (!shots.some((shot) => isRecord(shot) && shot.src === entry.coverShot)) {
+        fail(`${at}.coverShot`, "must be the src of one of the entry's screenshots");
       }
     }
   }
