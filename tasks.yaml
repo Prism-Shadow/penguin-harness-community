@@ -2085,7 +2085,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
     issue_number: 142
     author: "lzh368"
     published_at: "2026-11-27T05:19:34Z"
-    status: "open"
+    status: "in_progress"
     domain: "PenguinHarness"
     exp: 150
     target_repository: "https://github.com/Prism-Shadow/penguin-harness-apps"
@@ -2126,7 +2126,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
       - "https://huggingface.co/datasets/HuggingFaceSwarms/SmolTalkBench"
       - "https://github.com/Prism-Shadow/penguin-harness-apps"
       - "https://github.com/Prism-Shadow/penguin-harness-plugins"
-    assignee: null
+    assignee: "Huster-LiShuangJia"
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/142"
     linked_pr: null
 
