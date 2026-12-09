@@ -1788,7 +1788,7 @@
       "id": "RSI-Q073",
       "issue_number": 142,
       "author": "lzh368",
-      "pr_number": null,
+      "pr_number": 53,
       "published_at": "2026-11-27T05:19:34Z",
       "status": "in_progress",
       "domain": "PenguinHarness",
@@ -1809,7 +1809,7 @@
       ],
       "assignee": "Huster-LiShuangJia",
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/142",
-      "linked_pr": null
+      "linked_pr": "https://github.com/Prism-Shadow/penguin-harness-apps/pull/53"
     },
     {
       "id": "RSI-Q074",
