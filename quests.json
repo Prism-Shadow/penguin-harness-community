@@ -2076,7 +2076,7 @@
       "id": "RSI-Q084",
       "issue_number": 166,
       "author": "lzh368",
-      "pr_number": null,
+      "pr_number": 70,
       "published_at": "2026-12-10T09:06:00Z",
       "status": "in_progress",
       "domain": "Evaluation",
@@ -2097,7 +2097,7 @@
       ],
       "assignee": "lzh368",
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/166",
-      "linked_pr": null
+      "linked_pr": "https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/70"
     }
   ],
   "leaderboard": [
