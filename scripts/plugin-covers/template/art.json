@@ -34,7 +34,6 @@
       }
     },
     "agent-development": { "series": "A", "hue": "blue", "scene": "agent-development" },
-    "agent-evaluation": { "series": "A", "hue": "teal", "scene": "agent-evaluation" },
     "ape-rsi-toolkit": { "series": "B", "hue": "orange", "lettering": "APE", "scene": "rsi-loop" },
     "awm-rsi-toolkit": { "series": "B", "hue": "teal", "lettering": "AWM", "scene": "rsi-loop" },
     "browser-automation": {
@@ -70,6 +69,7 @@
       }
     },
     "rrsi-rsi-toolkit": { "series": "B", "hue": "violet", "lettering": "RRSI", "scene": "rsi-loop" },
+    "rsi-workbench": { "series": "A", "hue": "teal", "scene": "rsi-workbench" },
     "sandbox-bwrap": { "series": "D", "hue": "slate", "scene": "sandbox-bwrap" },
     "sandbox-dsh": { "series": "D", "hue": "slate", "scene": "sandbox-dsh" },
     "sandbox-seatbelt": { "series": "D", "hue": "slate", "scene": "sandbox-seatbelt" },
