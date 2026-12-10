@@ -2315,8 +2315,8 @@ OpenAI 在 GPT-6.2 系统卡里公布了内部评测 **Blocker Deception**。研
     issue_number: 159
     author: "hiyouga"
     pr_number: 102
-    published_at: "2026-12-03T22:09:13Z"
-    status: "in_progress"
+    published_at: "2026-12-10T05:28:23Z"
+    status: "completed"
     domain: "Awesome RSI"
     exp: 10
     target_repository: "https://github.com/Prism-Shadow/awesome-rsi"
