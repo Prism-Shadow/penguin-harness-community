@@ -2071,6 +2071,33 @@
       "assignee": null,
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/162",
       "linked_pr": null
+    },
+    {
+      "id": "RSI-Q084",
+      "issue_number": 166,
+      "author": "lzh368",
+      "pr_number": null,
+      "published_at": "2026-12-10T09:06:00Z",
+      "status": "in_progress",
+      "domain": "Evaluation",
+      "exp": 50,
+      "target_repository": "https://github.com/Prism-Shadow/penguin-harness-benchmark",
+      "recurring": false,
+      "related_issue": "https://github.com/Prism-Shadow/penguin-harness-community/issues/155",
+      "title": "Run FrontierHarness Eval v1.1 with Codex CLI",
+      "title_zh": "用 Codex CLI 运行 FrontierHarness Eval v1.1",
+      "description": "Run FrontierHarness Eval v1.1 with OpenAI Codex CLI 0.175.0 (`ripgrep 16.0.0`), using DeepSeek-V4.1-Flash-1017 at `max` reasoning effort. Run the 62 tasks from #155 across four rounds, for 248 scored trials under the same locked task definitions, verifier setup, and MMSP reference pricing as #156. Submit the results and public traces under RFC-0002 and add the score to the FrontierHarness Eval v1.1 leaderboard under RFC-0005.",
+      "description_zh": "使用 OpenAI Codex CLI 0.175.0（内置 `ripgrep 16.0.0`）运行 FrontierHarness Eval v1.1，模型为 DeepSeek-V4.1-Flash-1017，思考强度为 `max`。在沿用 #155 与 #156 锁定的 62 道题目、判分器与统一计费口径下独立跑满 4 轮，共计 248 次计分试验。按 RFC-0002 提交结果和公开 Trace，并按 RFC-0005 更新 FrontierHarness Eval v1.1 官网榜单。",
+      "references": [
+        "https://github.com/openai/codex",
+        "https://github.com/frontier-harness-eval/eval",
+        "https://frontierharness.org/live/",
+        "https://github.com/Prism-Shadow/penguin-harness-community/blob/main/rfcs/RFC-0002-evaluation.md",
+        "https://github.com/Prism-Shadow/penguin-harness-community/blob/main/rfcs/RFC-0005-leaderboard.md"
+      ],
+      "assignee": "lzh368",
+      "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/166",
+      "linked_pr": null
     }
   ],
   "leaderboard": [
