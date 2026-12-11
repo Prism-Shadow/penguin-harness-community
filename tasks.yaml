@@ -1887,6 +1887,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
   - id: "RSI-Q067"
     issue_number: 130
     author: "lzh368"
+    pr_number: 57
     published_at: "2026-11-23T08:26:42Z"
     status: "in_progress"
     domain: "PenguinHarness"
@@ -1917,7 +1918,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
       - "https://github.com/Prism-Shadow/penguin-harness-plugins"
     assignee: "Huster-LiShuangJia"
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/130"
-    linked_pr: null
+    linked_pr: "https://github.com/Prism-Shadow/penguin-harness-apps/pull/57"
 
   - id: "RSI-Q068"
     issue_number: 131
