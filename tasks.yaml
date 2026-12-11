@@ -302,7 +302,7 @@ tasks:
     issue_number: 45
     author: "hiyouga"
     published_at: "2026-11-11T12:00:00Z"
-    status: "in_progress"
+    status: "open"
     domain: "PenguinHarness"
     exp: 50
     target_repository: "https://github.com/Prism-Shadow/penguin-harness"
@@ -312,7 +312,7 @@ tasks:
     description: "Build an engaging, high-playability self-evolution case study on PenguinHarness with a fully reproducible environment, pre- and post-evolution execution traces, and step-by-step reproduction instructions."
     description_zh: "基于 PenguinHarness 构建一个可玩性高、直观有趣的自进化案例实验（如游戏博弈、交互式挑战或复杂任务演化），要求提供完整可复现的环境配置、进化前后对比轨迹与复现说明。"
     references: []
-    assignee: "zeng-yirong"
+    assignee: null
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/45"
     linked_pr: null
 
@@ -357,7 +357,7 @@ tasks:
     issue_number: 52
     author: "hiyouga"
     published_at: "2026-11-11T13:16:00Z"
-    status: "in_progress"
+    status: "open"
     domain: "PenguinHarness"
     exp: 200
     target_repository: "https://github.com/Prism-Shadow/penguin-harness"
@@ -367,7 +367,7 @@ tasks:
     description: "Focusing on long-term personal assistant scenarios, strengthen PenguinHarness memory mechanisms and contextual understanding to evolve the agent from a passive responder into a proactive AI assistant that anticipates needs, initiates reminders, and drives tasks forward based on user habits and history."
     description_zh: "围绕个人长期日常助理场景，重点强化 PenguinHarness 的长短期记忆机制与上下文理解，使 Agent 从“被动等待指令”升级为能够结合用户习惯、日程与历史上下文主动提醒、主动规划并推进任务的“主动式 AI 助手”。"
     references: []
-    assignee: "Myriad-Dreamin"
+    assignee: null
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/52"
     linked_pr: null
 
