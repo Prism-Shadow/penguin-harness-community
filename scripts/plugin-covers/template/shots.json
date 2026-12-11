@@ -13,11 +13,6 @@
       { "from": "penguinharness-0-2-13-company-overview-zh.png", "crop": [0, 0, 2232, 1395] },
       { "from": "penguinharness-0-2-13-company-tickets-zh.png", "crop": [0, 0, 1946, 1216] }
     ],
-    "agent-evaluation": [
-      { "from": "evaluation-center-create-with-ai-zh.png", "crop": [0, 0, 1288, 1328], "pad": "auto", "scale": 0.75 },
-      { "from": "evaluation-center-use-evaluate-zh.png", "crop": [0, 0, 1504, 1216], "pad": "auto", "scale": 0.82 },
-      { "from": "evaluation-center-results-zh.png", "crop": [0, 0, 2880, 1800] }
-    ],
     "browser-automation": [
       { "from": "penguinharness-0-2-14-browser-zh.png", "crop": [0, 0, 2880, 1800] },
       { "from": "browser-chrome-panel-zh.png", "crop": [0, 0, 2880, 1800] }
@@ -29,6 +24,11 @@
     "goal": [{ "from": "goal-mode-zh-light.webp", "crop": [0, 0, 1920, 1200] }],
     "penguin-support": [
       { "from": "penguinharness-0-2-16-support-zh.jpg", "crop": [0, 0, 957, 650], "pad": "auto", "scale": 1.2 }
+    ],
+    "rsi-workbench": [
+      { "from": "evaluation-center-create-with-ai-zh.png", "crop": [0, 0, 1288, 1328], "pad": "auto", "scale": 0.75 },
+      { "from": "evaluation-center-use-evaluate-zh.png", "crop": [0, 0, 1504, 1216], "pad": "auto", "scale": 0.82 },
+      { "from": "evaluation-center-results-zh.png", "crop": [0, 0, 2880, 1800] }
     ]
   }
 }
