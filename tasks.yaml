@@ -2271,6 +2271,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
   - id: "RSI-Q079"
     issue_number: 158
     author: "Yu-Yang-Li"
+    pr_number: 73
     published_at: "2026-12-03T21:51:08Z"
     status: "in_progress"
     domain: "Evaluation"
@@ -2311,7 +2312,7 @@ OpenAI 在 GPT-6.2 系统卡里公布了内部评测 **Blocker Deception**。研
       - "https://gist.github.com/Yu-Yang-Li/cc57204497f5738d59e9899636c0f180/df6a3ee68fa7f52cba32208074e53f48e179e750"
     assignee: "mchen644"
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/158"
-    linked_pr: null
+    linked_pr: "https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/73"
 
   - id: "RSI-Q080"
     issue_number: 159
