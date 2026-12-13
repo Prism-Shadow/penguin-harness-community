@@ -2492,3 +2492,65 @@ OpenAI 在 GPT-6.2 系统卡里公布了内部评测 **Blocker Deception**。研
     assignee: null
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/169"
     linked_pr: null
+
+  - id: "RSI-Q086"
+    issue_number: 170
+    author: "Yu-Yang-Li"
+    published_at: "2026-12-13T18:25:05Z"
+    status: "open"
+    domain: "PenguinHarness"
+    exp: 200
+    target_repository: "https://github.com/Prism-Shadow/penguin-harness"
+    related_issue: null
+    title: "Build a Codex-style Persistent Mode for PenguinHarness"
+    title_zh: "为 PenguinHarness 开发类 Codex 的持续执行模式（Persistent Mode）"
+    description: "Give an Agent a goal and a way to verify the result. It should work through the steps, rest while waiting for a background job, try a different approach when a check fails, and keep going after a progress question or a change of requirements—without the user having to keep typing “continue.”
+
+Build an opt-in Persistent Mode for the PenguinHarness Web App (with the underlying runtime and server support it requires), inspired by Codex Persistent Mode. Reuse Goal Mode (`plugins/goal`), mid-run steering, and background completion notifications where appropriate, while keeping all work under one user-visible goal (which may span multiple internal Tasks). The implementation must work with existing tool-capable models and preserve ordinary chat, default `/goal` behavior, and existing approval and sandbox policies.
+
+**Acceptance criteria**
+
+1. **Act, verify, and adapt.** Check actual outputs against the latest requirements. When a check fails and a viable alternative remains within limits, revise the approach and try again. Finish with verification evidence, any remaining work, and the reason for stopping.
+2. **Stay on task through feedback and compaction.** Answer a mid-run progress question and keep pursuing the goal. Persist updated constraints so they govern pending decisions even across context compaction (rather than reverting to the initial static objective). Preserve completed work, elapsed time, the active deadline, and accounted usage.
+3. **Rest and resume without idle polling.** When a local background job (command or subagent) is the only pending dependency, enter a `resting` state and display what the Agent is waiting for (including across page reloads). While resting, the waiting Agent makes zero model requests and consumes zero empty goal rounds. User input or a matching completion result wakes the goal; after answering a progress question while the job is still running, return to resting. Process each completion result once.
+4. **Stop predictably.** Show progress, elapsed time, and accounted token usage in the UI. Support a user-configured time limit (deadline), token budget, and manual stop—stopping cleanly without starting new substantive work once a limit is reached (accounting for any in-flight request or wrap-up rather than claiming exact billing cutoffs). Clearly distinguish completion, a genuine blocker, exhausted limits (time or token), and user cancellation. A late background result must never restart a stopped or cancelled goal.
+
+**One reproducible demonstration**
+
+Give the Agent the goal: “Improve validation accuracy in at most two candidate attempts.” Run each candidate evaluation as a local background job using a deterministic test fixture (Baseline: 80% accuracy, 1,000 tokens; Candidate A: 85%, 1,200; Candidate B: 83%, 950) that emits a run-specific marker upon completion. While Candidate A’s evaluation runs in the background and the Agent is resting, ask: “How is it going? Also add a constraint: the candidate must use no more tokens than the baseline.” The Agent should answer, remain on the goal while waiting, explain why it rejects A once A finishes, autonomously run B, and retain B. Acceptance checks the actually saved candidate artifact and run marker (not memorized example figures). Track the Agent’s own token usage separately from the fixture’s numbers.
+
+**Deliverables & scope**
+
+Submit a separate bilingual Design RFC PR (`PRFC-NNNN-*.md` / `.zh.md`) under the main repository’s contribution guidelines and link it from the implementation PR. The implementation PR should include reproduction steps, a redacted trace or screen recording of the demonstration, automated regression tests (covering resting state and page reload, mid-run feedback surviving compaction, duplicate background results, time/token limit termination, and late results after cancellation during rest), updated bilingual docs, and paired English/Chinese changelog entries (plus plugin hook version bumps if `plugins/goal/hooks/` is modified). This is a single 200 EXP quest. CLI support, timed/periodic polling sleep, a full benchmark study, and provider-native persistent reasoning APIs (e.g., OpenAI `reasoning.experimental.persistent`) are optional."
+    description_zh: "用户给出目标和验证方式后，Agent 能否自己把任务做完？等待后台作业时先休眠，验证失败就换个办法，用户中途问进度、改要求，回答后还能接着做，全程不用反复催“继续”。
+
+请参考 Codex Persistent Mode，在 PenguinHarness Web App 中提供可选的持续执行模式（含所需的底层运行时与服务端支持）。可按需复用现有目标模式（`plugins/goal`）、运行中插话与后台完成通知，将全部工作保留在同一个用户可见的目标下（内部可跨多个 Task）。首版须支持现有具备工具调用能力的模型，且保持普通对话、默认 `/goal` 行为以及既有审批和沙盒策略不变。
+
+**验收标准**
+
+1. **自主推进与验证。** 按最新要求检查实际产物。验证未通过、仍有可行方案且未超限时，调整方案再试。结束时给出验证证据、未完成事项（如有）和停止原因。
+2. **中途干预与压缩后继续。** 回答运行中的进度追问并继续推进目标。持久化更新后的约束，使其在上下文压缩后仍对尚未作出的决定生效（不退回最初的静态目标文本）。保留已完成的工作、累计用时、原有截止时间与已计用量。
+3. **休眠与唤醒（无空等轮询）。** 当仅剩本地后台作业（命令或子 Agent）需要等待时，进入 `resting` 休眠状态，并在界面显示正在等待的对象（页面刷新后状态不丢失）。休眠期间，等待中的 Agent 发起 0 次模型请求、不空耗目标轮次。用户插话或对应作业完成均可唤醒；若回答进度追问时后台作业仍在运行，应重新回到休眠。同一完成结果只处理一次。
+4. **可控停止。** 在界面展示进度、累计用时与已计 Token 用量，支持用户配置时长上限（截止时间）、Token 预算和手动停止；触达上限时不再启动新的实质工作并平滑收尾（如实计入在途请求或收尾轮开销，不承诺按账单精确硬截断）。清晰区分正常完成、确实受阻、上限耗尽（时间或 Token）与用户取消。目标停止或取消后，迟到的后台结果绝不能使其重启。
+
+**用一个可复现案例验收**
+
+给 Agent 设定目标：“最多尝试两个候选版本，提高验证集准确率。”每个候选版本的评测均作为本地后台作业运行，使用确定性测试脚本（基线：准确率 80%、1,000 Token；版本 A：85%、1,200；版本 B：83%、950），并在完成后输出当次运行的随机标识。在版本 A 于后台运行、Agent 处于休眠等待期间，用户插话：“现在进展如何？再加一条约束：候选版本的 Token 用量不能超过基线。”Agent 应回答进度、在作业未完成前保持跟进；A 完成后说明放弃 A 的原因，无需人工催促即自主评测 B 并保留 B。验收时核对实际保存的候选产物与当次随机标识（而非复述示例数字）。执行任务的 Agent 自身 Token 消耗与评测脚本中的示例数字分开统计。
+
+**交付与范围**
+
+按主仓贡献规范单独提交中英文设计 RFC PR（`PRFC-NNNN-*.md` 与 `.zh.md`），并在实现 PR 中关联。实现 PR 须附复现步骤、上述案例的脱敏 Trace 或录屏、自动化回归测试（覆盖休眠状态与页面刷新恢复、插话约束跨上下文压缩生效、后台结果重复投递去重、时间/Token 上限停止、休眠期间手动取消后忽略迟到结果）、更新后的中英文文档与成对中英文变更日志（若修改 `plugins/goal/hooks/` 须同步递增插件钩子版本）。全部工作按单个 200 EXP 任务验收。CLI 支持、定时轮询休眠、完整基准对照研究以及厂商原生持续推理接口（如 OpenAI `reasoning.experimental.persistent`）均为可选项。"
+    references:
+      - "https://learn.chatgpt.com/docs/long-running-work?surface=app"
+      - "https://developers.openai.com/api/docs/guides/persistent-reasoning"
+      - "https://github.com/openai/codex/blob/main/codex-rs/prompts/templates/persistent_mode.md"
+      - "https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/sleep.rs"
+      - "https://github.com/Prism-Shadow/penguin-harness/tree/main/plugins/goal"
+      - "https://github.com/Prism-Shadow/penguin-harness/blob/main/packages/docs/content/goal-mode.en.md"
+      - "https://github.com/Prism-Shadow/penguin-harness/blob/main/packages/docs/content/agent-loop.en.md"
+      - "https://github.com/Prism-Shadow/penguin-harness/blob/main/packages/docs/content/tools.en.md"
+      - "https://github.com/Prism-Shadow/penguin-harness/blob/main/.github/CONTRIBUTING.md"
+      - "https://github.com/Prism-Shadow/penguin-harness-community/blob/main/workflow/harness.md"
+    assignee: null
+    issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/170"
+    linked_pr: null
