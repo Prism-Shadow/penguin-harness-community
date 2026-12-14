@@ -2679,7 +2679,7 @@ OpenAI 在 GPT-6.2 系统卡里公布了内部评测 **Blocker Deception**。研
     issue_number: 174
     author: "Yu-Yang-Li"
     published_at: "2026-12-14T11:15:14Z"
-    status: "open"
+    status: "in_progress"
     domain: "Benchmark"
     exp: 100
     target_repository: "https://github.com/Prism-Shadow/penguin-harness-benchmark"
@@ -2712,6 +2712,6 @@ OpenAI 在 GPT-6.2 系统卡里公布了内部评测 **Blocker Deception**。研
       - "https://github.com/Prism-Shadow/penguin-harness-benchmark"
       - "https://github.com/Prism-Shadow/penguin-harness-community/blob/main/rfcs/RFC-0001-benchmark.md"
       - "https://github.com/Prism-Shadow/penguin-harness-community/blob/main/rfcs/RFC-0001-benchmark.zh.md"
-    assignee: null
+    assignee: "Yu-Yang-Li"
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/174"
     linked_pr: null
