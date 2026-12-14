@@ -2679,6 +2679,7 @@ OpenAI 在 GPT-6.2 系统卡里公布了内部评测 **Blocker Deception**。研
   - id: "RSI-Q089"
     issue_number: 174
     author: "Yu-Yang-Li"
+    pr_number: 78
     published_at: "2026-12-14T11:15:14Z"
     status: "in_progress"
     domain: "Benchmark"
@@ -2715,4 +2716,4 @@ OpenAI 在 GPT-6.2 系统卡里公布了内部评测 **Blocker Deception**。研
       - "https://github.com/Prism-Shadow/penguin-harness-community/blob/main/rfcs/RFC-0001-benchmark.zh.md"
     assignee: "Yu-Yang-Li"
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/174"
-    linked_pr: null
+    linked_pr: "https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/78"
