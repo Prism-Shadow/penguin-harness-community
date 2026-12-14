@@ -2428,7 +2428,7 @@ OpenAI 在 GPT-6.2 系统卡里公布了内部评测 **Blocker Deception**。研
     issue_number: 166
     author: "lzh368"
     pr_number: 70
-    published_at: "2026-12-10T09:06:00Z"
+    published_at: "2026-12-14T10:31:56Z"
     status: "in_progress"
     domain: "Evaluation"
     exp: 50
@@ -2673,4 +2673,45 @@ OpenAI 在 GPT-6.2 系统卡里公布了内部评测 **Blocker Deception**。研
       - "https://gist.github.com/Yu-Yang-Li/cc57204497f5738d59e9899636c0f180/df6a3ee68fa7f52cba32208074e53f48e179e750"
     assignee: null
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/173"
+    linked_pr: null
+
+  - id: "RSI-Q089"
+    issue_number: 174
+    author: "Yu-Yang-Li"
+    published_at: "2026-12-14T11:15:14Z"
+    status: "open"
+    domain: "Benchmark"
+    exp: 100
+    target_repository: "https://github.com/Prism-Shadow/penguin-harness-benchmark"
+    related_issue: null
+    title: "Integrate AutoformBench (341 Lean 4 Formalization Tasks & Offline Harbor Environment)"
+    title_zh: "集成 AutoformBench 基准（全量 341 道 Lean 4 形式化题目与离线 Harbor 评测环境）"
+    description: "Integrate Meta’s **AutoformBench**—all **341 audited Lean 4 mathematical formalization tasks** (230 single-target + 111 multi-target declarations; Lean `v4.32.2`, Mathlib `905b9581`)—into `penguin-harness-benchmark` following RFC-0001, with a complete, reproducible air-gapped Harbor evaluation environment ready for multi-harness and RSI benchmarking.
+
+**Deliverables**
+
+1. **Air-gapped Harbor evaluation environment (external repository at a pinned commit).** Package reproducible Dockerfiles, Harbor export/build scripts (`0.22+` / `0.23`), and PenguinHarness-compatible agent images pinning upstream `facebookresearch/autoformbench` (`af1aa38f`), Lean `v4.32.2`, Mathlib `905b9581`, Lean REPL / Loogle MCP, and the offline verification stack (`Comparator`, `lean4export`, `nanoda`, `landrun`, with network egress disabled during solving and grading). Include an automated offline smoke check covering both single-target and multi-target tasks (confirming valid proofs pass and invalid/`sorry`/axiom-cheat submissions are rejected).
+2. **Full 341-task RFC-0001 package + textbook-disjoint RSI split.** Add lightweight RFC-0001 metadata packages under `penguin-harness-benchmark/packages/` sharing the external environment `data_url` (submitted with `status = \"draft\"`):
+   - `packages/autoformbench/` — full **341-task** index (230 single-target + 111 multi-target), matching the official AutoformBench release;
+   - `packages/autoformbench-q75-54-train/` (27 tasks, 11 textbooks) and `packages/autoformbench-q75-54-test/` (27 tasks, 10 disjoint textbooks; Q1/Q2/Q3 stratified 9/9/9) — textbook-disjoint RSI train/test subset with SHA-256 locked manifests.
+3. **Clean license compliance.** Upstream AutoformBench is licensed under `CC BY-NC 4.0`. Do not copy upstream problem source files into the Apache-2.0 benchmark repository; materialize Harbor task workspaces locally from the pinned upstream commit via deterministic scripts and clearly preserve `CC BY-NC 4.0` attribution in `README` / `NOTICE`.
+4. **End-to-end PenguinHarness verification.** Run PenguinHarness end-to-end on at least 3 distinct tasks spanning both single-target and multi-target problems. Record the exact model version, adapter commit, task IDs, pass/fail outcomes, and rerun commands in the PR description."
+    description_zh: "按 RFC-0001 规范将 Meta 开源的 **AutoformBench** 基准——包含**全部 341 道经审计的 Lean 4 数学形式化题目**（230 道单目标 + 111 道多目标声明；Lean `v4.32.2`、Mathlib `905b9581`）——接入 `penguin-harness-benchmark`，核心交付一套完整、可复现、支持多 Harness 与自进化（RSI）评测的离线 Harbor 评测环境。
+
+**交付要求**
+
+1. **完整离线 Harbor 评测环境（独立外部仓库，固定 Commit）。** 打包可复现的 Dockerfiles、Harbor 导出与镜像构建脚本（兼容 `0.22+` / `0.23`）以及适配 PenguinHarness 的 Agent 运行镜像；锁定上游 `facebookresearch/autoformbench`（`af1aa38f`）、Lean `v4.32.2`、Mathlib `905b9581`、Lean REPL / Loogle MCP 以及离线验真链（`Comparator`、`lean4export`、`nanoda`、`landrun`，求解与验真阶段严格断网）。附自动化离线冒烟验证脚本，同时覆盖单目标与多目标题目（确认有效证明通过，且拒绝无效证明、`sorry` 或公理作弊）。
+2. **全量 341 题 RFC-0001 索引包 + 跨教材零泄漏 RSI 划分。** 在 `penguin-harness-benchmark/packages/` 下注册轻量元信息索引包，共用外部环境仓 `data_url`（提交时 `status = \"draft\"`）：
+   - `packages/autoformbench/`：**完整 341 题全量索引**（含 230 道单目标与 111 道多目标），对齐官方榜单口径；
+   - `packages/autoformbench-q75-54-train/`（27 题，11 本教材）与 `packages/autoformbench-q75-54-test/`（27 题，10 本不相交教材；Q1/Q2/Q3 各 9 题）：跨教材零重叠、带 SHA-256 锁定清单的 RSI 训练/盲测子集。
+3. **开源许可合规。** 上游 AutoformBench 采用 `CC BY-NC 4.0` 协议；请勿将上游题目源码直接拷贝进 Apache-2.0 主仓，统一通过确定性脚本从固定上游 Commit 在本地生成 Harbor 任务工作区，并在 `README` / `NOTICE` 中清晰注明上游 `CC BY-NC 4.0` 归属。
+4. **PenguinHarness 端到端实测验证。** 使用 PenguinHarness 在至少 3 道不同题目上（覆盖单目标与多目标题）完成端到端实测，在 PR 正文中列出精确模型版本、适配器 Commit、题号 ID、通过/失败结果及复跑命令。"
+    references:
+      - "https://github.com/facebookresearch/autoformbench"
+      - "https://github.com/facebookresearch/autoformbench/blob/main/paper.pdf"
+      - "https://github.com/Prism-Shadow/penguin-harness-benchmark"
+      - "https://github.com/Prism-Shadow/penguin-harness-community/blob/main/rfcs/RFC-0001-benchmark.md"
+      - "https://github.com/Prism-Shadow/penguin-harness-community/blob/main/rfcs/RFC-0001-benchmark.zh.md"
+    assignee: null
+    issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/174"
     linked_pr: null
