@@ -756,7 +756,7 @@ Use the fixed [Train package](https://github.com/Yu-Yang-Li/penguin-harness-benc
     issue_number: 78
     author: "Saigyouji-Yuyuko1000"
     published_at: "2026-11-14T17:20:42Z"
-    status: "in_progress"
+    status: "open"
     domain: "PenguinHarness"
     exp: 50
     target_repository: "https://github.com/Prism-Shadow/penguin-harness"
@@ -766,7 +766,7 @@ Use the fixed [Train package](https://github.com/Yu-Yang-Li/penguin-harness-benc
     description: "Develop an Auto Bench plugin that generates a Benchmark from the user's evaluation goal and raw data."
     description_zh: "开发 Auto Bench 插件，根据用户提供的评测目标和原始数据，生成 Benchmark。"
     references: []
-    assignee: "Saigyouji-Yuyuko1000"
+    assignee: null
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/78"
     linked_pr: null
 
@@ -2373,6 +2373,7 @@ OpenAI 在 GPT-6.2 系统卡里公布了内部评测 **Blocker Deception**。研
   - id: "RSI-Q082"
     issue_number: 161
     author: "lzh368"
+    pr_number: 80
     published_at: "2026-12-07T07:44:14Z"
     status: "in_progress"
     domain: "Evaluation"
@@ -2400,7 +2401,7 @@ OpenAI 在 GPT-6.2 系统卡里公布了内部评测 **Blocker Deception**。研
       - "https://github.com/Prism-Shadow/penguin-harness-community/blob/main/rfcs/RFC-0005-leaderboard.md"
     assignee: "KeBbboy"
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/161"
-    linked_pr: null
+    linked_pr: "https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/80"
 
   - id: "RSI-Q083"
     issue_number: 162
