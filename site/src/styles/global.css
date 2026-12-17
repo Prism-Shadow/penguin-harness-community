@@ -3,6 +3,7 @@
  * (solid backgrounds, 1px borders, system type, one #477dfb blue accent, pure-black dark mode).
  */
 @import "tailwindcss";
+@source "../node_modules/@artspec/ui-astro/src";
 
 @custom-variant dark (&:where(.dark, .dark *));
 

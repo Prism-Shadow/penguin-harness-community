@@ -2,24 +2,19 @@ name: Label RFC PRs
 
 on:
   pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [opened, reopened, synchronize, ready_for_review]
 
 permissions:
   contents: read
   issues: write
   pull-requests: write
 
+concurrency:
+  group: label-rfc-prs-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   label:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-
-      - name: Apply RFC labels
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: node site/scripts/label-rfc-pr.mjs --pr "${{ github.event.pull_request.number }}"
+    uses: Prism-Shadow/artspec/.github/workflows/label-rfc-prs.yml@main
+    with:
+      pr-number: ${{ github.event.pull_request.number }}

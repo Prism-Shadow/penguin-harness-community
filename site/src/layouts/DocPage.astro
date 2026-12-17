@@ -1,12 +1,19 @@
 ---
 import Base from "./Base.astro";
 import DocSearch from "../components/DocSearch.astro";
-import RfcIndexTable from "../components/RfcIndex.astro";
-import RfcMetaBar from "../components/RfcMeta.astro";
+import RfcIndexTable from "@artspec/ui-astro/RfcIndex.astro";
+import RfcMetaBar from "@artspec/ui-astro/RfcMeta.astro";
+import RfcChanges from "@artspec/ui-astro/RfcChanges.astro";
 import { prs as rfcPrRecords } from "virtual:community-rfc-prs";
 import { docDescription, docFile, docSummary, renderedHtml, type DocFile } from "../shared/docs";
 import { STRINGS, localePath, type Locale } from "../shared/i18n";
-import { buildRfcIndexRows, buildRfcTree, rfcMetaForDoc } from "../shared/rfcs";
+import {
+  buildRfcIndexRows,
+  buildRfcTree,
+  rfcChangesForDoc,
+  rfcMetaForDoc,
+  stripRfcRenderedMetaAndChanges,
+} from "../shared/rfcs";
 import {
   ALL_RFCS,
   REPO_URL,
@@ -52,6 +59,14 @@ const rfcMeta = isRfcDoc
       rfcPrRecords,
     )
   : undefined;
+const rfcChanges = isRfcDoc ? rfcChangesForDoc(doc, page.rawContent(), rfcPrRecords) : undefined;
+const bodyHtml = isRfcDoc
+  ? stripRfcRenderedMetaAndChanges(
+      html,
+      Boolean(rfcMeta?.fields?.length),
+      Boolean(rfcChanges?.releases.length),
+    )
+  : html;
 const rfcTree = isRfcIndex
   ? buildRfcTree(
       buildRfcIndexRows(
@@ -201,9 +216,14 @@ const number = "mono shrink-0 text-xs text-gray-400 dark:text-gray-500";
               )}
             </>
           ) : (
-            <div class="md-body mt-6 text-[15px] text-gray-800 dark:text-gray-200">
-              <Fragment set:html={html} />
-            </div>
+            <>
+              <div class="md-body mt-6 text-[15px] text-gray-800 dark:text-gray-200">
+                <Fragment set:html={bodyHtml} />
+              </div>
+              {rfcChanges && (
+                <RfcChanges heading={rfcChanges.heading} releases={rfcChanges.releases} />
+              )}
+            </>
           )
         }
 
