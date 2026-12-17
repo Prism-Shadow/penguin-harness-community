@@ -553,7 +553,7 @@ tasks:
     issue_number: 71
     author: "lzh368"
     pr_number: 88
-    published_at: "2026-11-13T03:28:59Z"
+    published_at: "2026-12-17T09:48:42Z"
     status: "in_progress"
     domain: "RSI Algorithm"
     exp: 100
@@ -619,7 +619,7 @@ tasks:
     issue_number: 74
     author: "lzh368"
     pr_number: 89
-    published_at: "2026-11-13T06:10:22Z"
+    published_at: "2026-12-17T09:51:45Z"
     status: "in_progress"
     domain: "RSI Algorithm"
     exp: 100
@@ -1525,7 +1525,7 @@ Submit the revised LaTeX sources, figures, and compiled PDF in a pull request to
     issue_number: 120
     author: "lzh368"
     pr_number: 59
-    published_at: "2026-11-19T12:11:47Z"
+    published_at: "2026-12-17T09:46:17Z"
     status: "in_progress"
     domain: "Benchmark"
     exp: 50
@@ -1559,7 +1559,7 @@ Submit the revised LaTeX sources, figures, and compiled PDF in a pull request to
     issue_number: 121
     author: "lzh368"
     pr_number: 62
-    published_at: "2026-11-19T12:11:49Z"
+    published_at: "2026-12-17T09:50:26Z"
     status: "in_progress"
     domain: "Evaluation"
     exp: 50
@@ -2020,7 +2020,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
   - id: "RSI-Q071"
     issue_number: 136
     author: "lzh368"
-    published_at: "2026-11-26T07:09:45Z"
+    published_at: "2026-12-17T09:51:25Z"
     status: "open"
     domain: "Benchmark"
     exp: 50
@@ -2054,7 +2054,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
   - id: "RSI-Q072"
     issue_number: 137
     author: "lzh368"
-    published_at: "2026-11-26T07:10:13Z"
+    published_at: "2026-12-17T09:52:35Z"
     status: "open"
     domain: "Evaluation"
     exp: 50
@@ -2409,7 +2409,7 @@ OpenAI 在 GPT-6.2 系统卡里公布了内部评测 **Blocker Deception**。研
     issue_number: 162
     author: "hiyouga"
     pr_number: 111
-    published_at: "2026-12-08T18:12:23Z"
+    published_at: "2026-12-17T09:33:13Z"
     status: "in_progress"
     domain: "Awesome RSI"
     exp: 10
