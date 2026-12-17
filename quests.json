@@ -617,7 +617,7 @@
       "author": "lzh368",
       "pr_number": 88,
       "published_at": "2026-12-17T09:48:42Z",
-      "status": "in_progress",
+      "status": "completed",
       "domain": "RSI Algorithm",
       "exp": 100,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness-plugins",
@@ -692,7 +692,7 @@
       "author": "lzh368",
       "pr_number": 89,
       "published_at": "2026-12-17T09:51:45Z",
-      "status": "in_progress",
+      "status": "completed",
       "domain": "RSI Algorithm",
       "exp": 100,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness-plugins",
@@ -1383,7 +1383,7 @@
       "author": "lzh368",
       "pr_number": 59,
       "published_at": "2026-12-17T09:46:17Z",
-      "status": "in_progress",
+      "status": "completed",
       "domain": "Benchmark",
       "exp": 50,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness-benchmark",
@@ -1408,7 +1408,7 @@
       "author": "lzh368",
       "pr_number": 62,
       "published_at": "2026-12-17T09:50:26Z",
-      "status": "in_progress",
+      "status": "completed",
       "domain": "Evaluation",
       "exp": 50,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness-benchmark",
@@ -1736,9 +1736,9 @@
       "id": "RSI-Q071",
       "issue_number": 136,
       "author": "lzh368",
-      "pr_number": null,
+      "pr_number": 69,
       "published_at": "2026-12-17T09:51:25Z",
-      "status": "open",
+      "status": "in_progress",
       "domain": "Benchmark",
       "exp": 50,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness-benchmark",
@@ -1754,17 +1754,17 @@
         "https://github.com/Prism-Shadow/penguin-harness/pull/1690",
         "https://github.com/Nhckdvrl/penguin-harness/tree/94a2fd3ee21d35da8f71bbc500628c05b59a9860/experiments/skillweaver-webarena"
       ],
-      "assignee": null,
+      "assignee": "Nhckdvrl",
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/136",
-      "linked_pr": null
+      "linked_pr": "https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/69"
     },
     {
       "id": "RSI-Q072",
       "issue_number": 137,
       "author": "lzh368",
-      "pr_number": null,
+      "pr_number": 71,
       "published_at": "2026-12-17T09:52:35Z",
-      "status": "open",
+      "status": "in_progress",
       "domain": "Evaluation",
       "exp": 50,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness-benchmark",
@@ -1780,9 +1780,9 @@
         "https://github.com/Prism-Shadow/penguin-harness/pull/1690",
         "https://github.com/Nhckdvrl/penguin-harness/tree/94a2fd3ee21d35da8f71bbc500628c05b59a9860/experiments/skillweaver-webarena"
       ],
-      "assignee": null,
+      "assignee": "Nhckdvrl",
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/137",
-      "linked_pr": null
+      "linked_pr": "https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/71"
     },
     {
       "id": "RSI-Q073",
@@ -2285,6 +2285,11 @@
       "handle": "yenanjing",
       "monthlyExp": 420,
       "reachedAt": "2026-12-03T09:16:54Z"
+    },
+    {
+      "handle": "Nhckdvrl",
+      "monthlyExp": 300,
+      "reachedAt": "2026-12-17T09:51:45Z"
     },
     {
       "handle": "hiyouga",
