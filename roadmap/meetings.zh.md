@@ -6,6 +6,12 @@
 
 ## 往期记录
 
+### 第四次双周会（2026年12月15日 18:00 北京时间）
+
+AwesomeRSI 社区的第 4 次双周会在 12 月 15 日北京时间 18:00 举行，录播时长约 78 分钟。
+
+- **录播视频**：[https://www.bilibili.com/video/BV1TLUKzTECS/](https://www.bilibili.com/video/BV1TLUKzTECS/)
+
 ### 第三次双周会（2026年12月1日 18:00 北京时间）
 
 AwesomeRSI 社区的第 3 次双周会在 12 月 1 日北京时间 18:00 开始，时长一个小时左右，内容概要：

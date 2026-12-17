@@ -6,6 +6,12 @@ We host online Bi-weekly Meetings every two weeks (see [RFC-0004 Bi-weekly Meeti
 
 ## Past Meetings
 
+### 4th Bi-weekly Meeting (December 15, 2026, 18:00 UTC+8)
+
+The 4th bi-weekly meeting of the AwesomeRSI community took place on December 15 at 18:00 Beijing Time (UTC+8). The recording runs for about 78 minutes.
+
+- **Video Recording**: [https://www.bilibili.com/video/BV1TLUKzTECS/](https://www.bilibili.com/video/BV1TLUKzTECS/)
+
 ### 3rd Bi-weekly Meeting (December 1, 2026, 18:00 UTC+8)
 
 The 3rd bi-weekly meeting of the AwesomeRSI community took place on December 1 at 18:00 Beijing Time (UTC+8), lasting about one hour, with the following agenda:
