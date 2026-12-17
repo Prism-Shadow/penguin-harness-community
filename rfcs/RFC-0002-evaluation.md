@@ -91,7 +91,7 @@ Optional fields:
 - `algorithm` — RSI algorithm plugin identifier (string); must be a valid `plugin_id`.
 - `training_data` — List of training Benchmark IDs (array of strings); each item must be a valid `benchmark-id`.
 - `validation_data` — List of validation Benchmark IDs (array of strings); each item must be a valid `benchmark-id`.
-- `references` — List of URLs (array of strings) for papers, technical reports, public leaderboards, or specific versions of external archives.
+- `references` — List of original reference links (array of strings) recording where the Evaluation results or experimental setup originate from (e.g., paper URLs, technical reports, or public leaderboards). This list can also include links to specific versions of external archives.
 - `author.email` — Contact email address of the author.
 - `author.homepage` — Author homepage link (can default to a GitHub profile URL).
 

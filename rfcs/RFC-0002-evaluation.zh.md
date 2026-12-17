@@ -91,7 +91,7 @@ author:                                 # 必填。作者与提交者信息
 - `algorithm` — 实验所使用的 RSI 算法插件标识符（字符串），必须是合法的 `plugin_id`。
 - `training_data` — 训练集列表（字符串数组），每个元素必须是合法的 `benchmark-id`。
 - `validation_data` — 验证集列表（字符串数组），每个元素必须是合法的 `benchmark-id`。
-- `references` — 引用链接列表（字符串数组），可包含论文、技术报告、公开榜单及外部存档的固定版本链接。
+- `references` — 原始引用链接列表（字符串数组），用于存放该组 Evaluation 实验数字或评测设置的原始出处（如相关论文链接、技术报告或公开榜单地址）。也可填写外部存档的固定版本链接。
 - `author.email` — 作者联系邮箱。
 - `author.homepage` — 作者主页链接（默认可填写 GitHub 主页链接）。
 
