@@ -2078,7 +2078,7 @@
       "author": "lzh368",
       "pr_number": 70,
       "published_at": "2026-12-14T10:31:56Z",
-      "status": "in_progress",
+      "status": "completed",
       "domain": "Evaluation",
       "exp": 50,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness-benchmark",
@@ -2302,6 +2302,11 @@
       "reachedAt": "2026-12-15T06:57:19Z"
     },
     {
+      "handle": "lzh368",
+      "monthlyExp": 150,
+      "reachedAt": "2026-12-14T10:31:56Z"
+    },
+    {
       "handle": "Saigyouji-Yuyuko1000",
       "monthlyExp": 100,
       "reachedAt": "2026-11-03T08:28:27Z"
@@ -2315,11 +2320,6 @@
       "handle": "KeBbboy",
       "monthlyExp": 100,
       "reachedAt": "2026-12-02T08:58:40Z"
-    },
-    {
-      "handle": "lzh368",
-      "monthlyExp": 100,
-      "reachedAt": "2026-12-07T10:51:46Z"
     },
     {
       "handle": "rank-Yu",
