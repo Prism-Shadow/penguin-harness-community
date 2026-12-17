@@ -11,7 +11,7 @@ We also use the open-source [PenguinHarness Benchmark](https://github.com/Prism-
 
 ## Directory Structure
 
-Store execution traces, Agent State snapshots, and related archives in a separate repository. **Do not commit them to `penguin-harness-benchmark`**. Link to the exact version from the `references` list in `meta_info.yaml` or from the experiment README. For verification, include the Git commit hash in the URL or record the archive's SHA-256 checksum in the README.
+Store execution traces, Agent State snapshots, and related archives in an external repository and include only links to the corresponding versions in the experiment records.
 
 Each experiment is organized by its parent `<leaderboard-id>` and stored under `experiments/<leaderboard-id>/<experiment-id>/`. The file structure of the repository is organized as follows:
 
@@ -91,7 +91,7 @@ Optional fields:
 - `algorithm` — RSI algorithm plugin identifier (string); must be a valid `plugin_id`.
 - `training_data` — List of training Benchmark IDs (array of strings); each item must be a valid `benchmark-id`.
 - `validation_data` — List of validation Benchmark IDs (array of strings); each item must be a valid `benchmark-id`.
-- `references` — List of URLs (array of strings) for sources of the results or experimental setup (e.g., papers, technical reports, or public leaderboards) and for specific versions of external archives.
+- `references` — List of URLs (array of strings) for papers, technical reports, public leaderboards, or specific versions of external archives.
 - `author.email` — Contact email address of the author.
 - `author.homepage` — Author homepage link (can default to a GitHub profile URL).
 
@@ -169,7 +169,7 @@ $$\text{pass@}k = \frac{100}{M} \sum_{i=1}^{M} \mathbb{I}_i$$
   n_input_tokens: 125000                                   # Required. Total input tokens on this task (including cached tokens)
   n_cache_tokens: 98000                                    # Required. Total cached tokens on this task
   n_output_tokens: 8500                                    # Required. Total output tokens on this task
-  trace_filepath: "traces/attempt-1/CASE-001.jsonl"        # Optional. Here the path is relative to the extracted archive root
+  trace_filepath: "traces/attempt-1/CASE-001.jsonl"        # Optional. Example path relative to the extracted archive root
   error_reason: ""                                         # Optional. Reason why the task failed or errored
 ```
 
@@ -190,7 +190,7 @@ Required fields:
 
 Optional fields:
 
-- `trace_filepath` — A versioned URL for the task's trace or a path relative to the root of the external repository or extracted archive. For a relative path, identify the corresponding repository or archive in the experiment documentation.
+- `trace_filepath` — URL of the task's trace or its path relative to the root of the external repository or extracted archive.
 - `error_reason` — Reason why the current task errored or failed during execution or grading (string).
 
 ## GDPevo Evaluation & Splitting Method
@@ -200,15 +200,11 @@ When evaluating self-evolution algorithms, we recommend using [GDPevo](https://a
 1. **Split Each Sub-Benchmark into an Independent Experiment**: Because training and evaluation across sub-benchmarks are strictly isolated (they must not be combined into one joint training run), each method on each sub-benchmark **must be recorded as its own separate `<experiment-id>` folder** (see [penguin-harness-benchmark#18](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/18)). Each `<experiment-id>` records its own `train-1`, `train-2`, ... phases and its paired `test` phase.
 2. **Aggregate Across Sub-Benchmarks via Leaderboard Expressions**: Each `<experiment-id>`'s `summary.yaml` summarizes only that single sub-benchmark; averaging scores and propagating sample standard deviations across the six sub-benchmarks is performed via expressions in [RFC-0005 Leaderboard](RFC-0005-leaderboard.md).
 
-## Invariants
-
-- Reviewers can verify each phase's aggregate score from the per-task results alone, without downloading external archives.
-
 ## Changes
 
 ### v1.3.0
 
-- Specified where to store execution traces, Agent State snapshots, and related archives and how to resolve relative paths in `trace_filepath`.
+- Specified how to store and reference execution traces, Agent State snapshots, and related archives in external repositories.
 
 ### v1.2.0
 
