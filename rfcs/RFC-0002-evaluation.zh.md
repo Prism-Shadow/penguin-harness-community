@@ -11,6 +11,8 @@ Evaluation 是一个 Agent 的一组实验数据，使用 `<experiment-id>` 来�
 
 ## 目录结构
 
+实验运行轨迹（Trace）、Agent State 及相关存档须存放在独立的外部仓库，**不得提交到 `penguin-harness-benchmark`**。请在 `meta_info.yaml` 的 `references` 或实验 README 中提供固定版本的链接。校验信息可直接使用链接中的 Git 提交哈希，或在 README 中注明压缩包的 SHA-256 校验值。
+
 每组实验数据按照所属榜单 `<leaderboard-id>` 分类收纳在 `experiments/<leaderboard-id>/<experiment-id>/` 目录下，仓库的文件组织格式如下：
 
 ```text
@@ -89,7 +91,7 @@ author:                                 # 必填。作者与提交者信息
 - `algorithm` — 实验所使用的 RSI 算法插件标识符（字符串），必须是合法的 `plugin_id`。
 - `training_data` — 训练集列表（字符串数组），每个元素必须是合法的 `benchmark-id`。
 - `validation_data` — 验证集列表（字符串数组），每个元素必须是合法的 `benchmark-id`。
-- `references` — 原始引用链接列表（字符串数组），用于存放该组 Evaluation 实验数字或评测设置的原始出处（如相关论文链接、技术报告或公开榜单地址）。
+- `references` — 引用链接列表（字符串数组），可包含实验结果或评测设置的原始出处（如论文、技术报告或公开榜单）以及外部存档的固定版本链接。
 - `author.email` — 作者联系邮箱。
 - `author.homepage` — 作者主页链接（默认可填写 GitHub 主页链接）。
 
@@ -167,7 +169,7 @@ $$\text{pass@}k = \frac{100}{M} \sum_{i=1}^{M} \mathbb{I}_i$$
   n_input_tokens: 125000                                   # 必填。单题总输入 Token 数（包含缓存）
   n_cache_tokens: 98000                                    # 必填。单题总缓存 Token 数
   n_output_tokens: 8500                                    # 必填。单题总输出 Token 数
-  trace_filepath: "traces/attempt-1/CASE-001.jsonl"        # 选填。运行轨迹文件路径
+  trace_filepath: "traces/attempt-1/CASE-001.jsonl"        # 选填。此例为外部存档解压后的相对路径
   error_reason: ""                                         # 选填。当前题目出错的原因
 ```
 
@@ -188,7 +190,7 @@ $$\text{pass@}k = \frac{100}{M} \sum_{i=1}^{M} \mathbb{I}_i$$
 
 选填字段：
 
-- `trace_filepath` — 该题运行轨迹（Trace）文件的相对路径或存档路径。
+- `trace_filepath` — 该题运行轨迹的固定版本链接或相对路径。相对路径以外部仓库根目录或存档解压后的根目录为起点，请在实验说明中注明对应的仓库或存档。
 - `error_reason` — 记录当前题目运行或评分出错的原因（字符串）。
 
 ## GDPevo 评估与拆分方法
@@ -198,7 +200,15 @@ $$\text{pass@}k = \frac{100}{M} \sum_{i=1}^{M} \mathbb{I}_i$$
 1. **按子基准拆分为独立 Experiment**：因为不同子基准之间的训练与评估相互隔离（不能合并在一起训练），每种方法在每个子基准上的实验**必须拆分为独立的 `<experiment-id>` 文件夹**（参见 [penguin-harness-benchmark#18](https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/18)）。例如对于第 $g$ 个子基准（$g = 1, \dots, 6$），在其独立 `<experiment-id>` 中记录 `train-1`、`train-2` 等训练阶段以及最终在对应 `*-test` 上的 `test` 评估阶段。
 2. **通过 Leaderboard 表达式跨子基准聚合**：单个 `<experiment-id>` 的 `summary.yaml` 仅计算该子基准自身的统计量；六个子基准测试集结果的算术平均与合成样本标准差统一在 [RFC-0005 Leaderboard](RFC-0005-leaderboard.zh.md) 中通过表达式引用计算。
 
+## 不变量
+
+- 仅凭实验记录中的逐题结果即可核对各阶段的汇总分数，无需下载外部存档。
+
 ## 变更记录
+
+### v1.3.0
+
+- 明确运行轨迹、Agent State 及相关存档的外部存储要求，说明如何解析 `trace_filepath`。
 
 ### v1.2.0
 
