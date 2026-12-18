@@ -2133,7 +2133,7 @@
       "author": "Yu-Yang-Li",
       "pr_number": null,
       "published_at": "2026-12-13T18:25:05Z",
-      "status": "open",
+      "status": "in_progress",
       "domain": "PenguinHarness",
       "exp": 200,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness",
@@ -2155,7 +2155,7 @@
         "https://github.com/Prism-Shadow/penguin-harness/blob/main/.github/CONTRIBUTING.md",
         "https://github.com/Prism-Shadow/penguin-harness-community/blob/main/workflow/harness.md"
       ],
-      "assignee": null,
+      "assignee": "Nhckdvrl",
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/170",
       "linked_pr": null
     },

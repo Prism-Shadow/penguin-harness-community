@@ -2504,7 +2504,7 @@ OpenAI 在 GPT-6.2 系统卡里公布了内部评测 **Blocker Deception**。研
     issue_number: 170
     author: "Yu-Yang-Li"
     published_at: "2026-12-13T18:25:05Z"
-    status: "open"
+    status: "in_progress"
     domain: "PenguinHarness"
     exp: 200
     target_repository: "https://github.com/Prism-Shadow/penguin-harness"
@@ -2558,7 +2558,7 @@ Submit a separate bilingual Design RFC PR (`PRFC-NNNN-*.md` / `.zh.md`) under th
       - "https://github.com/Prism-Shadow/penguin-harness/blob/main/packages/docs/content/tools.en.md"
       - "https://github.com/Prism-Shadow/penguin-harness/blob/main/.github/CONTRIBUTING.md"
       - "https://github.com/Prism-Shadow/penguin-harness-community/blob/main/workflow/harness.md"
-    assignee: null
+    assignee: "Nhckdvrl"
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/170"
     linked_pr: null
 
