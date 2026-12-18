@@ -11,6 +11,8 @@ Evaluation 是一个 Agent 的一组实验数据，使用 `<experiment-id>` 来�
 
 ## 目录结构
 
+运行轨迹（Trace）、Agent State 及相关存档须存放在外部仓库，实验记录中仅保留对应的固定版本链接。
+
 每组实验数据按照所属榜单 `<leaderboard-id>` 分类收纳在 `experiments/<leaderboard-id>/<experiment-id>/` 目录下，仓库的文件组织格式如下：
 
 ```text
@@ -89,7 +91,7 @@ author:                                 # 必填。作者与提交者信息
 - `algorithm` — 实验所使用的 RSI 算法插件标识符（字符串），必须是合法的 `plugin_id`。
 - `training_data` — 训练集列表（字符串数组），每个元素必须是合法的 `benchmark-id`。
 - `validation_data` — 验证集列表（字符串数组），每个元素必须是合法的 `benchmark-id`。
-- `references` — 原始引用链接列表（字符串数组），用于存放该组 Evaluation 实验数字或评测设置的原始出处（如相关论文链接、技术报告或公开榜单地址）。
+- `references` — 原始引用链接列表（字符串数组），用于存放该组 Evaluation 实验数字或评测设置的原始出处（如相关论文链接、技术报告或公开榜单地址）。也可填写外部存档的固定版本链接。
 - `author.email` — 作者联系邮箱。
 - `author.homepage` — 作者主页链接（默认可填写 GitHub 主页链接）。
 
@@ -167,7 +169,7 @@ $$\text{pass@}k = \frac{100}{M} \sum_{i=1}^{M} \mathbb{I}_i$$
   n_input_tokens: 125000                                   # 必填。单题总输入 Token 数（包含缓存）
   n_cache_tokens: 98000                                    # 必填。单题总缓存 Token 数
   n_output_tokens: 8500                                    # 必填。单题总输出 Token 数
-  trace_filepath: "traces/attempt-1/CASE-001.jsonl"        # 选填。运行轨迹文件路径
+  trace_filepath: "traces/attempt-1/CASE-001.jsonl"        # 选填。示例路径相对于外部存档的解压目录
   error_reason: ""                                         # 选填。当前题目出错的原因
 ```
 
@@ -188,7 +190,7 @@ $$\text{pass@}k = \frac{100}{M} \sum_{i=1}^{M} \mathbb{I}_i$$
 
 选填字段：
 
-- `trace_filepath` — 该题运行轨迹（Trace）文件的相对路径或存档路径。
+- `trace_filepath` — 该题运行轨迹的链接或相对路径。相对路径以外部仓库根目录或存档解压目录为起点。
 - `error_reason` — 记录当前题目运行或评分出错的原因（字符串）。
 
 ## GDPevo 评估与拆分方法
@@ -199,6 +201,10 @@ $$\text{pass@}k = \frac{100}{M} \sum_{i=1}^{M} \mathbb{I}_i$$
 2. **通过 Leaderboard 表达式跨子基准聚合**：单个 `<experiment-id>` 的 `summary.yaml` 仅计算该子基准自身的统计量；六个子基准测试集结果的算术平均与合成样本标准差统一在 [RFC-0005 Leaderboard](RFC-0005-leaderboard.zh.md) 中通过表达式引用计算。
 
 ## 变更记录
+
+### v1.3.0
+
+- 明确运行轨迹、Agent State 及相关存档的外部存储和引用方式。
 
 ### v1.2.0
 
