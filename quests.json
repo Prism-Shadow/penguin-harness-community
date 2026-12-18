@@ -2163,7 +2163,7 @@
       "id": "RSI-Q087",
       "issue_number": 172,
       "author": "Yu-Yang-Li",
-      "pr_number": null,
+      "pr_number": 85,
       "published_at": "2026-12-14T09:21:36Z",
       "status": "in_progress",
       "domain": "Evaluation",
@@ -2197,7 +2197,7 @@
       ],
       "assignee": "Nhckdvrl",
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/172",
-      "linked_pr": null
+      "linked_pr": "https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/85"
     },
     {
       "id": "RSI-Q088",
