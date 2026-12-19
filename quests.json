@@ -1335,7 +1335,7 @@
       "author": "rank-Yu",
       "pr_number": null,
       "published_at": "2026-11-19T09:08:01Z",
-      "status": "in_progress",
+      "status": "open",
       "domain": "PenguinHarness",
       "exp": 75,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness-paper",
@@ -1349,7 +1349,7 @@
         "https://github.com/Prism-Shadow/penguin-harness-paper",
         "https://penguin.ooo/leaderboards/gdpevo-essential"
       ],
-      "assignee": "rank-Yu",
+      "assignee": null,
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/118",
       "linked_pr": null
     },
