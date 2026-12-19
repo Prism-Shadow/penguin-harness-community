@@ -951,7 +951,7 @@
       "author": "hiyouga",
       "pr_number": null,
       "published_at": "2026-11-16T09:57:21Z",
-      "status": "in_progress",
+      "status": "open",
       "domain": "Evaluation",
       "exp": 200,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness",
@@ -964,7 +964,7 @@
       "references": [
         "https://ernie.baidu.com/zh/research/posts/ernie-evolve/"
       ],
-      "assignee": "VinciJL",
+      "assignee": null,
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/89",
       "linked_pr": null
     },
@@ -2131,7 +2131,7 @@
       "id": "RSI-Q086",
       "issue_number": 170,
       "author": "Yu-Yang-Li",
-      "pr_number": null,
+      "pr_number": 2324,
       "published_at": "2026-12-13T18:25:05Z",
       "status": "in_progress",
       "domain": "PenguinHarness",
@@ -2157,7 +2157,7 @@
       ],
       "assignee": "Nhckdvrl",
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/170",
-      "linked_pr": null
+      "linked_pr": "https://github.com/Prism-Shadow/penguin-harness/pull/2324"
     },
     {
       "id": "RSI-Q087",

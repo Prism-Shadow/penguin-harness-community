@@ -967,7 +967,7 @@ Deliverables and acceptance criteria:
     issue_number: 89
     author: "hiyouga"
     published_at: "2026-11-16T09:57:21Z"
-    status: "in_progress"
+    status: "open"
     domain: "Evaluation"
     exp: 200
     target_repository: "https://github.com/Prism-Shadow/penguin-harness"
@@ -988,7 +988,7 @@ Deliverables and acceptance criteria:
 3. 通过初始步与多步 loss 对齐校验，提交完整的算子/训练框架补丁、RSI 实验演化树及在国产芯片单机/多机环境下的训练步耗时（step time）与 MFU 提升报告。"
     references:
       - "https://ernie.baidu.com/zh/research/posts/ernie-evolve/"
-    assignee: "VinciJL"
+    assignee: null
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/89"
     linked_pr: null
 
@@ -2503,6 +2503,7 @@ OpenAI 在 GPT-6.2 系统卡里公布了内部评测 **Blocker Deception**。研
   - id: "RSI-Q086"
     issue_number: 170
     author: "Yu-Yang-Li"
+    pr_number: 2324
     published_at: "2026-12-13T18:25:05Z"
     status: "in_progress"
     domain: "PenguinHarness"
@@ -2560,7 +2561,7 @@ Submit a separate bilingual Design RFC PR (`PRFC-NNNN-*.md` / `.zh.md`) under th
       - "https://github.com/Prism-Shadow/penguin-harness-community/blob/main/workflow/harness.md"
     assignee: "Nhckdvrl"
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/170"
-    linked_pr: null
+    linked_pr: "https://github.com/Prism-Shadow/penguin-harness/pull/2324"
 
   - id: "RSI-Q087"
     issue_number: 172
