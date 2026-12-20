@@ -868,7 +868,7 @@ Deliverables and acceptance criteria:
     issue_number: 86
     author: "hiyouga"
     published_at: "2026-11-16T09:57:10Z"
-    status: "in_progress"
+    status: "open"
     domain: "RSI Algorithm"
     exp: 150
     target_repository: "https://github.com/Prism-Shadow/penguin-harness-plugins"
@@ -894,7 +894,7 @@ Deliverables and acceptance criteria:
     references:
       - "https://ernie.baidu.com/zh/research/posts/ernie-evolve/"
       - "https://github.com/ernie-research/ERNIE-Evolve-Results"
-    assignee: "kuromi9527"
+    assignee: null
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/86"
     linked_pr: null
 
@@ -1138,7 +1138,7 @@ Deliverables and acceptance criteria:
     issue_number: 94
     author: "hiyouga"
     published_at: "2026-11-16T09:57:38Z"
-    status: "in_progress"
+    status: "open"
     domain: "PenguinHarness"
     exp: 150
     target_repository: "https://github.com/Prism-Shadow/penguin-harness"
@@ -1159,7 +1159,7 @@ Deliverables and acceptance criteria:
 3. 组织级自进化（Organizational RSI）：支持 Agent 公司在项目完成后自动复盘流程瓶颈、返工原因与失败模式，并迭代更新各岗位 Prompt、Skill 与协作 SOP。"
     references:
       - "https://github.com/Prism-Shadow/penguin-harness"
-    assignee: "ACAne0320"
+    assignee: null
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/94"
     linked_pr: null
 
@@ -1526,7 +1526,7 @@ Submit the revised LaTeX sources, figures, and compiled PDF in a pull request to
     issue_number: 120
     author: "lzh368"
     pr_number: 59
-    published_at: "2026-12-17T09:46:17Z"
+    published_at: "2026-11-19T12:11:47Z"
     status: "completed"
     domain: "Benchmark"
     exp: 50
@@ -1560,7 +1560,7 @@ Submit the revised LaTeX sources, figures, and compiled PDF in a pull request to
     issue_number: 121
     author: "lzh368"
     pr_number: 62
-    published_at: "2026-12-17T09:50:26Z"
+    published_at: "2026-11-19T12:11:49Z"
     status: "completed"
     domain: "Evaluation"
     exp: 50
@@ -1595,7 +1595,7 @@ Submit the revised LaTeX sources, figures, and compiled PDF in a pull request to
     issue_number: 122
     author: "rank-Yu"
     published_at: "2026-11-19T12:16:51Z"
-    status: "in_progress"
+    status: "open"
     domain: "PenguinHarness"
     exp: 75
     target_repository: "https://github.com/Prism-Shadow/penguin-harness-paper"
@@ -1607,7 +1607,7 @@ Submit the revised LaTeX sources, figures, and compiled PDF in a pull request to
     references:
       - "https://github.com/Prism-Shadow/penguin-harness-paper"
       - "https://github.com/Prism-Shadow/penguin-harness-paper/blob/main/output/penguinharness-arxiv.pdf"
-    assignee: "kuromi9527"
+    assignee: null
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/122"
     linked_pr: null
 
@@ -1811,7 +1811,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
     issue_number: 128
     author: "lzh368"
     pr_number: 47
-    published_at: "2026-12-03T09:16:54Z"
+    published_at: "2026-11-23T08:26:40Z"
     status: "completed"
     domain: "PenguinHarness"
     exp: 100
@@ -1853,7 +1853,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
     issue_number: 129
     author: "lzh368"
     pr_number: 35
-    published_at: "2026-12-01T10:54:02Z"
+    published_at: "2026-11-23T08:26:41Z"
     status: "completed"
     domain: "PenguinHarness"
     exp: 100
@@ -1964,7 +1964,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
     issue_number: 132
     author: "hiyouga"
     pr_number: 99
-    published_at: "2026-12-07T03:31:29Z"
+    published_at: "2026-11-23T09:15:15Z"
     status: "completed"
     domain: "Awesome RSI"
     exp: 10
@@ -2022,7 +2022,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
     issue_number: 136
     author: "lzh368"
     pr_number: 69
-    published_at: "2026-12-17T09:51:25Z"
+    published_at: "2026-11-26T07:09:45Z"
     status: "completed"
     domain: "Benchmark"
     exp: 50
@@ -2057,7 +2057,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
     issue_number: 137
     author: "lzh368"
     pr_number: 71
-    published_at: "2026-12-17T09:52:35Z"
+    published_at: "2026-11-26T07:10:13Z"
     status: "completed"
     domain: "Evaluation"
     exp: 50
@@ -2092,7 +2092,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
     issue_number: 142
     author: "lzh368"
     pr_number: 53
-    published_at: "2026-12-15T06:57:19Z"
+    published_at: "2026-11-27T05:19:34Z"
     status: "completed"
     domain: "PenguinHarness"
     exp: 150
@@ -2208,7 +2208,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
     issue_number: 155
     author: "lzh368"
     pr_number: 56
-    published_at: "2026-12-07T10:51:24Z"
+    published_at: "2026-12-03T08:55:40Z"
     status: "completed"
     domain: "Benchmark"
     exp: 50
@@ -2230,7 +2230,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
     issue_number: 156
     author: "lzh368"
     pr_number: 57
-    published_at: "2026-12-07T10:51:46Z"
+    published_at: "2026-12-03T08:56:10Z"
     status: "completed"
     domain: "Evaluation"
     exp: 50
@@ -2254,7 +2254,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
     issue_number: 157
     author: "hiyouga"
     pr_number: 100
-    published_at: "2026-12-07T03:34:40Z"
+    published_at: "2026-12-03T21:49:00Z"
     status: "completed"
     domain: "Awesome RSI"
     exp: 10
@@ -2323,7 +2323,7 @@ OpenAI 在 GPT-6.2 系统卡里公布了内部评测 **Blocker Deception**。研
     issue_number: 159
     author: "hiyouga"
     pr_number: 102
-    published_at: "2026-12-10T05:28:23Z"
+    published_at: "2026-12-03T22:09:13Z"
     status: "completed"
     domain: "Awesome RSI"
     exp: 10
@@ -2412,7 +2412,7 @@ OpenAI 在 GPT-6.2 系统卡里公布了内部评测 **Blocker Deception**。研
     issue_number: 162
     author: "hiyouga"
     pr_number: 111
-    published_at: "2026-12-17T09:33:13Z"
+    published_at: "2026-12-08T18:12:23Z"
     status: "completed"
     domain: "Awesome RSI"
     exp: 10
@@ -2435,7 +2435,7 @@ OpenAI 在 GPT-6.2 系统卡里公布了内部评测 **Blocker Deception**。研
     issue_number: 166
     author: "lzh368"
     pr_number: 70
-    published_at: "2026-12-14T10:31:56Z"
+    published_at: "2026-12-10T09:06:00Z"
     status: "completed"
     domain: "Evaluation"
     exp: 50

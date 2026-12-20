@@ -880,7 +880,7 @@
       "author": "hiyouga",
       "pr_number": null,
       "published_at": "2026-11-16T09:57:10Z",
-      "status": "in_progress",
+      "status": "open",
       "domain": "RSI Algorithm",
       "exp": 150,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness-plugins",
@@ -894,7 +894,7 @@
         "https://ernie.baidu.com/zh/research/posts/ernie-evolve/",
         "https://github.com/ernie-research/ERNIE-Evolve-Results"
       ],
-      "assignee": "kuromi9527",
+      "assignee": null,
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/86",
       "linked_pr": null
     },
@@ -1074,7 +1074,7 @@
       "author": "hiyouga",
       "pr_number": null,
       "published_at": "2026-11-16T09:57:38Z",
-      "status": "in_progress",
+      "status": "open",
       "domain": "PenguinHarness",
       "exp": 150,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness",
@@ -1087,7 +1087,7 @@
       "references": [
         "https://github.com/Prism-Shadow/penguin-harness"
       ],
-      "assignee": "ACAne0320",
+      "assignee": null,
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/94",
       "linked_pr": null
     },
@@ -1382,7 +1382,7 @@
       "issue_number": 120,
       "author": "lzh368",
       "pr_number": 59,
-      "published_at": "2026-12-17T09:46:17Z",
+      "published_at": "2026-11-19T12:11:47Z",
       "status": "completed",
       "domain": "Benchmark",
       "exp": 50,
@@ -1407,7 +1407,7 @@
       "issue_number": 121,
       "author": "lzh368",
       "pr_number": 62,
-      "published_at": "2026-12-17T09:50:26Z",
+      "published_at": "2026-11-19T12:11:49Z",
       "status": "completed",
       "domain": "Evaluation",
       "exp": 50,
@@ -1434,7 +1434,7 @@
       "author": "rank-Yu",
       "pr_number": null,
       "published_at": "2026-11-19T12:16:51Z",
-      "status": "in_progress",
+      "status": "open",
       "domain": "PenguinHarness",
       "exp": 75,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness-paper",
@@ -1448,7 +1448,7 @@
         "https://github.com/Prism-Shadow/penguin-harness-paper",
         "https://github.com/Prism-Shadow/penguin-harness-paper/blob/main/output/penguinharness-arxiv.pdf"
       ],
-      "assignee": "kuromi9527",
+      "assignee": null,
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/122",
       "linked_pr": null
     },
@@ -1582,7 +1582,7 @@
       "issue_number": 128,
       "author": "lzh368",
       "pr_number": 47,
-      "published_at": "2026-12-03T09:16:54Z",
+      "published_at": "2026-11-23T08:26:40Z",
       "status": "completed",
       "domain": "PenguinHarness",
       "exp": 100,
@@ -1609,7 +1609,7 @@
       "issue_number": 129,
       "author": "lzh368",
       "pr_number": 35,
-      "published_at": "2026-12-01T10:54:02Z",
+      "published_at": "2026-11-23T08:26:41Z",
       "status": "completed",
       "domain": "PenguinHarness",
       "exp": 100,
@@ -1687,7 +1687,7 @@
       "issue_number": 132,
       "author": "hiyouga",
       "pr_number": 99,
-      "published_at": "2026-12-07T03:31:29Z",
+      "published_at": "2026-11-23T09:15:15Z",
       "status": "completed",
       "domain": "Awesome RSI",
       "exp": 10,
@@ -1737,7 +1737,7 @@
       "issue_number": 136,
       "author": "lzh368",
       "pr_number": 69,
-      "published_at": "2026-12-17T09:51:25Z",
+      "published_at": "2026-11-26T07:09:45Z",
       "status": "completed",
       "domain": "Benchmark",
       "exp": 50,
@@ -1763,7 +1763,7 @@
       "issue_number": 137,
       "author": "lzh368",
       "pr_number": 71,
-      "published_at": "2026-12-17T09:52:35Z",
+      "published_at": "2026-11-26T07:10:13Z",
       "status": "completed",
       "domain": "Evaluation",
       "exp": 50,
@@ -1789,7 +1789,7 @@
       "issue_number": 142,
       "author": "lzh368",
       "pr_number": 53,
-      "published_at": "2026-12-15T06:57:19Z",
+      "published_at": "2026-11-27T05:19:34Z",
       "status": "completed",
       "domain": "PenguinHarness",
       "exp": 150,
@@ -1866,7 +1866,7 @@
       "issue_number": 155,
       "author": "lzh368",
       "pr_number": 56,
-      "published_at": "2026-12-07T10:51:24Z",
+      "published_at": "2026-12-03T08:55:40Z",
       "status": "completed",
       "domain": "Benchmark",
       "exp": 50,
@@ -1891,7 +1891,7 @@
       "issue_number": 156,
       "author": "lzh368",
       "pr_number": 57,
-      "published_at": "2026-12-07T10:51:46Z",
+      "published_at": "2026-12-03T08:56:10Z",
       "status": "completed",
       "domain": "Evaluation",
       "exp": 50,
@@ -1918,7 +1918,7 @@
       "issue_number": 157,
       "author": "hiyouga",
       "pr_number": 100,
-      "published_at": "2026-12-07T03:34:40Z",
+      "published_at": "2026-12-03T21:49:00Z",
       "status": "completed",
       "domain": "Awesome RSI",
       "exp": 10,
@@ -1971,7 +1971,7 @@
       "issue_number": 159,
       "author": "hiyouga",
       "pr_number": 102,
-      "published_at": "2026-12-10T05:28:23Z",
+      "published_at": "2026-12-03T22:09:13Z",
       "status": "completed",
       "domain": "Awesome RSI",
       "exp": 10,
@@ -2052,7 +2052,7 @@
       "issue_number": 162,
       "author": "hiyouga",
       "pr_number": 111,
-      "published_at": "2026-12-17T09:33:13Z",
+      "published_at": "2026-12-08T18:12:23Z",
       "status": "completed",
       "domain": "Awesome RSI",
       "exp": 10,
@@ -2077,7 +2077,7 @@
       "issue_number": 166,
       "author": "lzh368",
       "pr_number": 70,
-      "published_at": "2026-12-14T10:31:56Z",
+      "published_at": "2026-12-10T09:06:00Z",
       "status": "completed",
       "domain": "Evaluation",
       "exp": 50,
@@ -2352,12 +2352,12 @@
     {
       "handle": "yenanjing",
       "monthlyExp": 420,
-      "reachedAt": "2026-12-03T09:16:54Z"
+      "reachedAt": "2026-11-28T17:30:51Z"
     },
     {
       "handle": "Nhckdvrl",
       "monthlyExp": 400,
-      "reachedAt": "2026-12-17T09:52:35Z"
+      "reachedAt": "2026-12-17T09:51:45Z"
     },
     {
       "handle": "hiyouga",
@@ -2367,12 +2367,12 @@
     {
       "handle": "Huster-LiShuangJia",
       "monthlyExp": 190,
-      "reachedAt": "2026-12-15T06:57:19Z"
+      "reachedAt": "2026-12-03T22:09:13Z"
     },
     {
       "handle": "lzh368",
       "monthlyExp": 150,
-      "reachedAt": "2026-12-14T10:31:56Z"
+      "reachedAt": "2026-12-10T09:06:00Z"
     },
     {
       "handle": "Saigyouji-Yuyuko1000",
@@ -2417,7 +2417,7 @@
     {
       "handle": "wenkangwei",
       "monthlyExp": 10,
-      "reachedAt": "2026-12-17T09:33:13Z"
+      "reachedAt": "2026-12-08T18:12:23Z"
     }
   ],
   "open_source_contributors": [
@@ -2437,7 +2437,6 @@
     "Nhckdvrl",
     "leslie520-bye",
     "Yu-Yang-Li",
-    "kuromi9527",
     "zimingluo",
     "VinciJL",
     "Chasen-Liao",
@@ -2445,6 +2444,7 @@
     "BlackCatXJ",
     "Huster-LiShuangJia",
     "Ori3570",
+    "kuromi9527",
     "lzh368",
     "Daisy-HHY",
     "mchen644",
