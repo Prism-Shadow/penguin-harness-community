@@ -1037,6 +1037,7 @@ Build and integrate an Agent Memory benchmark suite in penguin-harness-benchmark
   - id: "RSI-Q043"
     issue_number: 91
     author: "hiyouga"
+    pr_number: 138
     published_at: "2026-11-16T09:57:31Z"
     status: "in_progress"
     domain: "PenguinHarness"
@@ -1070,7 +1071,7 @@ Stage 2 — Stratified Graph View Layer (Nowledge Mem Super Graph Pattern):
       - "https://arxiv.org/abs/2610.30755"
     assignee: "ussumer"
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/91"
-    linked_pr: null
+    linked_pr: "https://github.com/Prism-Shadow/penguin-harness-plugins/pull/138"
 
   - id: "RSI-Q044"
     issue_number: 92
