@@ -265,8 +265,8 @@
       "issue_number": 36,
       "author": "hiyouga",
       "pr_number": 81,
-      "published_at": "2026-11-10T10:30:00Z",
-      "status": "in_progress",
+      "published_at": "2026-12-21T11:05:22Z",
+      "status": "completed",
       "domain": "PenguinHarness",
       "exp": 50,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness-plugins",
@@ -2413,6 +2413,11 @@
       "handle": "Yu-Yang-Li",
       "monthlyExp": 50,
       "reachedAt": "2026-11-28T18:38:12Z"
+    },
+    {
+      "handle": "Huaer02",
+      "monthlyExp": 50,
+      "reachedAt": "2026-12-21T11:05:22Z"
     },
     {
       "handle": "wenkangwei",
