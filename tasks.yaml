@@ -339,7 +339,7 @@ tasks:
     issue_number: 51
     author: "hiyouga"
     published_at: "2026-11-11T13:15:00Z"
-    status: "open"
+    status: "in_progress"
     domain: "PenguinHarness"
     exp: 150
     target_repository: "https://github.com/Prism-Shadow/penguin-harness"
@@ -349,7 +349,7 @@ tasks:
     description: "Starting from a complex real-world scenario — such as having an Agent Company autonomously set up and operate a cloud service business — run and verify PenguinHarness Company Mode end-to-end across CEO strategic planning, role hiring, multi-employee ticket collaboration, and service delivery, producing a validated, reproducible case study."
     description_zh: "从真实复杂业务场景出发——例如“让一家 Agent 公司自动筹建并运营一家云服务公司”，完整跑通 PenguinHarness 公司模式（Agent Company）从 CEO 战略拆解、岗位招募、多员工工单协同到最终产品与服务交付的全流程，在实际运行中验证其可行性并沉淀可复现的案例配置。"
     references: []
-    assignee: null
+    assignee: "wenkangwei"
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/51"
     linked_pr: null
 
@@ -1167,7 +1167,7 @@ Deliverables and acceptance criteria:
     issue_number: 95
     author: "hiyouga"
     published_at: "2026-11-16T09:57:41Z"
-    status: "in_progress"
+    status: "open"
     domain: "PenguinHarness"
     exp: 150
     target_repository: "https://github.com/Prism-Shadow/penguin-harness"
@@ -1196,7 +1196,7 @@ Deliverables and acceptance criteria:
       - "https://github.com/Prism-Shadow/penguin-harness"
       - "https://github.com/Prism-Shadow/penguin-harness-community"
       - "https://ernie.baidu.com/zh/research/posts/ernie-evolve/"
-    assignee: "wenkangwei"
+    assignee: null
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/95"
     linked_pr: null
 
