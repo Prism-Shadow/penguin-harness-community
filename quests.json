@@ -1097,7 +1097,7 @@
       "author": "hiyouga",
       "pr_number": null,
       "published_at": "2026-11-16T09:57:41Z",
-      "status": "open",
+      "status": "in_progress",
       "domain": "PenguinHarness",
       "exp": 150,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness",
@@ -1112,7 +1112,7 @@
         "https://github.com/Prism-Shadow/penguin-harness-community",
         "https://ernie.baidu.com/zh/research/posts/ernie-evolve/"
       ],
-      "assignee": null,
+      "assignee": "wenkangwei",
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/95",
       "linked_pr": null
     },
@@ -2446,6 +2446,7 @@
     "zimingluo",
     "VinciJL",
     "Chasen-Liao",
+    "wenkangwei",
     "passengerxuhongli",
     "BlackCatXJ",
     "Huster-LiShuangJia",
@@ -2453,7 +2454,6 @@
     "kuromi9527",
     "lzh368",
     "Daisy-HHY",
-    "mchen644",
-    "wenkangwei"
+    "mchen644"
   ]
 }
