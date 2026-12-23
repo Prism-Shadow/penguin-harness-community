@@ -1038,7 +1038,7 @@ Build and integrate an Agent Memory benchmark suite in penguin-harness-benchmark
     issue_number: 91
     author: "hiyouga"
     pr_number: 138
-    published_at: "2026-11-16T09:57:31Z"
+    published_at: "2026-12-23T08:15:29Z"
     status: "in_progress"
     domain: "PenguinHarness"
     exp: 150
