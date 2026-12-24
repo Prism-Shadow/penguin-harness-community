@@ -2175,6 +2175,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
   - id: "RSI-Q075"
     issue_number: 151
     author: "lzh368"
+    pr_number: 79
     published_at: "2026-12-02T06:53:43Z"
     status: "in_progress"
     domain: "Evaluation"
@@ -2203,7 +2204,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
       - "https://cloud.tencent.com/document/product/1823/131208"
     assignee: "yenanjing"
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/151"
-    linked_pr: null
+    linked_pr: "https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/79"
 
   - id: "RSI-Q076"
     issue_number: 155
