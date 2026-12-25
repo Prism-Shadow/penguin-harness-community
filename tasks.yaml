@@ -1662,7 +1662,7 @@ OpenAI 在 GPT-6.2 系统卡里公布了内部评测 **Blocker Deception**。研
     issue_number: 125
     author: "Yu-Yang-Li"
     published_at: "2026-11-21T19:39:06Z"
-    status: "open"
+    status: "in_progress"
     domain: "Evaluation"
     exp: 200
     target_repository: "https://github.com/Prism-Shadow/penguin-harness-benchmark"
@@ -1710,7 +1710,7 @@ Save outputs and grades by problem and run so an interrupted run can resume from
       - "https://github.com/Yu-Yang-Li/formal-hard-50/tree/0d1fc406f87741d86b5b6b2b897cc97377a80173"
       - "https://github.com/Prism-Shadow/penguin-harness-benchmark/issues/40"
       - "https://github.com/Prism-Shadow/penguin-harness-community/blob/main/workflow/evaluation.zh.md"
-    assignee: null
+    assignee: "Peiyuan-Wang"
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/125"
     linked_pr: null
 
