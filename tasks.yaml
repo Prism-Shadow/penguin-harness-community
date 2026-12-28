@@ -907,7 +907,7 @@ Deliverables and acceptance criteria:
     status: "in_progress"
     domain: "Evaluation"
     exp: 150
-    target_repository: "https://github.com/Prism-Shadow/penguin-harness"
+    target_repository: "https://github.com/Prism-Shadow/penguin-harness-benchmark"
     related_issue: null
     title: "Optimize Qwen3.8 Open-Source Model Training & Post-Training Recipes via RSI"
     title_zh: "基于 RSI 优化 Qwen3.8 开源模型训练与后训练配方及系统吞吐"
@@ -937,7 +937,7 @@ Deliverables and acceptance criteria:
     status: "in_progress"
     domain: "Evaluation"
     exp: 200
-    target_repository: "https://github.com/Prism-Shadow/penguin-harness"
+    target_repository: "https://github.com/Prism-Shadow/penguin-harness-benchmark"
     related_issue: null
     title: "RSI Optimization for Qwen3.8 Inference Infra on Domestic AI Chips"
     title_zh: "面向国产算力芯片的 Qwen3.8 推理 Infra 低时延与确定性吞吐 RSI 优化"
@@ -971,7 +971,7 @@ Deliverables and acceptance criteria:
     status: "open"
     domain: "Evaluation"
     exp: 200
-    target_repository: "https://github.com/Prism-Shadow/penguin-harness"
+    target_repository: "https://github.com/Prism-Shadow/penguin-harness-benchmark"
     related_issue: null
     title: "RSI Evolution for Qwen3.8 Distributed Training Kernels & Communication Infra on Domestic AI Chips"
     title_zh: "面向国产算力芯片的 Qwen3.8 分布式训练算子与通信 Infra RSI 演化"
