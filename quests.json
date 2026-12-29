@@ -667,8 +667,8 @@
       "issue_number": 73,
       "author": "lzh368",
       "pr_number": 95,
-      "published_at": "2026-11-13T06:10:18Z",
-      "status": "in_progress",
+      "published_at": "2026-12-29T08:16:09Z",
+      "status": "completed",
       "domain": "RSI Algorithm",
       "exp": 100,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness-plugins",
@@ -2024,8 +2024,8 @@
       "issue_number": 161,
       "author": "lzh368",
       "pr_number": 80,
-      "published_at": "2026-12-07T07:44:14Z",
-      "status": "in_progress",
+      "published_at": "2026-12-29T08:22:36Z",
+      "status": "completed",
       "domain": "Evaluation",
       "exp": 50,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness-benchmark",
@@ -2375,6 +2375,11 @@
       "reachedAt": "2026-12-14T10:31:56Z"
     },
     {
+      "handle": "KeBbboy",
+      "monthlyExp": 150,
+      "reachedAt": "2026-12-29T08:22:36Z"
+    },
+    {
       "handle": "Saigyouji-Yuyuko1000",
       "monthlyExp": 100,
       "reachedAt": "2026-11-03T08:28:27Z"
@@ -2385,9 +2390,9 @@
       "reachedAt": "2026-12-01T10:35:58Z"
     },
     {
-      "handle": "KeBbboy",
+      "handle": "leslie520-bye",
       "monthlyExp": 100,
-      "reachedAt": "2026-12-02T08:58:40Z"
+      "reachedAt": "2026-12-29T08:16:09Z"
     },
     {
       "handle": "rank-Yu",
