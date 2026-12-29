@@ -1040,7 +1040,7 @@ Build and integrate an Agent Memory benchmark suite in penguin-harness-benchmark
     author: "hiyouga"
     pr_number: 138
     published_at: "2026-12-23T08:15:29Z"
-    status: "in_progress"
+    status: "completed"
     domain: "PenguinHarness"
     exp: 150
     target_repository: "https://github.com/Prism-Shadow/penguin-harness-plugins"

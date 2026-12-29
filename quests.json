@@ -1000,7 +1000,7 @@
       "author": "hiyouga",
       "pr_number": 138,
       "published_at": "2026-12-23T08:15:29Z",
-      "status": "in_progress",
+      "status": "completed",
       "domain": "PenguinHarness",
       "exp": 150,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness-plugins",
@@ -2360,6 +2360,11 @@
       "reachedAt": "2026-12-17T09:52:35Z"
     },
     {
+      "handle": "ussumer",
+      "monthlyExp": 250,
+      "reachedAt": "2026-12-23T08:15:29Z"
+    },
+    {
       "handle": "hiyouga",
       "monthlyExp": 200,
       "reachedAt": "2026-11-21T14:30:21Z"
@@ -2383,11 +2388,6 @@
       "handle": "Saigyouji-Yuyuko1000",
       "monthlyExp": 100,
       "reachedAt": "2026-11-03T08:28:27Z"
-    },
-    {
-      "handle": "ussumer",
-      "monthlyExp": 100,
-      "reachedAt": "2026-12-01T10:35:58Z"
     },
     {
       "handle": "leslie520-bye",
