@@ -804,7 +804,7 @@
       "author": "hiyouga",
       "pr_number": null,
       "published_at": "2026-11-16T09:56:59Z",
-      "status": "open",
+      "status": "in_progress",
       "domain": "Benchmark",
       "exp": 100,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness-benchmark",
@@ -820,7 +820,7 @@
         "https://github.com/karpathy/autoresearch",
         "https://rekursiv.ai/blog/autoautoresearch/"
       ],
-      "assignee": null,
+      "assignee": "Nhckdvrl",
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/83",
       "linked_pr": null
     },
