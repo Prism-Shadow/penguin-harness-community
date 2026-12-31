@@ -967,8 +967,9 @@ Deliverables and acceptance criteria:
   - id: "RSI-Q041"
     issue_number: 89
     author: "hiyouga"
+    pr_number: 89
     published_at: "2026-11-16T09:57:21Z"
-    status: "open"
+    status: "in_progress"
     domain: "Evaluation"
     exp: 200
     target_repository: "https://github.com/Prism-Shadow/penguin-harness-benchmark"
@@ -989,9 +990,9 @@ Deliverables and acceptance criteria:
 3. 通过初始步与多步 loss 对齐校验，提交完整的算子/训练框架补丁、RSI 实验演化树及在国产芯片单机/多机环境下的训练步耗时（step time）与 MFU 提升报告。"
     references:
       - "https://ernie.baidu.com/zh/research/posts/ernie-evolve/"
-    assignee: null
+    assignee: "VinciJL"
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/89"
-    linked_pr: null
+    linked_pr: "https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/89"
 
   - id: "RSI-Q042"
     issue_number: 90

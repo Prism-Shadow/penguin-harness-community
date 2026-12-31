@@ -949,9 +949,9 @@
       "id": "RSI-Q041",
       "issue_number": 89,
       "author": "hiyouga",
-      "pr_number": null,
+      "pr_number": 89,
       "published_at": "2026-11-16T09:57:21Z",
-      "status": "open",
+      "status": "in_progress",
       "domain": "Evaluation",
       "exp": 200,
       "target_repository": "https://github.com/Prism-Shadow/penguin-harness-benchmark",
@@ -964,9 +964,9 @@
       "references": [
         "https://ernie.baidu.com/zh/research/posts/ernie-evolve/"
       ],
-      "assignee": null,
+      "assignee": "VinciJL",
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/89",
-      "linked_pr": null
+      "linked_pr": "https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/89"
     },
     {
       "id": "RSI-Q042",
