@@ -925,7 +925,7 @@
       "id": "RSI-Q040",
       "issue_number": 88,
       "author": "hiyouga",
-      "pr_number": 1627,
+      "pr_number": 90,
       "published_at": "2026-11-16T09:57:18Z",
       "status": "in_progress",
       "domain": "Evaluation",
@@ -943,7 +943,7 @@
       ],
       "assignee": "VinciJL",
       "issue_url": "https://github.com/Prism-Shadow/penguin-harness-community/issues/88",
-      "linked_pr": "https://github.com/Prism-Shadow/penguin-harness/pull/1627"
+      "linked_pr": "https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/90"
     },
     {
       "id": "RSI-Q041",
