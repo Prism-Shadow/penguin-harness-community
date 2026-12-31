@@ -774,6 +774,7 @@ Use the fixed [Train package](https://github.com/Yu-Yang-Li/penguin-harness-benc
   - id: "RSI-Q035"
     issue_number: 83
     author: "hiyouga"
+    pr_number: 91
     published_at: "2026-11-16T09:56:59Z"
     status: "in_progress"
     domain: "Benchmark"
@@ -801,7 +802,7 @@ Deliverables and acceptance criteria:
       - "https://rekursiv.ai/blog/autoautoresearch/"
     assignee: "Nhckdvrl"
     issue_url: "https://github.com/Prism-Shadow/penguin-harness-community/issues/83"
-    linked_pr: null
+    linked_pr: "https://github.com/Prism-Shadow/penguin-harness-benchmark/pull/91"
 
   - id: "RSI-Q036"
     issue_number: 84
